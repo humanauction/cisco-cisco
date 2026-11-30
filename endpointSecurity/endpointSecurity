@@ -3701,7 +3701,14 @@ To open the Windows CLI, search for cmd.exe and click the program. Remember that
 The prompt displays the current location within the file system. These are a few things to remember when using the CLI:
 
 - The file names and paths are not case-sensitive, by default.
-- Storage devices are assigned a letter for reference. The drive letter is followed by a colon and backslash (∖). This indicates the root, or highest level, of the device. Folder and file hierarchy on the device is indicated by separating them with the backslash. For example, the path C:∖Users∖Jim∖Desktop∖file.txt refers to a file called file.txt that is in the - Desktop folder within the Jim folder within the Users folder at the root of drive C:.
+- Storage devices are assigned a letter for reference. The drive letter is followed by a colon and backslash (∖). This indicates the root, or highest level, of the device. Folder and file hierarchy on the device is indicated by separating them with the backslash. e.g.
+
+```path
+C:∖Users∖Jim∖Desktop∖file.txt
+```
+
+refers to a file called `file.txt` that is in the - `Desktop` folder within the `Jim` folder within the `Users` folder at the root of drive `C:`
+
 - Commands that have optional switches use the forward slash (/) to delineate between the command and the switch option.
 - You can use the Tab key to auto-complete commands when directories or files are referenced.
 - Windows keeps a history of the commands that were entered during a CLI session. Access previously entered commands by using the up and down arrow keys.
@@ -3719,7 +3726,7 @@ Types of commands PowerShell can execute
 
 To see more information about Windows PowerShell and get started using it, type help in PowerShell, as shown in the command output.
 
-```dos
+```powershell
 Windows PowerShell
 Copyright (C) Microsoft Corporation. All rights reserved.
 Try the new cross-platform PowerShell https://aka.ms/pscore6
@@ -4150,7 +4157,7 @@ net stop – stops a network service
 net use – connects, disconnects, and displays information about shared network resources
 net view – shows a list of computers and network devices on the network
 
-## Module 7 Windows Operating System Quiz
+### Module 7 Windows Operating System Quiz
 
 ![Module 7 Pass](img/7ModulePass.png)
 
