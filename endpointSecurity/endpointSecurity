@@ -336,45 +336,29 @@ Background / Scenario
 
 Recent research reveals that the most common types of cyberattacks are becoming more sophisticated, and the attack targets are growing. The purpose of an attack is to steal information, disable systems or critical services, disrupt systems, activities, and operations. Some attacks are designed to destroy information or information systems, maliciously control a computing environment or its infrastructure, or destroy the integrity of data and/or information systems. One of the most effective ways an attacker can gain access to an organization’s network is through simple deception. In the cybersecurity world this is call social engineering.
 
-**Social Engineering Attacks**
+**Social Engineering Attacks** Social engineering attacks are very effective because people want to trust other people and social engineering attacks are not the kind of attack that the average user guards against; users are concerned with botnets, identity theft or ransomware. These are big external threats, so they do not think to question what seems to be a legitimate-looking message.
 
-Social engineering attacks are very effective because people want to trust other people and social engineering attacks are not the kind of attack that the average user guards against; users are concerned with botnets, identity theft or ransomware. These are big external threats, so they do not think to question what seems to be a legitimate-looking message.
+**Baiting** Baiting relies on the curiosity or greed of the victim. What distinguishes baiting from other types of social engineering is the promise of an item or good that hackers use to entice victims. Baiters may offer users free music or movie downloads if the users surrender their login credentials to a certain site. Baiting attacks are not restricted to online schemes. Attackers can exploit human curiosity with physical media like USB drives.
 
-**Baiting**
+**Shoulder Surfing** Shoulder surfing is literally looking over someone's shoulder to get information. Shoulder surfing is an effective way to get information in crowded places because it is relatively easy to stand next to someone and watch as they fill out a form or enter a PIN number at an ATM machine. Shoulder surfing can also be done long distance with the aid of modern cell phones, binoculars, or other vision-enhancing devices. To prevent shoulder surfing, experts recommend that you shield paperwork or your keypad from view by using your body or cupping your hand. There are even screen shields that make shoulder surfing much more difficult.
 
-Baiting relies on the curiosity or greed of the victim. What distinguishes baiting from other types of social engineering is the promise of an item or good that hackers use to entice victims. Baiters may offer users free music or movie downloads if the users surrender their login credentials to a certain site. Baiting attacks are not restricted to online schemes. Attackers can exploit human curiosity with physical media like USB drives.
+**Pretexting** Pretexting is using deception to create a scenario to convince victims to divulge information they should not divulge. Pretexting is often used against organizations that retain client data, such as financial data, credit card numbers, utilities account numbers, and other sensitive information. Pretexters often request information from individuals in an organization by impersonating a supervisor, helpdesk clerk, or client, usually by phone, email, or text.
 
-**Shoulder Surfing**
+**Phishing, spear phishing, and whaling attacks** In phishing attacks, the attackers try to obtain personal information or data, like username, password, and credit card details, by disguising themselves as trustworthy entities. Phishing is mainly conducted through emails and phone calls. Spear phishing is more targeted version of the phishing in which an attacker chooses specific individuals or enterprises and then customizes their phishing attack to their victims to make it less conspicuous. Whaling is when the specific target is a high-profile employee such as a CEO or CFO.
 
-Shoulder surfing is literally looking over someone's shoulder to get information. Shoulder surfing is an effective way to get information in crowded places because it is relatively easy to stand next to someone and watch as they fill out a form or enter a PIN number at an ATM machine. Shoulder surfing can also be done long distance with the aid of modern cell phones, binoculars, or other vision-enhancing devices. To prevent shoulder surfing, experts recommend that you shield paperwork or your keypad from view by using your body or cupping your hand. There are even screen shields that make shoulder surfing much more difficult.
-
-**Pretexting**
-
-Pretexting is using deception to create a scenario to convince victims to divulge information they should not divulge. Pretexting is often used against organizations that retain client data, such as financial data, credit card numbers, utilities account numbers, and other sensitive information. Pretexters often request information from individuals in an organization by impersonating a supervisor, helpdesk clerk, or client, usually by phone, email, or text.
-
-**Phishing, spear phishing, and whaling attacks**
-
-In phishing attacks, the attackers try to obtain personal information or data, like username, password, and credit card details, by disguising themselves as trustworthy entities. Phishing is mainly conducted through emails and phone calls. Spear phishing is more targeted version of the phishing in which an attacker chooses specific individuals or enterprises and then customizes their phishing attack to their victims to make it less conspicuous. Whaling is when the specific target is a high-profile employee such as a CEO or CFO.
-
-**Scareware and Ransomware**
-
-Ransomware attacks involve injecting malware that encrypts a victim’s critical data. The cyber criminals request a ransom to be paid to decrypt the data. However, even if a ransom is paid, there is no guarantee the cyber criminals will decrypt the information. Ransomware is one of the fastest growing types of cyberattack and has affected thousands of financial organizations, government agencies, healthcare facilities, even schools and our education systems.
+**Scareware and Ransomware** Ransomware attacks involve injecting malware that encrypts a victim’s critical data. The cyber criminals request a ransom to be paid to decrypt the data. However, even if a ransom is paid, there is no guarantee the cyber criminals will decrypt the information. Ransomware is one of the fastest growing types of cyberattack and has affected thousands of financial organizations, government agencies, healthcare facilities, even schools and our education systems.
 
 Scareware takes advantage of a user’s fear by coaxing them into installing fake antivirus software.
 
-**Tailgating**
+**Tailgating** Tailgating tricks the victim into helping the attacker gain unauthorized access into the organization’s physical facilities. The attacker seeks entry into a restricted area where access is controlled by software-based electronic devices or human guards. Tailgating can also involve the attacker following an employee closely to pass through a locked door before the door locks behind the employee.
 
-Tailgating tricks the victim into helping the attacker gain unauthorized access into the organization’s physical facilities. The attacker seeks entry into a restricted area where access is controlled by software-based electronic devices or human guards. Tailgating can also involve the attacker following an employee closely to pass through a locked door before the door locks behind the employee.
-
-**Dumpster diving**
-
-In the world of social engineering, dumpster diving is a technique used to retrieve discarded information thrown in the trash to carry out an attack on a person or organization. Dumpster diving is not limited to searching through the trash for obvious treasures like access codes or passwords written down on sticky notes, it can also involve electronic information left on desktops, or stored on USB drives.
+**Dumpster diving** In the world of social engineering, dumpster diving is a technique used to retrieve discarded information thrown in the trash to carry out an attack on a person or organization. Dumpster diving is not limited to searching through the trash for obvious treasures like access codes or passwords written down on sticky notes, it can also involve electronic information left on desktops, or stored on USB drives.
 
 Part 1. Explore Social Engineering Techniques
 
 Step 1: Explore Baiting, Shoulder Surfing, and Pretexting.
 
-The National Support Center for Systems Security and Information Assurance (CSSIA) hosts a Social Engineering Interactive activity. The current link to the site is https://www.caeepnc.org/social_engineering/. However, if the link changes, try searching for #CSSIA Social Engineering Interactive#.
+The National Support Center for Systems Security and Information Assurance (CSSIA) hosts a Social Engineering Interactive activity. The current link to the site is `https://www.caeepnc.org/social_engineering/`. However, if the link changes, try searching for `CSSIA Social Engineering Interactive`.
 
 Answer the following questions:
 
@@ -470,7 +454,8 @@ Worms are responsible for some of the most devastating attacks on the Internet. 
 
 Unlike viruses, Trojans do not self-replicate but often bind themselves to non-executable files, such as image, audio or video files, acting as a decoy to harm the systems of unsuspecting users.
 
-#### Logic Bombs
+#### Logic Bombs
+
 A logic bomb is a malicious program that waits for a trigger, such as a specified date or database entry, to set off the malicious code. Until this trigger event happens, the logic bomb will remain inactive.
 
 Once activated, a logic bomb implements a malicious code that causes harm to a computer in various ways. It can sabotage database records, erase files and attack operating systems or applications.
@@ -502,7 +487,7 @@ Distributed denial of service (DDoS) attacks are similar but originate from mult
 
 There are many essential technical services needed for a network to operate — such as routing, addressing and domain naming. These are prime targets for attack.
 
-- **Domain Reputation**: The Domain Name System (DNS) is used by DNS servers to translate a domain name, such as www.cisco.com, into a numerical IP address so that computers can understand it. If a DNS server does not know an IP address, it will ask another DNS server. An organization needs to monitor its domain reputation, including its IP address, to help protect against malicious external domains.
+- **Domain Reputation**: The Domain Name System (DNS) is used by DNS servers to translate a domain name, such as `www.cisco.com`, into a numerical IP address so that computers can understand it. If a DNS server does not know an IP address, it will ask another DNS server. An organization needs to monitor its domain reputation, including its IP address, to help protect against malicious external domains.
 - **DNS Spoofing**: DNS spoofing or DNS cache poisoning is an attack in which false data is introduced into a DNS resolver cache — the temporary database on a computer’s operating system that records recent visits to websites and other Internet domains. These poison attacks exploit a weakness in the DNS software that causes the DNS servers to redirect traffic for a specific domain to the attacker’s computer.
 
 - **Domain Hijacking**: When an `attacker wrongfully gains control of a target’s DNS information`, they can make unauthorized changes to it `aka domain hijacking`. The most common way of hijacking a domain name is to change the administrator’s contact email address through social engineering or by hacking into the administrator's email account. The administrator’s email address can be easily found via the WHOIS record for the domain, which is of public record.
@@ -530,7 +515,7 @@ Spoofing, or poisoning, is a type of impersonation attack that takes advantage o
 
 Devices on a network are connected via a network switch by using packet switching to receive and forward data to the destination device. MAC flooding compromises the data transmitted to a device. An attacker floods the network with fake MAC addresses, compromising the security of the network switch.
 
-##### Spot the Attack
+##### Spot The Attack
 
 Several employees at @Apollo have reported performance issues on their computers, with applications running slow and notable popup ads appearing. Guru has asked you to investigate. You consult a network monitoring tool, which also reveals abnormal traffic on the network.
 
@@ -738,7 +723,7 @@ e.g., operating systems are made up of threads — the smallest sequence of prog
 
 **Error handling attack**: Attackers can use error messages to extract specific information such as the hostnames of internal systems and directories or files that exist on a given web server — as well as database, table and field names that can be used to craft SQL injection attacks.
 
-**Application programming interface (API) attack**: API delivers a user response to a system and sends the system’s response back to the user. An` API attack occurs when a cybercriminal abuses an API endpoint`.
+**Application programming interface (API) attack**: API delivers a user response to a system and sends the system’s response back to the user. An `API attack occurs when a cybercriminal abuses an API endpoint`.
 
 **Replay attack**: situation where a valid data transmission is maliciously or fraudulently repeated or delayed by an attacker, who intercepts, amends and resubmits the data to get the receiver to do whatever they want.
 
@@ -851,7 +836,7 @@ A threat domain is an area of control, authority, or protection that attackers c
 
 The dark web is encrypted web content that is not indexed by conventional search engines and requires specific software, authorization, or configurations to access. IOCs such as malware signatures or domain names provide evidence of security breaches. AIS enables the real-time exchange of cybersecurity threat indicators using standardized and structured languages called STIX and TAXII.
 
-#### Deception
+#### Deceptions
 
 Social engineering is a non-technical strategy that attempts to manipulate individuals into performing certain actions or divulging confidential information. Pretexting is when an individual lies to gain access to privileged data. Quid pro quo attacks are a request for personal information in exchange for something. Identity fraud is using a person’s stolen identity to obtain goods or services by deception.
 
@@ -1076,11 +1061,13 @@ Note: Links in phishing emails are typically active or #hot# links. All the vict
 
 d. Send your email to three people inside the Branch Office network. Their email addresses are as follows:
 
+```text
 o user1@mail.isp.net
 
 o user2@mail.isp.net
 
 o user3@mail.isp.net
+```
 
 Step 2: Open the emails received from the threat actor.
 
@@ -1314,7 +1301,8 @@ The **European Union Agency for Cybersecurity (ENISA)** delivers advice and solu
 
 ### Module 2 Summary
 
-#### Current State of Affairs
+#### Current State of Play
+
 Network security relates directly to an organization's business continuity. Network security breaches can disrupt e-commerce, cause the loss of business data, threaten people’s privacy, and compromise the integrity of information. These breaches can result in lost revenue for corporations, theft of intellectual property, lawsuits, and can even threaten public safety. Many tools are available to help network administrators adapt, develop, and implement threat mitigation techniques, including the Cisco Talos Intelligence Group. An attack vector is a path by which a threat actor can gain access to a server, host, or network. Attack vectors originate from inside or outside the corporate network. Data is likely to be an organization’s most valuable asset. Various DLP controls must be implemented, that combine strategic, operational, and tactical measures. Common data loss vectors include email and social networking, unencrypted data devices, cloud storage devices, removable media, hard copy, and improper access control.
 
 #### Who is Attacking our Network?
@@ -1400,27 +1388,15 @@ ICMP Flood
 
 `N.B. ICMP for IPv4 (ICMPv4) and ICMP for IPv6 (ICMPv6) are susceptible to similar types of attacks.`
 
-Common ICMP messages of interest to threat actors include:
+Common ICMP messages of interest to threat actors include
 
-**ICMP echo request and echo reply**
-
-- Use: to perform host verification and DoS attacks.
-
-**ICMP unreachable**
-
-- to perform network reconnaissance and scanning attacks
-
-**ICMP mask reply**
-
-- to map an internal IP network
-
-**ICMP redirects**
-
-- to lure a target host into sending all traffic through a compromised device and create a MiTM attack
-
-**ICMP router discovery**
-
-- to inject bogus route entries into the routing table of a target host
+| Message                          | Use                                                                                                  |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| ICMP echo request and echo reply | to perform host verification and DoS attacks.                                                        |
+| ICMP unreachable                 | to perform network reconnaissance and scanning attacks                                               |
+| ICMP mask reply                  | to map an internal IP network                                                                        |
+| ICMP redirects                   | to lure a target host into sending all traffic through a compromised device and create a MiTM attack |
+| ICMP router discovery            | to inject bogus route entries into the routing table of a target host                                |
 
 ### Amplification and Reflection Attacks
 
@@ -1524,7 +1500,7 @@ The TCP SYN Flood attack exploits the TCP three-way handshake. The figure shows 
 
 A `TCP reset attack` can be used to `terminate TCP communications between two hosts`. The figure displays how TCP uses a four-way exchange to close the TCP connection using a pair of FIN and ACK segments from each TCP endpoint. A `TCP connection terminates when it receives an RST bit`. This is an abrupt `way to tear down the TCP connection and inform the receiving host to immediately stop using the TCP connection`. A `threat actor could do a TCP reset attack and send a spoofed packet containing a TCP RST to one or both endpoints.`
 
-#### TCP Session Hijacking
+#### TCP Session Hijacking
 
 TCP `session hijacking` is another TCP vulnerability. Although difficult to conduct, a threat actor takes over an already-authenticated host as it communicates with the target. The `threat actor must spoof the IP address of one host, predict the next sequence number, and send an ACK to the other host`. If successful, the threat actor could send, but not receive, data from the target device.
 
@@ -1573,11 +1549,11 @@ UDP flood attack
 
 #### Summary
 
-**IP PDU Details**
+##### P PDU Details
 
 designed as a Layer 3 connectionless protocol. IP was designed as a Layer 3 connectionless protocol. The IPv4 header consists of several fields while the IPv6 header contains fewer fields. It is important for security analysts to understand the different fields in both the IPv4 and IPv6 headers.
 
-**IP Vulnerabilities**
+#### IP vulnerabilities
 
 Common IP-related attacks include:
 
@@ -1592,7 +1568,7 @@ Common IP-related attacks include:
 
 ICMP was developed to carry diagnostic messages and to report error conditions when routes, hosts, and ports are unavailable. Threat actors use ICMP for reconnaissance and scanning attacks. Threat actors also use ICMP for DoS and DDoS attacks. Threat actors often use amplification and reflection techniques to create DoS attacks. Threat actors also use resource exhaustion attacks to consume the resources of a target host to either crash it or to consume the resources of a network. IP address spoofing attacks occur when a threat actor creates packets with false source IP address information to either hide the identity of the sender, or to pose as another legitimate user. Address spoofing attacks can be non-blind spoofing to hijack a session, or blind spoofing to create a DoS attack. MAC address spoofing attacks are used when threat actors have access to the internal network.
 
-**TCP and UDP Vulnerabilities**
+##### TCP & UDP Vulnerabilities
 
 TCP segment and UDP datagram information appear immediately after the IP header. It is important to understand Layer 4 headers and their functions in data communication. TCP provides reliable delivery, flow control, and stateful communication. TCP stateful communication between two parties occurs during the TCP three-way handshake. Threat actors can conduct a variety of TCP related attacks:
 
@@ -1654,7 +1630,7 @@ The threat actor’s host is executing an ARP poisoning attack. The ARP poisonin
 
 #### DNS Attacks
 
-The Domain Name Service (DNS) protocol defines an automated service that matches resource names, such as www.cisco.com, with the required numeric network address, such as the IPv4 or IPv6 address. It includes the format for queries, responses, and data and uses resource records (RR) to identify the type of DNS response.
+The Domain Name Service (DNS) protocol defines an automated service that matches resource names, such as `www.cisco.com`, with the required numeric network address, such as the IPv4 or IPv6 address. It includes the format for queries, responses, and data and uses resource records (RR) to identify the type of DNS response.
 
 Securing DNS is often overlooked. However, it is crucial to the operation of a network and should be secured accordingly.
 
@@ -1774,32 +1750,32 @@ Part 1: Capture DNS Traffic
 
 b. Clear the DNS cache.
 
-1.  In Windows, enter ipconfig /flushdns in Command Prompt.
+1.In Windows, enter `ipconfig /flushdns` in Command Prompt.
 
-2.  For the majority of Linux distributions, one of the following utilities is used for DNS caching: Systemd -Resolved, DNSMasq, and NSCD. If your Linux distribution does not use one of the listed utilities, please perform an internet search for the DNS caching utility for your Linux distribution.
+2.For the majority of Linux distributions, one of the following utilities is used for DNS caching: Systemd -Resolved, DNSMasq, and NSCD. If your Linux distribution does not use one of the listed utilities, please perform an internet search for the DNS caching utility for your Linux distribution.
 
 Identify the utility used in your Linux distribution by checking the status:
 
-1.  Systemd-Resolved: systemctl status systemd-resolved.service
+1.Systemd-Resolved: systemctl status systemd-resolved.service
 
-2.  DNSMasq: systemctl status dnsmasq.service
+2.DNSMasq: systemctl status dnsmasq.service
 
-3.  NSCD: systemctl status nscd.service
+3.NSCD: systemctl status nscd.service
 
 If you are using system-resolved, enter systemd-resolve --flush-caches to flush the cache for Systemd-Resolved before restarting the service. The following commands restart the associated service using elevated privileges:
 
-4.  Systemd-Resolved: sudo systemctl restart systemd-resolved.service
+4.Systemd-Resolved: sudo systemctl restart systemd-resolved.service
 
-5.  DNSMasq: sudo systemctl restart dnsmasq.service
+5.DNSMasq: sudo systemctl restart dnsmasq.service
 
-6.  NSCD: sudo systemctl restart nscd.service
+6.NSCD: sudo systemctl restart nscd.service
 
 For the macOS, enter sudo killall -HUP mDNSResponder to clear the DNS cache in the Terminal. Perform an internet search for the commands to clear the DNS cache for an older OS.
-c. At a command prompt or terminal, type nslookup enter the interactive mode.
+c. At a command prompt or terminal, type `nslookup` to enter the interactive mode.
 
-d. Enter the domain name of a website. The domain name www.cisco.com is used in this example.
+d. Enter the domain name of a website. The domain name `www.cisco.com` is used in this example.
 
-e. Type exit when finished. Close the command prompt.
+e. Type `exit` when finished. Close the command prompt.
 
 Part 2: Explore DNS Query Traffic
 
@@ -1943,7 +1919,7 @@ Like any other service listening to a port for incoming connections, SMTP server
 
 Web applications commonly connect to a relational database to access data. Because relational databases often contain sensitive data, databases are a frequent target for attacks.
 
-##### Code Injection
+##### Code injection
 
 Attackers are able to execute commands on a web server’s OS through a web application that is vulnerable. This might occur if the web application provides input fields to the attacker for entering malicious data. The attacker’s commands are executed through the web application and have the same permissions as the web application. This type of attack is used because often there is insufficient validation of input. An example is when a threat actor injects PHP code into an insecure input field on server page.
 
@@ -2272,7 +2248,7 @@ Encrypt confidential information for transmission and storage.
 Monitor the network for suspicious traffic including file uploads from sensitive locations.
 
 Q3a. Where did you find your information? Copy and paste the URL below.
-A3a. https://www.cloudsecuretech.com/insights/smb-cybersecurity-guide/
+A3a. `https://www.cloudsecuretech.com/insights/smb-cybersecurity-guide/`
 Q3b. name of the organization that provided the information?
 A3b. Cloud Secure Tech
 Q4. nature of the information provided by the organization?
@@ -2293,7 +2269,7 @@ A5. The organization is a technology company that specializes in providing cyber
 
 #### Module 4 Summary
 
-##### IP Services
+##### IP services
 
 Hosts broadcast an ARP Request to other hosts on the network segment to determine the MAC address of a host with a particular IP address. Any client can send an unsolicited ARP Reply called a “gratuitous ARP.” This feature of ARP also means that any host can claim to be the owner of any IP/MAC they choose. A threat actor can poison the ARP cache of devices on the local network, creating an MiTM attack to redirect traffic.
 
@@ -2419,7 +2395,7 @@ AUTHENTICATE    <-----------> AUTHENTICATE
 ASSOCIATE       <-----------> ASSOCIATE
 ```
 
-For `successful association, a wireless client and an AP must agree on specific parameters`. `Parameters must then be configured on the AP `and `subsequently` on the `client` to enable the negotiation of a successful association.
+For `successful association, a wireless client and an AP must agree on specific parameters`. `Parameters must then be configured on the AP` and `subsequently` on the `client` to enable the negotiation of a successful association.
 
 - **SSID** - The SSID name appears in the list of available wireless networks on a client. In larger organizations that use multiple VLANs to segment traffic, each SSID is mapped to one VLAN.
   Depending on the network configuration, several APs on a network can share a common SSID.
@@ -2487,7 +2463,7 @@ To minimize the risk of a DoS attack due to improperly configured devices and ma
 
 Monitor the WLAN for any accidental interference problems and address them as they appear. Because the 2.4 GHz band is used by other devices types, the 5 GHz should be used in areas prone to interference.
 
-#### Rogue Access Points
+#### pesky Rogue Access Points
 
 A rogue AP is an AP or wireless router that has been connected to a corporate network without explicit authorization and against corporate policy. Anyone with access to the premises can install (maliciously or non-maliciously) an inexpensive wireless router that can potentially allow access to a secure network resource.
 
@@ -2786,7 +2762,7 @@ For example, SMTP servers listen to port 25 by default. An administrator can con
 ##### Stateful Firewall
 
 Stateful firewalls are the most versatile and the most common firewall technologies in use. Stateful firewalls provide stateful packet filtering by using connection information maintained in a state table. Stateful filtering is a firewall architecture that is classified at the network layer. It also analyzes traffic at OSI Layer 4 and Layer 5.
-![](img/stateful.png)
+![stateful firewall](img/stateful.png)
 
 ##### Application Gateway Firewall aka Proxy Firewall
 
@@ -2883,7 +2859,7 @@ Deciding which implementation to use is based on the security goals of the organ
 
 There are two primary kinds of IPS available: host-based IPS and network-based IPS.
 
-**Host-based IPS**
+##### Host-based IPS
 
 `Host-based IPS (HIPS) is software installed on a host to monitor and analyze suspicious activity`. A `significant advantage` of HIPS is that it `can monitor and protect operating system and critical system processes specific to the host`. With detailed knowledge of the operating system, `HIPS can monitor abnormal activity and prevent the host from executing commands that do not match typical behavior`. This suspicious or malicious behavior `might include unauthorized registry updates, changes to the system directory, executing installation programs, and activities that cause buffer overflows`. `Network traffic can also be monitored` to `prevent the host from participating in a denial-of-service (DoS) attack or` being part of an `illicit FTP session`.
 
@@ -2891,7 +2867,7 @@ There are two primary kinds of IPS available: host-based IPS and network-based I
 
 A `disadvantage of HIPS` is that `it operates only at a local level`. It `does not have a complete view of the network`, or `coordinated events` that might be happening `across the network`.
 
-**N.B. To be effective in a network, HIPS must be installed on every host and have support for every operating system**
+N.B.**To be effective in a network, HIPS must be installed on every host and have support for every operating system**
 
 ##### HIPS: advantages Vs disadvantages
 
@@ -2958,7 +2934,7 @@ These are some of the main features of ESA:
 - **filter traffic based on traffic type**. For example, an ACL can permit email traffic, but block all Telnet traffic.
 - **screen hosts to permit or deny access to network services**. ACLs can permit or deny a user to access file types, such as FTP or HTTP.
 
-In addition to either permitting or denying traffic, `ACLs can` be used for `select`ing` types of traffic to be analyzed, forwarded, or processed in other ways`. For example, `ACLs can be used to classify traffic to enable priority processing`. This capability is similar to having a VIP pass at a concert or sporting event. The VIP pass gives selected guests privileges not offered to general admission ticket holders, such as priority entry or being able to enter a restricted area.
+In addition to either permitting or denying traffic, `ACLs can` be used for `select`ing `types of traffic to be analyzed, forwarded, or processed in other ways`. For example, `ACLs can be used to classify traffic to enable priority processing`. This capability is similar to having a VIP pass at a concert or sporting event. The VIP pass gives selected guests privileges not offered to general admission ticket holders, such as priority entry or being able to enter a restricted area.
 
 ![ACL](img/acl.png)
 
@@ -2985,7 +2961,7 @@ Cisco ACLs can also be configured to only allow TCP traffic that has an ACK or R
 
 #### Lab: Packet Tracer - Access Control List Demonstration
 
-##### Objectives
+##### Lab Objectives
 
 Part 1: Verify Local Connectivity and Test Access Control List
 
@@ -3139,10 +3115,11 @@ The ability to specify the destination of captured syslog messages
 
 #### NTP
 
-##### NTP Stratum Levels
+##### NTP Stratum Levels
+
 It is important to synchronize the time across all devices on the network because all aspects of managing, securing, troubleshooting, and planning networks require accurate and consistent timestamping. When the time is not synchronized between devices, it will be impossible to determine the order of the events that have occurred in different parts of the network.
 
-`Typically`, the` date and time settings on a network device can be set using` one of `two methods`:
+`Typically`, thex`date and time settings on a network device can be set using` one of `two methods`:
 
 - `Manual configuration` of the date and time
 - `Configure the Network Time Protocol (NTP)`
@@ -3220,7 +3197,7 @@ In the simplest sense, a VPN connects two endpoints, such as a remote office to 
 
 VPNs are commonly deployed in a site-to-site topology to securely connect central sites with remote locations. They are also deployed in a remote-access topology to provide secure remote access to external users travelling or working from home. Both `remote-access and site-to-site VPNs can be deployed using IPsec`.
 
-#### knowledge check
+#### Knowledge check
 
 `Port mirroring: feature that allows a switch to make duplicate copies of traffic passing through it, and then send it out a port with a network monitor attached.`
 `ACLs are a series of commands that control whether a device forwards or drops packets based on information found in the packet header.`
@@ -3232,11 +3209,11 @@ VPNs are commonly deployed in a site-to-site topology to securely connect centra
 
 ### Network Security Infrastructure Summary
 
-#### Security Devices
+#### Security Devices 2
 
 There are several different types of firewalls. Packet filtering (stateless) firewalls provide Layer 3 and sometimes Layer 4 filtering. Firewall design is primarily about device interfaces permitting or denying traffic based on the source, the destination, and the type of traffic. A stateful inspection firewall allows or blocks traffic based on state, port, and protocol. Application gateway firewalls (proxy firewall) filter information at Layers 3, 4, 5, and 7. Next-generation firewalls provide additional services beyond application gateways such as Integrated intrusion prevention, application awareness and control to see and block risky apps, access to future information feeds, and techniques to address evolving security threats. Intrusion prevention systems (IPS) and intrusion detection systems (IDS) are used to detect potential security risks and alert/stop unsafe traffic. IDS/IPS can be implemented as host-based or network based with specific advantages and disadvantages to each implementation. Specialized security appliances are available including Cisco Advanced Malware Protection (AMP), Cisco Web Security Appliance (WSA), and Cisco Email Security Appliance (WSA). These security appliances utilize the services of the Cisco Talos Security Intelligence and Research Group. Talos detects and correlates threats in real time using the largest threat-detection network in the world.
 
-#### Security Services
+#### Security Services 2
 
 Network security services include the following technologies. ACLs are a series of statements that control whether a device forwards or drops packets based on information found in the packet header. NTP synchronizes the system time across all devices on the network to ensure accurate and consistent timestamping of system messages. Syslog servers compile and provide access to the system messages generated by networking devices. SNMP enables network administrators to monitor and manage network performance, find and solve network problems, and plan for network growth. NetFlow provides statistics on packets that are flowing through a Cisco router or multilayer switch. Port mirroring is a feature that allows a switch to make duplicate copies of traffic that is passing through the switch, and then send it out a port that has a network monitor attached. AAA is a framework for configuring user authentication, authorization, and accounting services. AAA typically uses a TACACS+ or RADIUS server for this purpose. VPNs are private networks that are created between two endpoints across a public network.
 
@@ -3278,7 +3255,7 @@ initiating a three-way handshake
 sending an ARP request
 `- transmitting a probe request`
 
-Explain: `Two methods` can be used by a `wireless device to discover and register` with an `access point`: `passive mode` and `active mode`. In `passive mode`, the` AP sends a broadcast beacon frame` that contains the SSID and other wireless settings. In `active mode`, the wireless device must be `manually configured for the SSID`, and `then` the `device broadcasts` a `probe request`.
+Explain: `Two methods` can be used by a `wireless device to discover and register` with an `access point`: `passive mode` and `active mode`. In `passive mode`, the `AP sends a broadcast beacon frame` that contains the SSID and other wireless settings. In `active mode`, the wireless device must be `manually configured for the SSID`, and `then` the `device broadcasts` a `probe request`.
 
 DEF:`SNMP - Simple Network Management Protocol - application layer protocol that allows administrators to manage devices on the network by providing a messaging format for communication between network device managers and agents.` **REMEMBER: SNMP = MESSAGE FORMAT**
 
