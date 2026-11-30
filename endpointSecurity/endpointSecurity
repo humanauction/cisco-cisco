@@ -2885,13 +2885,15 @@ There are two primary kinds of IPS available: host-based IPS and network-based I
 
 **Host-based IPS**
 
-Host-based IPS (HIPS) is software installed on a host to monitor and analyze suspicious activity. A significant advantage of HIPS is that it can monitor and protect operating system and critical system processes that are specific to that host. With detailed knowledge of the operating system, HIPS can monitor abnormal activity and prevent the host from executing commands that do not match typical behavior. This suspicious or malicious behavior might include unauthorized registry updates, changes to the system directory, executing installation programs, and activities that cause buffer overflows. Network traffic can also be monitored to prevent the host from participating in a denial-of-service (DoS) attack or being part of an illicit FTP session.
+`Host-based IPS (HIPS) is software installed on a host to monitor and analyze suspicious activity`. A `significant advantage` of HIPS is that it `can monitor and protect operating system and critical system processes specific to the host`. With detailed knowledge of the operating system, `HIPS can monitor abnormal activity and prevent the host from executing commands that do not match typical behavior`. This suspicious or malicious behavior `might include unauthorized registry updates, changes to the system directory, executing installation programs, and activities that cause buffer overflows`. `Network traffic can also be monitored` to `prevent the host from participating in a denial-of-service (DoS) attack or` being part of an `illicit FTP session`.
 
-HIPS can be thought of as a combination of antivirus software, antimalware software, and a firewall. Combined with a network-based IPS, HIPS is an effective tool in providing additional protection for the host.
+`HIPS` can be thought of as a `combination of antivirus software, antimalware software, and a firewall`. Combined with a network-based IPS, HIPS is an effective tool in providing additional protection for the host.
 
-A disadvantage of HIPS is that it operates only at a local level. It does not have a complete view of the network, or coordinated events that might be happening across the network. To be effective in a network, HIPS must be installed on every host and have support for every operating system.
+A `disadvantage of HIPS` is that `it operates only at a local level`. It `does not have a complete view of the network`, or `coordinated events` that might be happening `across the network`.
 
-Select the headings to find out more about the advantages and disadvantages of HIPS.
+**N.B. To be effective in a network, HIPS must be installed on every host and have support for every operating system**
+
+##### HIPS: advantages Vs disadvantages
 
 Advantages
 
@@ -3248,6 +3250,39 @@ Q9: Criterion to filter traffic because `standard ACL: only filter` that can be 
 ![Module 6 pass](img/6ModulePass.png)
 
 ## Checkpoint Exam: Network Security
+
+![checkpoint Network Securityexam](img/checkPoint2.png)
+
+A cyber criminal sends a series of maliciously formatted packets to the database server. The server cannot parse the packets and the event causes the server crash. What is the type of attack the cyber criminal launches?
+
+DoS
+
+Explain: Recon/Familiarization. dirfferent packets with the characteristics of the different types of malware and attacks that threaten an organization.
+
+Which three IPv4 header fields have no equivalent in an IPv6 header? (Choose three.)
+
+- flag
+- identification
+  TTL
+- fragment offset
+  version
+  protocol
+
+Explain: IPv6 routers do not perform fragmentation. Therefore, `all three fields supporting fragmentation in the IPv4 header are removed and have no equivalent in the IPv6 header`. `fragment offset, flag, and identification`. `IPv6` does support host `packet fragmentation through` the use of `extension headers`, which are not part of the IPv6 header.
+
+What are the two methods that are used by a wireless NIC to discover an AP? (Choose two.)
+
+delivering a broadcast frame
+`- receiving a broadcast beacon frame`
+initiating a three-way handshake
+sending an ARP request
+`- transmitting a probe request`
+
+Explain: `Two methods` can be used by a `wireless device to discover and register` with an `access point`: `passive mode` and `active mode`. In `passive mode`, the` AP sends a broadcast beacon frame` that contains the SSID and other wireless settings. In `active mode`, the wireless device must be `manually configured for the SSID`, and `then` the `device broadcasts` a `probe request`.
+
+DEF:`SNMP - Simple Network Management Protocol - application layer protocol that allows administrators to manage devices on the network by providing a messaging format for communication between network device managers and agents.` **REMEMBER: SNMP = MESSAGE FORMAT**
+
+DEF: `IPS signature` - Intrusion Prevention System signature - a `set of rules used to detect typical intrusive activity` by identifying specific malware, protocol anomalies, or malicious traffic patterns.
 
 ## Module 7: Windows OS
 
