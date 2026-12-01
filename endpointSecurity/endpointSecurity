@@ -4140,6 +4140,126 @@ net view – shows a list of computers and network devices on the network
 
 ## Module 8: Linux Overview
 
+| topic                        | learning objectives                                                           |
+| ---------------------------- | ----------------------------------------------------------------------------- |
+| Linux Basics                 | why Linus skills are essential for network security monitoring, investigation |
+| Working with the Linux Shell | use the Linux shell to manipulate text files.                                 |
+| Linux Servers and Clients    | use Linux CLI to identify server that may be running on a computer            |
+| Basic Server Administration  | use commands to locate and monitir log files                                  |
+| Linux File System            | use commands to manage the Linux file system and permissions                  |
+| Working with Linux GUI       | explain basic concepts of the Linux GUI                                       |
+| Working on Linux Host        | Use tools to detect malware on a Linux host system                            |
+
+### Linux Basics
+
+#### What is Linux?
+
+Linux is an operating system that was created in 1991. Linux is open source, fast, reliable, and small. It requires very little hardware resources to run and is highly customizable. Unlike other operating systems such as Windows and Mac OS X, Linux was created, and is currently maintained by, a community of programmers. Linux is part of several platforms and can be found on devices anywhere from “wristwatches to supercomputers”.
+
+Another important aspect of Linux is that it is designed to be connected to the network, which makes it much simpler to write and use network-based applications. Because Linux is open source, any person or company can get the kernel’s source code, inspect it, modify it, and re-compile it at will. They are also allowed to redistribute the program with or without charges.
+
+A Linux distribution is the term used to describe packages created by different organizations. Linux distributions (or distros) include the Linux kernel with customized tools and software packages. While some of these organizations may charge for their Linux distribution support (geared towards Linux-based businesses), the majority of them also offer their distribution for free without support. Debian, Red Hat, Ubuntu, CentOS, and SUSE are just a few examples of Linux distributions.
+
+#### The Value of Linux
+
+Linux is often the operating system of choice in the Security Operations Center (SOC). Reasons to choose Linux include:
+
+- Linux is open source - Any person can acquire Linux at no charge and modify it to fit specific needs. This flexibility allows analysts and administrators to tailor-build an operating system specifically for security analysis.
+- The Linux CLI is very powerful - While a GUI makes many tasks easier to perform, it adds complexity and requires more computer resources to run. The Linux Command Line Interface (CLI) is extremely powerful and enables analysts to perform tasks not only directly on a terminal, but also remotely.
+- The user has more control over the OS - The administrator user in Linux, known as the root user, or superuser, has absolute power over the computer. Unlike other operating systems, the root user can modify any aspect of the computer with a few keystrokes. This ability is especially valuable when working with low level functions such as the network stack. It allows the root user to have precise control over the way network packets are handled by the operating system.
+- It allows for better network communication control - Control is an inherent part of Linux. Because the OS can be adjusted in practically every aspect, it is a great platform for creating network applications. This is the same reason that many great network-based software tools are available for Linux only.
+
+#### Linux in the SOC
+
+The flexibility provided by Linux is a great feature for the SOC. The entire operating system can be tailored to become the perfect security analysis platform. For example, administrators can add only the necessary packages to the OS, making it lean and efficient. Specific software tools can be installed and configured to work in conjunction, allowing administrators to build a customized computer that fits perfectly in the workflow of a SOC.
+
+![Sguil](img/Sguil.png)
+
+The figure shows Sguil, which is the cybersecurity analyst console in a special version of Linux called Security Onion. Security Onion is an open source suite of tools that work together for network security analysis.
+
+`Network packet capture software`: A crucial tool for SOC analysis, `e.g. Wireshark`. makes it possible to observe and understand every detail of a network transaction.
+
+`Malware analysis tools`: allow analysts to `safely run and observe malware execution` without the risk of compromising the underlying system
+
+`Intrusion detection systems (IDSs)`
+tools are used for `real-time traffic monitoring` and `inspection`.
+If `any aspect of the currently flowing traffic matches any of the established rules, a pre-defined action is taken`.
+
+`Firewalls`
+software used to `specify, based on pre-defined rules, whether traffic is allowed to enter or leave a network or device`.
+
+`Log managers`
+Log files are used to `record events`.
+Because a `network can generate a very large number of log entries, log manager software is employed to facilitate log monitoring`.
+
+`Security Information and Event Management (SIEM)`
+SIEMs provide `real-time analysis of alerts and log entries generated by network appliances, e.g. IDSs, firewalls`.
+
+`Ticketing systems`
+`Task ticket assignment, editing, recording - done through a ticket management system`. Security alerts are often assigned to analysts through a ticketing system.
+
+#### Linux Tools
+
+In addition to SOC-specific tools, Linux computers that are used in the SOC often contain penetration testing tools. Also known as PenTesting, a penetration test is the process of looking for vulnerabilities in a network or computer by attacking it. Packet generators, port scanners, and proof-of-concept exploits are examples of PenTesting tools.
+
+Kali Linux is a Linux distribution groups many penetration tools together in a single Linux distribution. Kali contains a great selection of tools.
+
+### Working with the Linux Shell
+
+#### The Linux Shell
+
+In Linux, the user communicates with the OS by using the CLI or the GUI. Linux often starts in the GUI by default. This hides the CLI from the user. One way to access the CLI from the GUI is through a terminal emulator application. These applications provide user access to the CLI and are often named as some variation of the word “terminal”. In Linux, popular terminal emulators are Terminator, eterm, xterm, konsole, and gnome-terminal.
+
+Fabrice Bellard has created JSLinux which allows an emulated version of Linux to run in a browser. Search for it on the internet. Open a Linux console in JSLinux and type the ls command to list the current directory content. Keep the tab open if you would like to try out some of the other commands discussed in this chapter.
+
+gnome-terminal is a popular Linux terminal emulator.
+
+N.B. Terms: shell, console, console window, CLI terminal, terminal window are used interchangeably.
+
+#### Basic Commands
+
+Linux commands are programs created to perform a specific task. Use the man command (short for manual) to obtain documentation about commands. As an example, man ls provides documentation about the ls command from the user manual.
+
+Because commands are programs stored on the disk, when a user types a command, the shell must find it on the disk before it can be executed. The shell will look for user-typed commands in specific directories and attempt to execute them. The list of directories checked by the shell is called the path. The path contains many directories commonly used to store commands. If a command is not in the path, the user must specify its location, or the shell will not be able to find it. Users can easily add directories to the path, if necessary.
+
+To invoke a command via the shell, simply type its name. The shell will try to find it in the system path and execute it.
+
+#### File and Directory Commands
+
+Many command line tools are included in Linux by default. To adjust the command operation, users can pass parameters and switches along with the command.
+
+#### Working with Text Files
+
+Linux has many different text editors, with various features and functions. Some text editors include graphical interfaces while others are command-line only tools. Each text editor includes a feature set designed to support a specific type of task. Some text editors focus on the programmer and include features such as syntax highlighting, brackets and parenthesis check, and other programming-focused features.
+
+While graphical text editors are convenient and easy to use, command line-based text editors are very important for Linux users. The main benefit of command-line-based text editors is that they allow for text file editing from a remote computer.
+
+Consider the following scenario: a user must perform administrative tasks on a Linux computer but is not sitting in front of that computer. Using SSH, the user starts a remote shell to the remote computer. Under the text-based remote shell, the graphical interface is not available, which makes it impossible to rely on tools such as graphical text editors. In this type of situation, text-based programs are crucial.
+
+nano is a popular command-line text editor. The administrator is editing firewall rules. Text editors are often used for system configuration and maintenance in Linux. nano (or GNU nano) can only be controlled with the keyboard, e.g. CTRL+O saves the current file; CTRL+W opens the search menu. GNU nano uses a two-line shortcut bar at the bottom of the screen, where commands for the current context are listed. Press CTRL+G for the help screen and a complete list of commands.
+
+#### The Importance of Text Files in Linux
+
+In Linux, everything is treated as a file. This includes the memory, the disks, the monitor, and the directories. For example, from the operating system standpoint, showing information on the display means to write to the file that represents the display device. It should be no surprise that the computer itself is configured through files. Known as configuration files, they are usually text files used to store adjustments and settings for specific applications or services. Practically everything in Linux relies on configuration files to work. Some services have not one, but several configuration files.
+
+Users with proper permission levels can use text editors to change the contents of configuration files. After the changes are made, the file is saved and can be used by the related service or application. Users are able to specify exactly how they want any given application or service to behave. When launched, services and applications check the contents of specific configuration files to adjust their behavior accordingly.
+
+In the figure, the administrator opened the host configuration file in nano for editing. The host file contains static mappings of host IP addresses to names. The names serve as shortcuts that allow connecting to other devices by using a name instead of an IP address. Only the superuser can change the host file.
+
+Note: The administrator used the command sudo nano /etc/hosts to open the file. The command sudo (short for “superuser do”) invokes the superuser privilege to use the nano text editor to open the host file.
+
+### Linux Servers and Clients
+
+### Basic Server Administration
+
+### Linux File System
+
+### Working with Linux GUI
+
+### Working on Linux Host
+
+### Linux Basics Summary
+
 ## Module 9: System and Endpoint Protection
 
 ## Module 10: Cybersecurity Principles, Practices, Processes
