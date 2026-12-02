@@ -4250,6 +4250,313 @@ Note: The administrator used the command sudo nano /etc/hosts to open the file. 
 
 ### Linux Servers and Clients
 
+#### An Introduction to Client-Server Communications
+
+Servers are computers with software installed that enables them to provide services to clients across the network. There are many types of services. Some provide external resources such as files, email messages, or web pages to clients upon request. Other services run maintenance tasks such as log management, memory management, disk scanning, and more. Each service requires separate server software. e.g. a (file) server uses file server software to provide clients with the ability to retrieve and submit files.
+
+#### Servers, Services, and Their Ports
+
+In order that a computer can be the server for multiple services, ports are used. A port is a reserved network resource used by a service. A server is said to be “listening” on a port when it has associated itself to that port.
+
+While the administrator can decide which port to use with any given service, many clients are configured to use a specific port by default. It is common practice to leave the service running in its default port. The table lists a few commonly used ports and their services. These are also called `well-known ports`.
+
+| Port    | Service                                    |
+| ------- | ------------------------------------------ |
+| 20/21   | FTP (File Transfer Protocol)               |
+| 22      | SSH (Secure Shell)                         |
+| 23      | Telnet (Teletype Network)                  |
+| 25      | SMTP (Simple Mail Transfer Protocol)       |
+| 53      | DNS (Domain Name System)                   |
+| 67/68   | DHCP (Dynamic Host Configuration Protocol) |
+| 69      | TFTP (Trivial File Transfer Protocol)      |
+| 80      | HTTP (Hypertext Transfer Protocol)         |
+| 110     | POP3 (Post Office Protocol version 3)      |
+| 123     | NTP (Network Time Protocol)                |
+| 143     | IMAP (Internet Message Access Protocol)    |
+| 161/162 | SNMP (Simple Network Management Protocol)  |
+| 443     | HTTPS (Hypertext Transfer Protocol Secure) |
+
+#### Clients
+
+Clients are programs or applications designed to communicate with a specific type of server. Also known as client applications, clients use a well-defined protocol to communicate with the server. Web browsers are web clients that are used to communicate with web servers through the Hyper Text Transfer Protocol (HTTP) on port 80. The File Transfer Protocol (FTP) client is software used to communicate with an FTP server.
+
+#### Lab - Use a Port Scanner to Detect Open Ports
+
+TCP/UDP Ports
+
+All communication that happens over the internet is exchanged using ports. Every IP host can use two types of ports: TCP and UDP. There can be up to 65,535 of each for any given IP address.
+
+Services that connect to the internet (like web browsers, email clients, and file transfer services) use specific ports to receive information. Therefore, each logical connection is assigned a specific number. The port number also identifies which port it must send or receive traffic through when communicating. The Internet Assigned Number Authority (IANA) assigned the official port numbers and divided these ports into three sub-categories:
+
+Well-Known Ports (0-1023)
+Registered Ports (1024 - 49,151)
+Dynamic / Private Ports (49,152 - 65,535)
+
+##### Common ports
+
+| Port | Service                                                          |
+| ---- | ---------------------------------------------------------------- |
+| 20   | File Transfer Protocol - Data (FTP-DATA)                         |
+| 21   | File Transfer Protocol - Control (FTP)                           |
+| 22   | Secure Shell (SSH)                                               |
+| 23   | Telnet (TELNET)                                                  |
+| 25   | Simple Mail Transfer Protocol (SMTP)                             |
+| 53   | Domain Name System (DNS)                                         |
+| 67   | Client to server Dynamic Host Configuration Protocol v4 (DHCPv4) |
+| 68   | Server to client Dynamic Host Configuration Protocol v4 (DHCPv4) |
+| 69   | Trivial File Transfer Protocol (TFTP)                            |
+| 80   | Hypertext Transfer Protocol (HTTP)                               |
+
+##### Security of Logical Ports
+
+Every logical port is subject to a threat and poses a vulnerability to a system, but some of the commonly used ports receive a lot of attention from attackers. Over 75% of all cyberattacks involve just a few common ports. Attackers scan systems to identify opened ports on a target system. Here is a list of potential logical ports that are the most common targets of cybercriminals:
+
+| Port    | Service                                                                |
+| ------- | ---------------------------------------------------------------------- |
+| 20      | File Transfer Protocol - Data (FTP-DATA)                               |
+| 21      | File Transfer Protocol - Control (FTP)                                 |
+| 22      | Secure Shell (SSH)                                                     |
+| 23      | Telnet (TELNET)                                                        |
+| 25      | Simple Mail Transfer Protocol (SMTP)                                   |
+| 50      | IP Security (IPSec)                                                    |
+| 51      | IP Security (IPSec)                                                    |
+| 53      | Domain Name System (DNS)                                               |
+| 67      | BOOTP Client to server Dynamic Host Configuration Protocol v4 (DHCPv4) |
+| 68      | BOOTP Server to client Dynamic Host Configuration Protocol v4 (DHCPv4) |
+| 69      | Trivial File Transfer Protocol (TFTP)                                  |
+| 80      | Hypertext Transfer Protocol (HTTP)                                     |
+| 110     | Post Office Protocol v3 (POP3)                                         |
+| 111     | Sun RPC (ONC RPC)                                                      |
+| 119     | Network News Transfer Protocol (NNTP)                                  |
+| 123     | Network Time Protocol (NTP)                                            |
+| 137-139 | NetBIOS (**Name Service**, **Datagram Service**, **Session Service**)  |
+| 143     | Internet Message Access Protocol (IMAP)                                |
+| 161-162 | Simple Network Management Protocol (SNMP)                              |
+| 389     | Lightweight Directory Access Protocol (LDAP)                           |
+| 443     | Hypertext Transfer Protocol over TLS/SSL (HTTPS)                       |
+
+##### Answers
+
+What TCP ports are open?
+A1.
+21 FTP
+22 SSH
+23 TELNET
+
+not open (source: nmap -p 631 localhost) , but officially:
+631 - IPP / CUPS
+
+Provide a description of the service associated with each open port.
+A2.
+FTP - file transfer protocol used to transfer files between computers on a network. FTP is unencrypted - transmits using plain/clear-text.
+SSH - remote administration protocol used to control and modify a remote server over the internet. uses cryptography to encrypt all communications to and from the remote server.
+TELNET - CLI for communication with remote server. unencrypted - transmits using plain/clear-text.
+IPP - Internet Printing Protocol, used by:
+CUPS - allows a computer to act as a print server. CUPS system can accept print jobs from clients and route to appropriate printer.
+
+Research the vulnerabilities associated with each of these open ports.
+A3.
+FTP - vulnerable to man-in-the-middle attacks and credential interception.
+SSH - generally secure, but can be vulnerable to weak key exchange algorithms or brute-force attacks.
+TELNET - highly vulnerable to eavesdropping, credential interception.
+IPP - can be vulnerable to remote code execution or information disclosure.
+
+What UDP ports are open? cmd: `nmap -sU localhost`
+A4.
+123 UDP ntp
+5353 UDP zeroconf
+
+officially: 68, 631, and 5353
+
+Describe the purpose of the UDP services associated with each port.
+A5.
+
+| port   | service    | purpose                                                                                                           |
+| ------ | ---------- | ----------------------------------------------------------------------------------------------------------------- |
+| `68`   | `DHCP`     | Dynamic Host Configuration Protocol, used to `automatically assign IP addresses to devices on a network`.         |
+| `123`  | `NTP`      | Network Time Protocol, used to `synchronize the time of a computer with a time server`.                           |
+| `631`  | `IPP`      | Internet Printing Protocol, used for `communication between computers and printers`.                              |
+| `5353` | `Zeroconf` | Zero Configuration Networking, used to `automatically configure network settings for devices on a local network`. |
+
+Research the vulnerabilities associated with each of these open ports.
+A6.
+
+| port   | service    | vulnerabilities                                                                                                  |
+| ------ | ---------- | ---------------------------------------------------------------------------------------------------------------- |
+| `68`   | `DHCP`     | susceptible to `DHCP spoofing attacks`, where an attacker can provide false IP configuration to clients.         |
+| `123`  | `NTP`      | vulnerable to `DDoS amplification attacks`, where attackers exploit NTP servers to flood a target with traffic.  |
+| `631`  | `IPP`      | can be exploited for `remote code execution or information disclosure`.                                          |
+| `5353` | `Zeroconf` | may be vulnerable to `man-in-the-middle attacks`, allowing attackers to intercept or manipulate network traffic. |
+
+cmd: `nmap -sV localhost`
+
+What are the values of the SSH hostkeys? `nmap -A localhost`
+A7.
+256 b0:4f:02:8f:21:d7:51:a2:eb:91:6a:ec:84:c7:c1:ab (ECDSA)
+256 7b:2b:98:41:1b:1d:3a:e7:e2:f3:23:54:55:f9:d8:43 (ED25519)
+
+How would an attacker use this information?
+A8. An attacker could `use the SSH hostkey information to perform a man-in-the-middle (MITM) attack`. By knowing the hostkeys, the attacker could `potentially impersonate the server` to `intercept and manipulate communications between` the `client and server`. This `could lead to unauthorized access, data theft`, or `injection of malicious commands`. also, if the `private key corresponding to the public hostkey is compromised, attacker could decrypt encrypted communications` and `gain access to information transmitted via SSH`.
+
+How could you prevent the cyber attacker from stealing the key information?
+A9. Preventing the cyber attacker from stealing the key information can be achieved through several measures, like:
+
+- `Use strong, unique SSH keys` and `regularly rotate` to minimize surface for compromise.
+- `Implement strict access controls` to limit who can access the server and its SSH keys.
+- `Use multi-factor authentication (MFA)` to add an extra layer of security.
+- `Monitor and log SSH access` to detect any suspicious activity or unauthorized attempts to access the server.
+- `Keep the server and its software up to date` with the latest security patches to reduce vulnerabilities that could be exploited by attackers.
+- `Use network security measures` such as firewalls and intrusion detection/prevention systems to protect against unauthorized access attempts.
+
+##### Lab Summary
+
+**Highly Vulnerable Ports**
+
+Many ports must be open for a host to function in a normal computing and communication environment. However, these common ports should be monitored regularly to ensure they are not compromised and being used to attack a victim, provide unauthorized remote access, or being used to hijack a host to participate in a distributed attack on other victims.
+
+`Port 21 of TCP is one of the most popular ports for attackers`. This `port is designed to transmit and receive files from one host to another`. Attackers use this port to perform the following types of malicious activity:
+
+- Unauthorized transfer, deletion, and modification of files
+- Unauthorized transfer of malicious code or payloads
+- Anonymous authentication to host file systems
+- Inject malicious scripts (e.g. XSS attack)
+- Impact the availability of other host services
+
+Another common target is port 23 (Telnet). This port provides authorized remote access to an IP host. This port poses a vulnerability because the data transferred is in plaintext. Attackers use this port to perform the following types of malicious activity:
+
+- Gain unauthorized remote access to a host
+- Plant backdoors and other types of malicious code
+- View sensitive data and credentials
+- Perform man-in-the-middle attacks
+- Impact the availability of other host services
+
+Another favorite port for attackers is `port 53`. This port is `used for DNS or looking up domain names when browsing the internet or transferring information`. This port is the `most common exit route` for the attacker `after an attack`. Because this `port is rarely monitored`, attackers `use this port to exit after clearing files, logs, and other information` to cover their tracks.
+
+The `most common port used by attackers is TCP port 80`. This `port transfers webpages between a web server and the host browser`. Attackers use this port to perform the following types of malicious activity:
+
+- Unauthorized transfer, deletion, and modification of data
+- Unauthorized transfer of malicious code or payloads
+- Injection of malicious scripts (e.g. XSS attack)
+- Impact the availability of other host services
+
+#### Lab - Linux Servers
+
+##### Objectives
+
+use the Linux command line to identify servers running on a given computer.
+
+Part 1: Servers
+
+Part 2: Using Telnet to Test TCP Services
+
+##### Questions
+
+Display the services currently running.
+
+Many different programs can be running on a given computer, especially a computer running a Linux operating system. Many programs run in the background so users may not immediately detect what programs are running on a given computer. In Linux, running programs are also called processes.
+
+Note: The output of ps command will differ because it will be based on the state of theCyberOps Workstation VM.
+
+a. Use the ps command to display all the programs running in the background:
+
+Why was it necessary to run ps as root (prefacing the command `sudo ps –elf` with sudo)?
+A1.
+must be admin acc, analyst is a regular user account. Some processes do not belong to the analyst user ergo wont display if ps was executed as user.
+
+How is the process hierarchy represented by ps?
+cmds:
+`sudo /usr/sbin/nginx`
+`sudo ps –ejH`
+A2.
+Indentation is used to represent the process hierarchy. The parent process is shown on the left, and child processes are indented to the right.
+What is the meaning of the –t, -u, –n, –a and –p options in netstat? (use man netstat to answer)
+A3.
+
+| Option | Description                  |
+| ------ | ---------------------------- |
+| -t     | Display TCP connections      |
+| -u     | Display UDP connections      |
+| -n     | Display numerical addresses  |
+| -a     | Display all connections      |
+| -p     | Display the process ID (PID) |
+
+Is the order of the options important to netstat?
+A4. no, irrelevant
+
+Clients will connect to a port and, using the correct protocol, request information from a server. The netstat output above displays a number of services that are currently listening on specific ports. Interesting columns are:
+
+The first column shows the Layer 4 protocol in use (UDP or TCP, in this case).
+The third column uses the <ADDRESS:PORT> format to display the local IP address and port on which a specific server is reachable. The IP address 0.0.0.0 signifies that the server is currently listening on all IP addresses configured in the computer.
+The fourth column uses the same socket format <ADDRESS:PORT> to display the address and port of the device on the remote end of the connection. 0.0.0.0:\* means that no remote device is currently utilizing the connection.
+The fifth column displays the state of the connection.
+The sixth column displays the process ID (PID) of the process responsible for the connection. It also displays a short name associated to the process.
+
+Based on the netstat output shown in item (d), what is the Layer 4 protocol, connection status, and PID of the process running on port 80?
+A5.
+80 0 0 ? 00:00:00 kintegrityd
+official: TCP, LISTEN and 395.
+
+While port numbers are just a convention, can you guess what kind of service is running on port 80 TCP?
+A6.
+Port 80 is the standard network port for HTTP. unencrypted protocol used to transfer web pages. probably a webserver?
+Secure HTTPS traffic typically uses port 443
+
+The process PID 395 is nginx. How could that be concluded from the output above?
+A7.
+i got:
+[analyst@secOps ~]$ sudo ps -elf | grep 395
+0 S analyst 1582 1396 0 80 0 - 1473 pipe_r 11:53 pts/0 00:00:00 grep 395
+
+but based on: 1 S root 395 1 0 80 0 - 1829 19:33 ? 00:00:00 nginx: master process /usr/bin/nginx
+
+root nginx master proc is running on 395
+
+What is nginx? What is its function? (Use google to learn about nginx)
+A8.
+`Nginx`: `high-performance web server and reverse proxy server`. It is `designed to handle a large number of concurrent connections` efficiently, making it `suitable for serving static content, load balancing`, and acting as a `reverse proxy for web applications`. Nginx can also be `used for caching, SSL termination`, and as a `mail proxy server`. Its `architecture allows` it to handle multiple `requests simultaneously`, which contributes to its popularity `in high-traffic environments`.
+
+The second line shows that process 396 is owned by a user named http and has process number 395 as its parent process. What does that mean? Is this common behavior?
+A9.
+yes, its a worker process started on 396 under the http username. because nginx runs itself for every client that connects via port 80 TCP
+
+Why is the last line showing grep 395?
+A10.
+ps output filter. grep was still running during compilation ergo included in output
+
+Why was the error sent as a web page?
+A11.
+400 Bad Req because nginx is a server so only speaks HTML protocol
+
+Use Telnet to connect to port 68. What happens? Explain.
+A12.
+
+```linux
+[analyst@secOps ~]$ telnet 127.0.0.1 68
+Trying 127.0.0.1...
+telnet: Unable to connect to remote host: Connection refused
+```
+
+because port 68 is reserved for DHCP client-server communication.
+also Telnet is a TCP-based protocol so cant connect to UDP ports.
+
+What are the advantages of using netstat?
+A13.
+
+- It provides a quick overview of all active network connections and listening ports.
+- It can be used to identify potential security issues or unauthorized access attempts.
+- It helps in troubleshooting network problems by showing the state of each connection.
+
+official: display all the connections currently present on a computer. Source and destination addresses, ports, and process IDs can also be displayed, providing a quick overview of all connections present on a computer.
+
+What are the advantages of using Telnet? Is it safe?
+A14.
+
+- Telnet allows users to connect to remote servers and devices for management and troubleshooting.
+- It can be used to test connectivity to specific ports and services.
+- It is not safe for transmitting sensitive information, as it sends data in plaintext, making it vulnerable to interception and eavesdropping. For secure communication, SSH is recommended instead of Telnet.
+
+ONLY SAFE NOT USED AS REMOTE SHELL - so no, it isnt safe. but officially: safe to quickly test or gather information about a given network service.
+
 ### Basic Server Administration
 
 ### Linux File System
