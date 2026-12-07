@@ -4882,7 +4882,7 @@ b. If necessary, enter Ctrl + C to exit out of the previous command.
 C. Log files are very important for troubleshooting. Assume that a user of that specific system reported that all network operations were slow around 4:20 am on May 19.
 Can you find evidence of that in the log entries shown above? If so, in what lines? Explain.
 
-Answer Area
+A3. May 19, 04:19:53 - 04:21:27: network card flapping. log entries confirm user report.
 
 ### Linux File System
 
