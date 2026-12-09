@@ -4886,9 +4886,903 @@ A3. May 19, 04:19:53 - 04:21:27: network card flapping. log entries confirm user
 
 ### Linux File System
 
+There are many different kinds of file systems, varying in properties of speed, flexibility, security, size, structure, logic and more. It is up to the administrator to decide which file system type best suits the operating system and the files it will store.
+
+#### file system types commonly found and supported by Linux
+
+`ext2 (second extended file system)`: ext2 was the default file system in several major Linux distributions until `supplanted by ext3`.
+Almost fully compatible with ext2, ext3 also supports journaling (see below).
+`ext2 is still the file system of choice for flash-based storage media because its lack of a journal increases performance and minimizes the number of writes`.
+Because flash memory devices have a limited number of write operations, minimizing write operations increases the device’s lifetime.
+However, `contemporary Linux kernels also support ext4`, an even more modern file system, with `better performance` and which `can also operate in a journal-less mode`.
+
+ext3 (third extended file system): ext3 is a journaled file system designed to improve the existing ext2 file system.
+A journal, the main feature added to ext3, is a technique used to minimize the risk of file system corruption in the event of sudden power loss.
+The file systems keeps a log (or journal) of all the file system changes about to be made.
+If the computer crashes before the change is complete, the journal can be used to restore or correct any eventual issues created by the crash.
+The maximum file size in ext3 file systems is 32 TB.
+
+ext4 (fourth extended file system): Designed as a successor of ext3, ext4 was created based on a series of extensions to ext3.
+While the extensions improve the performance of ext3 and increase supported file sizes, Linux kernel developers were concerned about stability issues and were opposed to adding the extensions to the stable ext3.
+The ext3 project was split in two; one kept as ext3 and its normal development and the other, named ext4, incorporated the mentioned extensions.
+
+NFS (Network File System): NFS is a network-based file system, allowing file access over the network.
+From the user standpoint, there is no difference between accessing a file stored locally or on another computer on the network.
+NFS is an open standard which allows anyone to implement it.
+
+CDFS (Compact Disc File System): CDFS was created specifically for optical disk media.
+
+Swap File System: The swap file system is used by Linux when it runs out of RAM.
+Technically, it is a swap partition that does not have a specific file system, but it is relevant to the file system discussion.
+When this happens, the kernel moves inactive RAM content to the swap partition on the disk.
+While swap partitions (also known as swap space) can be useful to Linux computers with a limited amount of memory, they should not be considered as a primary solution.
+Swap partition is stored on disk which has much lower access speeds than RAM.
+
+HFS Plus or HFS+ (Hierarchical File System Plus)
+
+- A file system used by Apple in its Macintosh computers.
+- The Linux kernel includes a module for mounting HFS+ for read-write operations.
+
+APFS (Apple File System): updated file system used by Apple devices. It provides strong encryption, optimized for flash and solid-state drives.
+
+Master Boot Record (MBR): Located in the first sector of a partitioned computer, the MBR stores all the information about the way in which the file system is organized.
+The MBR quickly hands over control to a loading function, which loads the OS.
+
+Mounting is the term used for the process of assigning a directory to a partition. After a successful mount operation, the file system contained on the partition is accessible through the specified directory. In this context, the directory is called the mounting point for that file system. Windows users may be familiar with a similar concept: the drive letter.
+
+The command output shows the output of the mount command issued in the Cisco CyberOPS VM.
+
+```output
+[analyst@secOps ~]$ mount
+proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
+sys on /sys type sysfs (rw,nosuid,nodev,noexec,relatime)
+dev on /dev type devtmpfs (rw,nosuid,relatime,size=494944k,nr_inodes=123736,mode=755)
+run on /run type tmpfs (rw,nosuid,nodev,relatime,mode=755)
+/dev/sda1 on / type ext4 (rw,relatime)
+securityfs on /sys/kernel/security type securityfs (rw,nosuid,nodev,noexec,relatime)
+tmpfs on /dev/shm type tmpfs (rw,nosuid,nodev)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=000)
+tmpfs on /sys/fs/cgroup type tmpfs (ro,nosuid,nodev,noexec,mode=755)
+cgroup2 on /sys/fs/cgroup/unified type cgroup2 (rw,nosuid,nodev,noexec,relatime,nsdelegate)
+cgroup on /sys/fs/cgroup/systemd type cgroup (rw,nosuid,nodev,noexec,relatime,xattr,name=systemd)
+pstore on /sys/fs/pstore type pstore (rw,nosuid,nodev,noexec,relatime)
+none on /sys/fs/bpf type bpf (rw,nosuid,nodev,noexec,relatime,mode=700)
+cgroup on /sys/fs/cgroup/rdma type cgroup (rw,nosuid,nodev,noexec,relatime,rdma)
+cgroup on /sys/fs/cgroup/cpu,cpuacct type cgroup (rw,nosuid,nodev,noexec,relatime,cpu,cpuacct)
+cgroup on /sys/fs/cgroup/blkio type cgroup (rw,nosuid,nodev,noexec,relatime,blkio)
+cgroup on /sys/fs/cgroup/hugetlb type cgroup (rw,nosuid,nodev,noexec,relatime,hugetlb)
+cgroup on /sys/fs/cgroup/cpuset type cgroup (rw,nosuid,nodev,noexec,relatime,cpuset)
+cgroup on /sys/fs/cgroup/devices type cgroup (rw,nosuid,nodev,noexec,relatime,devices)
+cgroup on /sys/fs/cgroup/pids type cgroup (rw,nosuid,nodev,noexec,relatime,pids)
+cgroup on /sys/fs/cgroup/memory type cgroup (rw,nosuid,nodev,noexec,relatime,memory)
+cgroup on /sys/fs/cgroup/net_cls,net_prio type cgroup (rw,nosuid,nodev,noexec,relatime,net_cls,net_prio)
+cgroup on /sys/fs/cgroup/perf_event type cgroup (rw,nosuid,nodev,noexec,relatime,perf_event)
+cgroup on /sys/fs/cgroup/freezer type cgroup (rw,nosuid,nodev,noexec,relatime,freezer)
+systemd-1 on /proc/sys/fs/binfmt_misc type autofs
+(rw,relatime,fd=29,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=11792)
+debugfs on /sys/kernel/debug type debugfs (rw,nosuid,nodev,noexec,relatime)
+tracefs on /sys/kernel/tracing type tracefs (rw,nosuid,nodev,noexec,relatime)
+hugetlbfs on /dev/hugepages type hugetlbfs (rw,relatime,pagesize=2M)
+mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
+tmpfs on /tmp type tmpfs (rw,nosuid,nodev)
+```
+
+When issued with no options, mount returns the list of file systems currently mounted in a Linux computer. While many of the file systems shown are out of the scope of this course, notice the root file system (highlighted). The root file system is represented by the “/” symbol and holds all files in the computer by default. It is also shown in the output that the root file system was formatted as ext4 and occupies the first partition of the first drive (/dev/sda1).
+
+#### Linux Roles and File Permissions
+
+In Linux, most system entities are treated as files. In order to organize the system and enforce boundaries within the computer, Linux uses file permissions. File permissions are built into the file system structure and provide a mechanism to define permissions on every file. Every file in Linux carries its file permissions, which define the actions that the owner, the group, and others can perform with the file. The possible permission rights are Read, Write and Execute. The ls command with the -l parameter lists additional information about the file.
+
+Consider the output of the ls -l command in the command output.
+
+```output
+[analyst@secOps ~]$ ls -l space.txt
+-rwxrw-r-- 1 analyst staff 253 May 20 12:49 space.txt
+(1) (2) (3)(4) (5) (6) (7)
+```
+
+The output provides a lot of information about the file space.txt.
+
+The `first field of the output` displays the `permissions` that are `associated with space.txt (-rwxrw-r--)`. `File permissions are always displayed in order: User, Group,` and `Other`.
+
+The file` space.txt has the following permissions`:
+
+- `dash (-)` means that this `is a file`. For `directories`, the first dash would be a “`d`”.
+- `first set of characters` is for `user permission (rwx )`. The user, analyst, who owns the file can Read, Write and eXecute the file.
+- `second` set of characters is for `group permissions (rw-)`. The `group, staff`, who owns the file can `Read and Write` to the file.
+- `third` set of characters is for any `other` user or group permissions `(r--)`. Any `other` user or group on the computer can only `Read` the file.
+- `second field` defines the `number of hard links` to the file (the `number 1 after the permissions`). A `hard link creates another file` with a `different name linked to the same place in the file system` (aka `inode`). This is in contrast to a symbolic link, which is discussed on the next page.
+- `third and fourth field` display the `user (analyst)` and `group (staff)` who own the file, respectively.
+- `fifth field` displays the `file size in bytes`. The `space.txt file` has `253 bytes`.
+- `sixth field` displays the `date and time` of the `last modification`.
+- `seventh field` displays the `file name`.
+
+Use octal values to define permissions.
+
+| Binary | Octal | Permission | Description             |
+| ------ | ----- | ---------- | ----------------------- |
+| 000    | 0     | ---        | No access               |
+| 001    | 1     | -x         | Execute only            |
+| 010    | 2     | -w-        | Write only              |
+| 011    | 3     | -wx        | Write and execute       |
+| 100    | 4     | r--        | Read only               |
+| 101    | 5     | r-x        | Read and execute        |
+| 110    | 6     | rw-        | Read and write          |
+| 111    | 7     | rwx        | Read, write and execute |
+
+File permissions are a fundamental part of Linux and cannot be broken. A user has only the rights to a file that the file permissions allow. The only user that can override file permission on a Linux computer is the root user. Because the root user has the power to override file permissions, the root user can write to any file. Because everything is treated as a file, the root user has full control over a Linux computer. Root access is often required before performing maintenance and administrative tasks. Because of the power of the root user, root credentials should use strong passwords and not be shared with anyone other than system administrators and other high-level users.
+
+#### Hard Links and Symbolic Links
+
+A `hard link` is `another file that points to the same location as the original file`. Use the command `ln` to `create a hard link`. The `first argument is the existing file` and the `second argument is the new file`.
+
+As shown in the command output, the file space.txt is linked to space.hard.txt and the link field now shows 2.
+
+```log
+[analyst@secOps ~]$ ln space.txt space.hard.txt
+[analyst@secOps ~]$
+[analyst@secOps ~]$ ls -l space*
+-rw-r--r-- 2 analyst analyst 239 May 7 18:18 space.hard.txt
+-rw-r--r-- 2 analyst analyst 239 May 7 18:18 space.txt
+[analyst@secOps ~]$
+[analyst@secOps ~]$ echo "Testing hard link" >> space.hard.txt
+[analyst@secOps ~]$
+[analyst@secOps ~]$ ls -l space*
+-rw-r--r-- 2 analyst analyst 257 May 7 18:19 space.hard.txt
+-rw-r--r-- 2 analyst analyst 257 May 7 18:19 space.txt
+[analyst@secOps ~]$
+[analyst@secOps ~]$ rm space.hard.txt
+[analyst@secOps ~]$
+[analyst@secOps ~]$ more space.txt
+Space... The final frontier…
+These are the voyages of the Starship Enterprise. Its continuing mission:
+- To explore strange new worlds…
+- To seek out new life; new civilizations…
+- To boldly go where no one has gone before!
+Testing hard link
+[analyst@secOps ~]$
+```
+
+Both files point to the same location in the file system. If you change one file, the other is changed, as well. The echo command is used to add some text to space.txt. Notice that the file size for both space.txt and space.hard.txt increased to 257 bytes. If you delete the space.hard.txt with the rm command (remove), the space.txt file still exists, as verified with the more space.txt command.
+
+A `symbolic link` AKA `symlink` or `soft link`, is `similar to a hard link` in that `applying changes to the symbolic link will also change the original file`. As shown in the command output below, use the `ln` command option `-s` to `create a symbolic link`.
+
+```log
+[analyst@secOps ~]$ echo "Hello World!" > test.txt
+[analyst@secOps ~]$
+[analyst@secOps ~]$ ln -s test.txt mytest.txt
+[analyst@secOps ~]$
+[analyst@secOps ~]$ echo "It's a lovely day!" >> mytest.txt
+[analyst@secOps ~]$
+[analyst@secOps ~]$ more test.txt
+Hello World!
+It's a lovely day!
+[analyst@secOps ~]$
+[analyst@secOps ~]$ rm test.txt
+[analyst@secOps ~]$
+[analyst@secOps ~]$ more mytest.txt
+more: stat of mytest.txt failed: No such file or directory
+[analyst@secOps ~]$
+[analyst@secOps ~]$ ls -l mytest.txt
+lrwxrwxrwx 1 analyst analyst 8 May 7 20:17 mytest.txt -> test.txt
+[analyst@secOps ~]$
+```
+
+N.B. `Adding a line of text to test.txt` also `adds the line to mytest.txt`. However, `unlike a hard link`, `deleting the original text.txt` file `means` that `mytext.txt is now linked to a file that no longer exists`, as shown with commands: `more mytest.txt` and `ls -l mytest.txt`.
+
+Although `symbolic links have a single point of failure` (the underlying file), symbolic links have `several benefits over hard links`:
+
+`Locating hard links` is `more difficult`. `Symbolic links show the location of the original file in the ls -l command`, as shown in the last line of output in the previous command output `(mytest.txt -> test.txt).`
+`Hard links` are `limited to the file system in which they are created`. `Symbolic links` can `link to a file in another file system.`
+`Hard links cannot link to a directory` because the `system itself uses hard links to define the hierarchy of the directory structure`. However, `symbolic links` can `link to directories`.
+
+#### Lab - Navigating the Linux Filesystem and Permission Settings
+
+Objectives
+
+In this lab, you will use familiarize yourself with Linux filesystems.
+
+Part 1: Exploring Filesystems in Linux
+
+Part 2: File Permissions
+
+Part 3: Symbolic Links and other Special File Types
+
+Objectives
+
+In this lab, you will use familiarize yourself with Linux filesystems.
+
+Part 1: Exploring Filesystems in Linux
+
+Part 2: File Permissions
+
+Part 3: Symbolic Links and other Special File Types
+
+Required Resources
+
+CyberOps Workstation VM
+Instructions
+
+Part 1: Exploring Filesystems in Linux
+
+The Linux filesystem is one of its most popular features. While Linux supports many different types of filesystems, this lab focuses on the ext family, one the most common filesystems found on Linux.
+
+Step 1: Access the command line.
+
+Launch the CyberOps Workstation VM and open a terminal window.
+
+Step 2: Display the filesystems currently mounted.
+
+Filesystems must be mounted before they can be accessed and used. In computing, mounting a filesystem means to make it accessible to the operating system. Mounting a filesystem is the process of linking the physical partition on the block device (hard drive, SSD drive, pen drive, etc.) to a directory, through which the entire filesystem can be accessed. Because the aforementioned directory becomes the root of the newly mounted filesystem, it is also known as mounting point.
+
+a. Use the lsblk command to display all block devices:
+
+````log
+[analyst@secOps ~]$ lsblk
+NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINT
+sda 8:0 0 10G 0 disk
+└─sda1 8:1 0 10G 0 part /
+sdb 8:16 0 1G 0 disk
+└─sdb1 8:17 0 1023M 0 part
+sr0 11:0 1 1024M 0 rom
+```s
+
+The output above shows that the CyberOps Workstation VM has three block devices installed: sr0, sda and sdb. The tree-like output also shows partitions under sda and sdb. Conventionally, /dev/sdX is used by Linux to represent hard drives, with the trailing number representing the partition number inside that device. Computers with multiple hard drives would likely display more /dev/sdX devices. If Linux was running on a computer with four hard drives for example, it would show them as /dev/sda, /dev/sdb, /dev/sdc and /dev/sdd, by default. The output implies that sda and sdb are hard drives, each one containing a single partition. The output also shows that sda is a 10GB disk while sdb has 1GB.
+
+Note: Linux often displays USB flash drives as /dev/sdX as well, depending on their firmware type.
+
+b. Use the mount command to display more detailed information on the currently mounted filesystems in the CyberOps Workstation VM.
+
+```log
+[analyst@secOps ~]$ mount
+proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
+sys on /sys type sysfs (rw,nosuid,nodev,noexec,relatime)
+dev on /dev type devtmpfs (rw,nosuid,relatime,size=1030408k,nr_inodes=218258,mode=755)
+run on /run type tmpfs (rw,nosuid,nodev,relatime,mode=755)
+/dev/sda1 on / type ext4 (rw,relatime)
+securityfs on /sys/kernel/security type securityfs (rw,nosuid,nodev,noexec,relatime)
+tmpfs on /dev/shm type tmpfs (rw,nosuid,nodev)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=000)
+tmpfs on /sys/fs/cgroup type tmpfs (ro,nosuid,nodev,noexec,mode=755)
+<output omitted>
+````
+
+Many of the filesystems above are out of scope of this course and irrelevant to the lab. Let’s focus on the root filesystem, the filesystem stored in /dev/sda1. The root filesystem is where the Linux operating system itself is stored; all the programs, tools, configuration files are stored in root filesystem by default.
+
+C. Run the mount command again, but this time, use the pipe | to send the output of mount to grep to filter the output and display only the root filesystem:
+
+[analyst@secOps ~]$ mount | grep sda1
+/dev/sda1 on / type ext4 (rw,relatime)
+In the filtered output above, mount shows us that the root filesystem is located in the first partition of the sda block device (/dev/sda1). We know this is the root filesystem because of the mounting point used: “/” (the slash symbol). The output also tells us the type of formatting used in the partition, ext4 in this case. The information in between parentheses relates to the partition mounting options.
+
+d. Issue the following two commands below on the Security Workstation VM:
+
+[analyst@secOps ~]$ cd /
+[analyst@secOps /]$ ls -l
+What is the meaning of the output? Where are the listed files physically stored?
+
+A. / root.
+officially: The first command changes the directory to the root directory. The root directory is the highest level of the filesystems. Because /dev/sda1 is mounted on the root directory (“/”), by listing the files in the root directory, the user is actually listing files physically stored in the root of the /dev/sda1 filesystem.
+
+Why is /dev/sdb1 not shown in the output above?
+
+A. unmounted.
+
+Step 3: Manually mounting and unmounting filesystems
+
+The mount command can also be used to mount and unmount filesystems. As seen in Step 1, the CyberOps Workstation VM has two hard drives installed. The first one was recognized by the kernel as /dev/sda while the second was recognized as /dev/sdb. Before a block device can be mounted, it must have a mounting point.
+
+a. Use the ls -l command to verify that the directory second_drive is in the analyst's home directory.
+
+```log
+[analyst@secOps /]$ cd ~
+[analyst@secOps ~]$ ls –l
+total 28
+drwxr-xr-x 2 analyst analyst 4096 Sep 26 2014 Desktop
+drwx------ 3 analyst analyst 4096 Jul 14 11:28 Downloads
+drwxr-xr-x 9 analyst analyst 4096 Jul 25 16:27 lab.support.files
+drwxr-xr-x 2 analyst analyst 4096 Mar 3 15:56 second_drive
+-rw-r--r-- 1 analyst analyst 142 Aug 16 15:11 some_text_file.txt
+-rw-r--r-- 1 analyst analyst 254 Aug 16 13:38 space.txt
+```
+
+Note: If the directory second_drive does not exist, use the mkdir second_drive command to create it.
+
+[analyst@secOps ~]$ mkdir second_drive
+Note: Depending on the state of your VM, your listing will most likely have different files and directories.
+
+b. Use ls -l again to list the contents of the newly created second_drive directory.
+
+[analyst@secOps ~]$ ls -l second_drive/
+total 0
+Notice that the directory is empty.
+
+C. Use the mount command to mount /dev/sdb1 on the newly created second_drive directory. The syntax of mount is: mount [options] .
+
+[analyst@secOps ~]$ sudo mount /dev/sdb1 ~/second_drive/
+[sudo] password for analyst:
+No output is provided which means the mounting process was successful.
+
+d. Now that the /dev/sdb1 has been mounted on /home/analyst/second_drive, use ls -l to list the contents of the directory again.
+
+```log
+[analyst@secOps ~]$ ls -l second_drive/
+total 20
+drwx------ 2 root root 16384 Mar 3 10:59 lost+found
+-rw-r--r-- 1 root root 183 Mar 3 15:42 myFile.txt
+```
+
+Why is the directory no longer empty? Where are the listed files physically stored?
+
+A. mounted drive and created link entry point to files physically stored on vdb1
+
+After the mount, /home/analyst/second_drive becomes the entry point to the filesystem physically stored in /dev/vdb1.
+
+e. Issue the mount command with no options again to display detailed information about the /dev/sdb1 partition. As before, use the grep command to display only the /dev/sdX filesystems:
+
+[analyst@secOps ~]$ mount | grep /dev/sd
+/dev/sda1 on / type ext4 (rw,relatime)
+/dev/sdb1 on /home/analyst/second_drive type ext4 (rw,relatime)
+f. Unmounting filesystems is just as simple. Make sure you change the directory to something outside of the mounting point and use the umount command, as shown below:
+
+[analyst@secOps ~]$ sudo umount /dev/sdb1
+[sudo] password for analyst:
+[analyst@secOps ~]$
+[analyst@secOps ~]$ ls -l second_drive/
+total 0
+Part 2: File Permissions
+
+Linux filesystems have built-in features to control the ability of the users to view, change, navigate, and execute the contents of the filesystem. Essentially, each file in filesystems carries its own set of permissions, always carrying a set of definitions about what users and groups can do with the file.
+
+Step 1: Visualize and Change the File Permissions.
+
+a. Navigate to /home/analyst/lab.support.files/scripts/.
+
+[analyst@secOps ~]$ cd lab.support.files/scripts/
+b. Use the ls -l command to display file permissions.
+
+```log
+[analyst@secOps scripts]$ ls -l
+total 60
+-rwxr-xr-x 1 analyst analyst 190 Jun 13 09:45 configure_as_dhcp.sh
+-rwxr-xr-x 1 analyst analyst 192 Jun 13 09:45 configure_as_static.sh
+-rwxr-xr-x 1 analyst analyst 3459 Jul 18 10:09 cyberops_extended_topo_no_fw.py
+-rwxr-xr-x 1 analyst analyst 4062 Jul 18 10:09 cyberops_extended_topo.py
+-rwxr-xr-x 1 analyst analyst 3669 Jul 18 10:10 cyberops_topo.py
+-rw-r--r-- 1 analyst analyst 2871 Apr 28 11:27 cyops.mn
+-rwxr-xr-x 1 analyst analyst 458 May 1 13:50 fw_rules
+-rwxr-xr-x 1 analyst analyst 70 Apr 28 11:27 mal_server_start.sh
+drwxr-xr-x 2 analyst analyst 4096 Jun 13 09:55 net_configuration_files
+-rwxr-xr-x 1 analyst analyst 65 Apr 28 11:27 reg_server_start.sh
+-rwxr-xr-x 1 analyst analyst 189 Dec 15 2016 start_ELK.sh
+-rwxr-xr-x 1 analyst analyst 85 Dec 22 2016 start_miniedit.sh
+-rwxr-xr-x 1 analyst analyst 76 Jun 22 11:38 start_pox.sh
+-rwxr-xr-x 1 analyst analyst 106 Jun 27 09:47 start_snort.sh
+-rwxr-xr-x 1 analyst analyst 61 May 4 11:45 start_tftpd.sh
+```
+
+Consider the cyops.mn file as an example. Who is the owner of the file? How about the group?
+
+A. analyst/analyst
+
+Show Answer
+The permissions for cyops.mn are –rw-r--r--. What does that mean?
+
+A. - file
+rw- read write user permissions (not exe)
+r-- read only other user permission
+r-- read only
+
+officially: owner of the file (the analyst user) can read and write to the file but not execute it (-rw). Members of the analyst group other than the owner can only read the file (-r-), no execution or writing is allowed. All other users are not allowed to write or execute that file.
+
+C. The touch command is very simple and useful. It allows for the quick creation of an empty text file. Use the command below to create an empty file in the /mnt directory:
+
+[analyst@secOps scripts]$ touch /mnt/myNewFile.txt
+touch: cannot touch '/mnt/myNewFile.txt': Permission denied
+Why was the file not created? List the permissions, ownership and content of the /mnt directory and explain what happened. With the addition of -d option, it lists the permission of the parent directory. Record the answer in the lines below.
+
+```log
+[analyst@secOps ~]$ ls -ld /mnt
+drwxr-xr-x 2 root root 4096 Jan 5 2018 /mnt
+A. d dir
+rwx read, write, exec root user
+r-x group
+r-x other
+```
+
+official: The permissions of /mnt directory is owned by the root user, with permissions drwxr-xr-x. This way, only the root user is allowed to write to the /mnt folder.
+The permissions of /mnt directory is owned by the root user, with permissions drwxr-xr-x. This way, only the root user is allowed to write to the /mnt folder.
+
+What can be done for the touch command shown above to be successful?
+
+A. sudo
+
+The command can be executed as root (adding sudo before it) or the permissions of the /mnt directory can be modified.
+
+d. The chmod command is used to change the permissions of a file or directory. As before, mount the /dev/sdb1 partition on the /home/analyst/second_drive directory created earlier in this lab:
+
+[analyst@secOps ~]$ sudo mount /dev/sdb1 ~/second_drive/
+e. Change to the second_drive directory and list the contents of it:
+
+```log
+[analyst@secOps ~]$ cd ~/second_drive
+[analyst@secOps second_drive]$ ls -l
+total 20
+drwx------ 2 root root 16384 Mar 3 10:59 lost+found
+-rw-r--r-- 1 root root 183 Mar 3 15:42 myFile.txt
+```
+
+What are the permissions of the myFile.txt file?
+
+A. - file
+rw- read write only
+r-- read only
+r-- read only
+
+-rw-r--r--
+
+f. Use the chmod command to change the permissions of myFile.txt.
+
+```log
+[analyst@secOps second_drive]$ sudo chmod 665 myFile.txt
+[analyst@secOps second_drive]$ ls -l
+total 20
+drwx------ 2 root root 16384 Mar 3 10:59 lost+found
+-rw-rw-r-x 1 root root 183 Mar 3 15:42 myFile.txt
+```
+
+Did the permissions change? What are the permissions of myFile.txt?
+
+A. no.
+
+- file
+  rw- read write only user
+  rw- read write group
+  r-x read execute other
+  -rw-rw-r-x
+
+The chmod command takes permissions in the octal format. In that way, a breakdown of the 665 is as follows:
+
+6 in octal is 110 in binary. Assuming each position of the permissions of a file can be 1 or 0, 110 means rw- (read=1, write=1 and execute=0).
+
+Therefore, the chmod 665 myFile.txt command changes the permissions to:
+
+`Owner`: `rw-` (`6` in `octal` or `110` in `binary`)
+
+`Group`: `rw-` (`6` in octal or `110` in `binary`)
+
+`Other`: `r-x` (`5` in octal or `101` in `binary`)
+
+What command would change the permissions of myFile.txt to rwxrwxrwx, granting any user in the system full access to the file?
+
+A. `sudo chmod [user] [file]`
+
+`sudo chmod 777 myFile.txt`
+
+g. The chown command is used to change ownership of a file or directory. Issue the command below to make root the owner of the myFile.txt:
+
+```log
+[analyst@secOps second_drive]$ sudo chown analyst myFile.txt
+[sudo] password for analyst:
+[analyst@secOps second_drive]$ ls -l
+total 20
+drwx------ 2 root root 16384 Mar 3 10:59 lost+found
+-rw-rw-r-x 1 analyst root 183 Mar 3 15:42 myFile.txt
+[analyst@secOps second_drive]$
+```
+
+Note: To change both the owner and the group to analyst at the same time, use the sudo chown analyst:analyst myFile.txt format.
+
+h. Now that analyst is the file owner, try appending the word ‘test’ to the end of myFile.txt.
+
+```log
+[analyst@secOps second_drive]$ echo test >> myFile.txt
+[sudo] password for analyst:
+[analyst@secOps second_drive]$ cat myFile.txt
+```
+
+Was the operation successful? Explain.
+
+A. Yes. owner: analyst, file and the permissions set to 665. permissions: owner, users in root group can make changes
+
+Yes. analyst is the owner of the file and the permissions are still set to 665 as before. The permissions as they are, allow the owner and users in the root group to make changes to the file.
+
+Step 2: Directory and Permissions
+
+Similar to regular files, directories also carry permissions. Both files and directories have 9 bits for the permissions of the owner/user, the group, and others. There are also three more bits for special permissions: setuid, setgid, and sticky which is beyond the scope of this lab.
+
+a. Change back to the /home/analyst/lab.support.files directory and issue the ls -l command to list all the files with details:
+
+```log
+[analyst@secOps second_drive]$ cd ~/lab.support.files/
+[analyst@secOps lab.support.files]$ ls -l
+total 580
+-rw-r--r-- 1 analyst analyst 649 Jun 28 18:34 apache_in_epoch.log
+-rw-r--r-- 1 analyst analyst 126 Jun 28 11:13 applicationX_in_epoch.log
+drwxr-xr-x 4 analyst analyst 4096 Aug 7 15:29 attack_scripts
+-rw-r--r-- 1 analyst analyst 102 Jul 20 09:37 confidential.txt
+-rw-r--r-- 1 analyst analyst 2871 Dec 15 2016 cyops.mn
+-rw-r--r-- 1 analyst analyst 75 May 24 11:07 elk_services
+-rw-r--r-- 1 analyst analyst 373 Feb 16 16:04 h2_dropbear.banner
+-rw-r--r-- 1 analyst analyst 147 Mar 21 15:30 index.html
+-rw-r--r-- 1 analyst analyst 255 May 2 13:11 letter_to_grandma.txt
+-rw-r--r-- 1 analyst analyst 24464 Feb 7 2017 logstash-tutorial.log
+drwxr-xr-x 2 analyst analyst 4096 May 25 13:01 malware
+-rwxr-xr-x 1 analyst analyst 172 Jul 25 16:27 mininet_services
+drwxr-xr-x 2 analyst analyst 4096 Feb 14 2017 openssl_lab
+drwxr-xr-x 2 analyst analyst 4096 Aug 7 15:25 pcaps
+drwxr-xr-x 7 analyst analyst 4096 Sep 20 2016 pox
+-rw-r--r-- 1 analyst analyst 473363 Feb 16 15:32 sample.img
+-rw-r--r-- 1 analyst analyst 65 Feb 16 15:45 sample.img_SHA256.sig
+drwxr-xr-x 3 analyst analyst 4096 Jul 18 10:10 scripts
+-rw-r--r-- 1 analyst analyst 25553 Feb 13 2017 SQL_Lab.pcap
+```
+
+Compare the permissions of the malware directory with the mininet_services file. What is the difference between beginning part of the malware line and the mininet_services line?
+
+A. d dir; - file
+
+The letter ‘d’ at the beginning of the line indicates that the file type is a directory and not a file. Another difference between file and directory permissions is the execution bit. If a file has its execution bit turned on, it means it can be executed by the system. Directories are different than files with the execution bit set (a file with the execution bit set is an whether a user can enter that directory.
+
+The chmod and chown commands work for directories in the same way they work for files.
+
+Part 3: Symbolic Links and other Special File Types
+
+You have now seen some of the different file types in Linux. The first character in each file listed with the ls –l command shows the file type. The three different types of files in Linux including their sub-types and characters are:
+
+Regular files (-)
+
+Readable files – text files
+Binary files - programs
+Image files
+Compressed files
+Directory files (d)
+
+Folders
+Special Files
+
+- `Block files (b)` – Files used to access physical hardware like mount points to access hard drives.
+- `Character device files (c)` – Files that provide a serial stream of input and output. tty terminals are examples of this type of file.
+- `Pipe files (p)` – A file used to pass information where the first bytes in are the first bytes out. This is also known as FIFO (first in first out).
+- `Symbolic Link files (l)` – Files used to link to other files or directories. There are two types: symbolic links and hard links.
+- `Socket files (s)` – These are used to pass information from application to application in order to communicate over a network.
+
+Step 1: Examine file types.
+
+a. Use the ls -l command to display the files in the /home/analyst folder. Notice the first characters of each line are either a “–“ indicating a file or a “d” indicating a directory.
+
+```log
+[analyst@secOps ~]$ ls -l
+total 28
+drwxr-xr-x 3 analyst analyst 4096 Aug 16 15:15 cyops_folder2
+drwxr-xr-x 2 analyst analyst 4096 Sep 26 2014 Desktop
+drwx------ 3 analyst analyst 4096 Jul 14 11:28 Downloads
+drwxr-xr-x 9 analyst analyst 4096 Jul 25 16:27 lab.support.files
+drwxr-xr-x 3 analyst analyst 4096 Mar 3 18:23 second_drive
+-rw-r--r-- 1 analyst analyst 142 Aug 16 15:11 some_text_file.txt
+-rw-r--r-- 1 analyst analyst 254 Aug 16 13:38 space.txt
+```
+
+b. Produce a listing of the /dev directory. Scroll to the middle of the output and notice how the block files begin with a “b”, the character device files begin with a “c” and the symbolic link files begin with an “l”:
+
+```log
+[analyst@secOps ~]$ ls -l /dev/
+<output omitted>
+crw-rw-rw- 1 root tty 5, 2 May 29 18:32 ptmx
+drwxr-xr-x 2 root root 0 May 23 06:40 pts
+crw-rw-rw- 1 root root 1, 8 May 23 06:41 random
+crw-rw-r-- 1 root root 10, 56 May 23 06:41 rfkill
+lrwxrwxrwx 1 root root 4 May 23 06:41 rtc -> rtc0
+crw-rw---- 1 root audio 253, 0 May 23 06:41 rtc0
+brw-rw---- 1 root disk 8, 0 May 23 06:41 sda
+brw-rw---- 1 root disk 8, 1 May 23 06:41 sda1
+brw-rw---- 1 root disk 8, 16 May 23 06:41 sdb
+brw-rw---- 1 root disk 8, 17 May 23 06:41 sdb1
+drwxrwxrwt 2 root root 40 May 28 13:47 shm
+crw------- 1 root root 10, 231 May 23 06:41 snapshot
+drwxr-xr-x 2 root root 80 May 23 06:41 snd
+brw-rw----+ 1 root optical 11, 0 May 23 06:41 sr0
+lrwxrwxrwx 1 root root 15 May 23 06:40 stderr -> /proc/self/fd/2
+lrwxrwxrwx 1 root root 15 May 23 06:40 stdin -> /proc/self/fd/0
+lrwxrwxrwx 1 root root 15 May 23 06:40 stdout -> /proc/self/fd/1
+crw-rw-rw- 1 root tty 5, 0 May 29 17:36 tty
+crw--w---- 1 root tty 4, 0 May 23 06:41 tty0
+```
+
+C. Symbolic links in Linux are like shortcuts in Windows. There are two types of links in Linux: symbolic links and hard links. The difference between symbolic links and a hard links is that a symbolic link file points to the filename of another file and a hard link file points to the contents of another file. Create two files by using echo:
+
+```
+[analyst@secOps ~]$ echo 'symbolic' > file1.txt
+[analyst@secOps ~]$ cat file1.txt
+symbolic
+[analyst@secOps ~]$ echo 'hard' > file2.txt
+[analyst@secOps ~]$ cat file2.txt
+hard
+```
+
+d. Use ln –s to create a symbolic link to file1.txt, and ln to create a hard link to file2.txt:
+
+[analyst@secOps ~]$ ln –s file1.txt file1symbolic
+[analyst@secOps ~]$ ln file2.txt file2hard
+e. Use the ls –l command and examine the directory listing:
+
+```log
+[analyst@secOps ~]$ ls -l
+total 40
+drwxr-xr-x 3 analyst analyst 4096 Aug 16 15:15 cyops_folder2
+drwxr-xr-x 2 analyst analyst 4096 Sep 26 2014 Desktop
+drwx------ 3 analyst analyst 4096 Jul 14 11:28 Downloads
+lrwxrwxrwx 1 analyst analyst 9 Aug 17 16:43 file1symbolic -> file1.txt
+-rw-r--r-- 1 analyst analyst 9 Aug 17 16:41 file1.txt
+-rw-r--r-- 2 analyst analyst 5 Aug 17 16:42 file2hard
+-rw-r--r-- 2 analyst analyst 5 Aug 17 16:42 file2.txt
+drwxr-xr-x 9 analyst analyst 4096 Jul 25 16:27 lab.support.files
+drwxr-xr-x 3 analyst analyst 4096 Mar 3 18:23 second_drive
+-rw-r--r-- 1 analyst analyst 142 Aug 16 15:11 some_text_file.txt
+-rw-r--r-- 1 analyst analyst 254 Aug 16 13:38 space.txt
+```
+
+Notice how the file file1symbolic is a symbolic link with an l at the beginning of the line and a pointer -> to file1.txt. The file2hard appears to be a regular file, because in fact it is a regular file that happens to point to the same inode on the hard disk drive as file2.txt. In other words, file2hard points to the same attributes and disk block location as file2.txt. The number 2 in the fifth column of the listing for file2hard and file2.txt indicates that there are 2 files hard linked to the same inode. For a directory listing the fifth column indicates the number of directories within the directory including hidden folders.
+
+f. Change the names of the original files: file1.txt and file2.txt, and notice how it effects the linked files.
+
+```log
+[analyst@secOps ~]$ mv file1.txt file1new.txt
+[analyst@secOps ~]$ mv file2.txt file2new.txt
+[analyst@secOps ~]$ cat file1symbolic
+cat: file1symbolic: no such file or directory
+[analyst@secOps ~]$ cat file2hard
+hard
+```
+
+Notice how file1symbolic is now a broken symbolic link because the name of the file that it pointed to file1.txt has changed, but the hard link file file2hard still works correctly because it points to the inode of file2.txt and not its name, which is now file2new.txt.
+
+What do you think would happen to file2hard if you opened a text editor and changed the text in file2new.txt?
+
+A. it would still points to the inode of file2.txt - so cat would display changes made to file2new.txt
+
+Changing the contents of one file would change the contents of the other because they both point to the same inode on the hard disk drive.
+
 ### Working with Linux GUI
 
+#### X Window System
+
+The graphical interface present in most Linux computers is based on the X Window System. Also known as X or X11, X Window is a windowing system designed to provide the basic framework for a GUI. X includes functions for drawing and moving windows on the display device and interacting with a mouse and keyboard.
+
+X works as a server which allows a remote user to use the network to connect, start a graphical application, and have the graphical window open on the remote terminal. While the application itself runs on the server, the graphical aspect of it is sent by X over the network and displayed on the remote computer.
+
+Notice that X does not specify the user interface, leaving it to other programs, such as window managers, to define all the graphical components. This abstraction allows for great flexibility and customization as graphical components such as buttons, fonts, icons, window borders, and color schemes are all defined by the user application. Because of this separation, the Linux GUI varies greatly from distribution to distribution. Examples of window managers are Gnome and KDE. While the look and feel of window managers vary, the main components are still present.
+
+#### Linux GUI
+
+Although an operating system does not require a GUI to function, GUIs are considered more user-friendly than the CLI. The Linux GUI as a whole can be easily replaced by the user. As a result of the large number of Linux distributions, this module focuses on Ubuntu when covering Linux because it is a very popular and user-friendly distribution.
+
+Ubuntu Linux uses Gnome 3 as its default GUI. The goal of Gnome 3 is to make Ubuntu even more user-friendly. The table lists the main UI components of Unity.
+
+| UI Component                  | Description                                                                                                           |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| apps menu                     | Shows icons for the apps that are installed on the system.                                                            |
+| ubuntu dock                   | dock on the left side of the screen that serves as an application launcher and switcher for app favorites.            |
+| top bar                       | This multipurpose menu bar contains a menu for the application that currently has the focus.                          |
+| calender, system message tray | Click the day and time to see the full appointment calendar and any current system messages.                          |
+| activities                    | Switch to application view to switch to or close running applications and/or workspaces.                              |
+| status menu                   | Allows configuration of the network adaptor and other running devices. System configuration changes can be made here. |
+
 ### Working on Linux Host
+
+#### Installing and Running Applications on a Linux Host
+
+Many end-user applications are complex programs written in compiled languages. To aid in the installation process, Linux often includes programs called package managers. A package is the term used to refer to a program and all its supporting files. By using a package manager to install a package, all the necessary files are placed in the correct file system location.
+
+Package managers vary depending on Linux distributions. For example, pacman is used by Arch Linux while dpkg (Debian package) and apt (Advanced Packaging Tool) are used in Debian and Ubuntu Linux distributions.
+
+The command output shows the output of a few apt-get commands used in Debian distributions.
+
+```
+analyst@cuckoo:~$ sudo apt-get update
+[sudo] password for analyst:
+Hit:l http://us.archive.ubuntu.com/ubuntu xenial InRelease
+Get:2 http://us.archive.ubuntu.com/ubuntu xenial-updates InRelease [102 kB]
+Get:3 http://security.ubuntu.com/ubuntu xenial-security InRelease [102 kB]
+Get:4 http://us.archive.ubuntu.com/ubuntu xenial-backports InRelease [102 kB]
+Get:5 http://us.archive.ubuntu.com/ubuntu xenial-updates/main amd64 Packages [534 kB]
+
+Fetched 4,613 kB in 4s (1,003 kB/s)
+Reading package lists... Done
+analyst@cuckoo:~$
+analyst@cuckoo:~$ sudo apt-get upgrade
+Reading package lists Done
+Building dependency tree
+Reading state information... Done
+Calculating upgrade... Done
+The following packages have been kept back:
+linux-generic-hwe-16.04 linux-headers-generic-hwe-16.04
+linux-image-generic-hwe-16.04
+The following packages will be upgraded:
+firefox firefox-locale-en girl.2-javascriptcoregtk-4.0 girl.2-webkit2-4.0 libjavascriptcoregtk-4.0-18
+libwebkit2gtk-4.0-37 libwebkit2gtk-4.0-37-gtk2 libxen-4.6 libxenstore3.0 linux-libc-dev logrotate
+openssh-client
+qemu-block-extra qerau-kvm qemu-system-common qemu-system-x86 qemu-utils
+```
+
+The `apt-get update` command is used to get the package list from the package repository and update the local package database. The `apt-get upgrade` command is used to update all currently installed packages to their latest versions.
+
+#### Keeping the System Up to Date
+AKA patches, OS updates are released periodically by OS companies to address any known vulnerabilities in their operating systems. While companies have update schedules, the release of unscheduled OS updates can happen when a major vulnerability is found in the OS code. Modern operating systems will alert the user when updates are available for download and installation, but the user can check for updates at any time.
+
+| Task                 | Arch        | Debian / Ubuntu      |
+| -------------------- | ----------- | -------------------- |
+| Update System        | pacman      | apt-get update       |
+| Upgrade System       | pacman      | apt-get upgrade      |
+| install by name      | pacman -S   | apt-get install      |
+| install by file      | pacman -U   | dpkg -i              |
+| install by system    | pacman -Syu | apt-get dist-upgrade |
+| remove a pkg by name | pacman -R   | apt-get remove       |
+| update local pkg     | pacman -Syy | apt-get update       |
+| upgrade all pkgs     | pacman -Syu | apt-get upgrade      |
+
+Linux GUI can also be used to manually check and install updates. In Ubuntu for example, to install updates you would click Dash Search Box , type software updater , and then click the Software Updater icon
+
+#### Processes and Forks
+
+A process is a running instance of a computer program. Multitasking operating systems can execute many processes at the same time.
+
+Forking is a method that the kernel uses to allow a process to create a copy of itself. Processes need a way to create new processes in multitasking operating systems. The fork operation is the only way of doing so in Linux.
+
+Forking is important for many reasons. One of them relates to process scalability. Apache, a popular web server, is a good example. By forking itself, Apache is able to serve a large number of requests with fewer system resources than a single-process-based server.
+
+When a process calls a fork, the caller process becomes the parent process, with the newly created process referred to as its child. After the fork, the processes are, to some extent, independent processes; they have different process IDs but run the same program code.
+
+The table lists three commands that are used to manage processes.
+
+| command | description                                 |
+| ------- | ------------------------------------------- |
+| ps      | Display information about running processes |
+| top     | Display and update the top processes        |
+| kill    | Terminate a process                         |
+
+command output shows the output of the top command on a Linux computer.
+
+```log
+[analyst@secOps ~]$ top
+top - 11:29:16 up 0 min, 1 user, load average: 1.09, 0.31, 0.11
+Tasks: 119 total, 1 running, 118 sleeping, 0 stopped, 0 zombie
+%Cpu(s): 5.4 us, 2.0 sy, 0.0 ni, 87.4 id, 2.7 wa, 1.4 hi, 1.0 si, 0.0 st
+MiB Mem :982.8 total,67.9 free,765.8 used,149.1 buff/cache
+MiB Swap :0.0 total,0.0 free,0.0 used.39.3 avail Mem
+PID USERPR NI  VIRT  RES  SHR S  %CPU  %MEMTIME+ COMMAND
+729 analyst20  0  2652376  284472  61076 S  2.7  28.3  0:06.75 Web Con+
+570 analyst20  0  2691388  215728  62404 S  2.0  21.4  0:06.99 firefox
+357 root20  0  267972   91960  18468 S  1.3  9.1  0:01.63 Xorg
+461 analyst20  0  322208  21000  7480 S  1.3  2.1  0:00.67 xfce4-p+
+121 root20  0  0  0  0 S  0.7  0.0  0:00.43 kswapd0
+1 root20  0  174376  4196   1688 S  0.3  0.4  0:00.66 systemd
+294root 20  0  245036  11876  868 S  0.3  1.2  0:00.34 python2+
+539 analyst20  0  150824  660  0 S  0.3  .1  0:00.02VBoxCli+
+800 analyst200  477768  18968  9800 S  0.3  1.9  0:00.30 xfce4-t+
+2 root20  0000 S0.00.00:00.00kthreadd
+3 root0  -20000 I0.00.00:00.00 rcu_gp
+4 root0  -20000.00.00:00.00rcu_par+
+5 root20  0000 I0.00.00:00.00 kworker+
+6 root0  -20000 I0.00.00:00.00kworker+
+7 root20  0000 I0.00.00:00.00 kworker+
+8 root0  -20000 I0.00.00:00.00 mm_perc+
+9 root20  0000 S0.00.00:00.02 ksoftir+
+[analyst@secOps ~]$
+```
+
+#### Malware on a Linux Host
+
+Linux malware includes viruses, Trojan horses, worms, and other types of malware that can affect the operating system. Due to a number of design components such as file system structure, file permissions, and user account restrictions, Linux operating systems are generally regarded as better protected against malware.
+
+While arguably better protected, Linux is not immune to malware. Many vulnerabilities have been found and exploited in Linux. These range from server software to kernel vulnerabilities. Attackers are able to exploit these vulnerabilities and compromise the target. Because Linux is open source, fixes and patches are often made available within hours of the discovery of such problems.
+
+If a malicious program is executed, it will cause damage, regardless of the platform. A common Linux attack vector is its services and processes. Vulnerabilities are frequently found in server and process code running on computers connected to the network. An outdated version of the Apache web server could contain an unpatched vulnerability which can be exploited by an attacker, for example. Attackers often probe open ports to assess the version and nature of the server running on that port. With that knowledge, attackers can research if there are any known issues with that particular version of that particular server to support the attack. As with most vulnerabilities, keeping the computer updated and closing any unused services and ports is a good way to reduce the opportunities for attack in a Linux computer.
+
+The command output shows an attacker using the Telnet command to probe the nature and version of a web server (port 80).
+
+```log
+analyst@secOps ~]$ telnet 209.165.200.224 80
+Trying 209.165.200.224...
+Connected to 209.165.200.224.
+Escape character is ‘^]’.
+HTTP/1.1 400 Bad Request
+Server: nginx/1.12.0
+Date: Wed, 17 May 2017 14:27:30 GMT
+Content-Type: text/html
+Content-Length: 173
+Connection: close
+<html>
+<head><title>400 Bad Request</title></head>
+<body bgcolor="white">
+<center><h1>400 Bad Request</h1></center>
+<hr><center>nginx/1.12.0</center>
+</body>
+</html >
+Connection closed by foreign host.
+nalyst@secOps ~]$
+```
+
+The attacker has learned that the server in question is running nginx version 1.12.0. The next step would be to research known vulnerabilities in the nginx 1.12.0 code.
+
+#### Rootkit Check
+
+A rootkit is a type of malware that is designed to increase an unauthorized user’s privileges or grant access to portions of the software that should not normally be allowed. Rootkits are also often used to secure a backdoor to a compromised computer.
+
+The installation of a rootkit can be automated (done as part of an infection) or an attacker can manually install it after compromising a computer. A rootkit is destructive because it changes kernel code and its modules, changing the most fundamental operations of the OS itself. With such a deep level of compromise, rootkits can hide the intrusion, remove any installation tracks, and even tamper with troubleshooting and diagnostic tools so that their output now hides the presence of the rootkit. While a few Linux vulnerabilities through history have allowed rootkit installation via regular user accounts, the vast majority of rootkit compromises require root or administrator access.
+
+Because the very nature of the computer is compromised, rootkit detection can be very difficult. Typical detection methods often include booting the computer from trusted media such as a diagnostics operating system live CD. The compromised drive is mounted and, from the trusted system toolset, trusted diagnostic tools can be launched to inspect the compromised file system. Inspection methods include behavioral-based methods, signature scanning, difference scanning, and memory dump analysis.
+
+Rootkit removal can be complicated and often impossible, especially in cases where the rootkit resides in the kernel; re-installation of the operating system is usually the only real solution to the problem. Firmware rootkits usually require hardware replacement.
+
+chkrootkit is a popular Linux-based program designed to check the computer for known rootkits. It is a shell script that uses common Linux tools such as strings and grep to compare the signatures of core programs. It also looks for discrepancies as it traverses the /proc file system comparing the signatures found there with the output of ps.
+
+While helpful, keep in mind that programs to check for rootkits are not 100% reliable.
+
+The command output shows the output of chkrootkit on an Ubuntu Linux.
+
+```log
+analyst@cuckoo:~$ sudo ./chkrootkit
+[sudo] password for analyst:
+ROOTDIR is ‘/’
+Checking 'amd’... not found
+Checking 'basename’... not infected
+Checking 'biff’... not found
+Checking 'chfn’... not infected
+Checking 'chsh'... not infected
+Checking 'cron'... not infected
+Checking 'crontab’... not infected
+Checking 'date'... not infected
+Checking 'du'... not infected
+Checking 'dirname'... not infected
+Checking 'echo'... not infected
+Checking 'egrep’... not infected
+Checking 'env'— not infected
+Checking 'find'... not infected
+Checking 'fingerd'... not found
+Checking 'gpm'... not found
+Checking 'grep'... not infected
+Checking 'hdparm’... not infected
+Checking 'su'... not infected
+Checking 'ifconfig'... not infected
+Checking 'inetd’... not tested
+Checking 'inetdconf’... not found
+```
+
+#### Piping Commands
+
+Although command line tools are usually designed to perform a specific, well-defined task, many commands can be combined to perform more complex tasks by a technique known as piping. Named after its defining character, the pipe (|), piping consists of chaining commands together, feeding the output of one command into the input of another.
+
+For example, the ls command is used to display all the files and directories of a given directory. The grep command compares searches through a file or text looking for the specified string. If found, grep displays the entire contents of the folder where the string was found.
+
+The two commands, ls and grep, can be piped together to filter out the output of ls. This is shown in the output of the ls -l | grep host command and the ls -l | grep file command.
+
+```log
+[analyst@secOps ~]$ ls -l
+total 40
+drwxr-xr-x 2 analyst analyst4096 Mar  22  2018 Desktop
+drwxr-xr-x 3 analyst analyst4096 April 2 14:44 Downloads
+-rw-r--r-- 1 analyst analyst9 May 20 10:51 hostfile1.txt
+-rw-r--r-- 1 analyst analyst9 May 20 10:51 hostfile2.txt
+-rw-r--r-- 1 analyst analyst9 May 20 10:52 hostfile3.txt
+drwxr-xr-x 9 analyst analyst4096 Jul 19 2018 lab.support.files
+-rw-r--r-- 1 analyst analyst19 May 20 10:53 mytest.com
+-rw-r--r-- 1 analyst analyst228844 May 20 10:54 rkhunter-1.4.6-1-any.pkg.tar.xz
+drwxr-xr-x 2 analyst analyst 4096 Mar 21 2018 second_drive
+-rw-r--r-- 1 analyst analyst257 May 20 10:52 space.txt
+[analyst@secOps ~]$
+[analyst@secOps ~]$ ls -l | grep host
+-rw-r--r-- 1 analyst analyst9 May 20 10:51 hostfile1.txt
+-rw-r--r-- 1 analyst analyst9 May 20 10:51 hostfile2.txt
+-rw-r--r-- 1 analyst analyst9 May 20 10:52 hostfile3.txt
+[analyst@secOps ~]$
+[analyst@secOps ~]$ ls -l | grep file
+-rw-r--r-- 1 analyst analyst9 May 20 10:51 hostfile1.txt
+-rw-r--r-- 1 analyst analyst9 May 20 10:51 hostfile2.txt
+-rw-r--r-- 1 analyst analyst9 May 20 10:52 hostfile3.txt
+drwxr-xr-x 9 analyst analyst  4096 Jul 19 2018 lab.support.files
+[analyst@secOps ~]$
+```
 
 ### Linux Basics Summary
 
