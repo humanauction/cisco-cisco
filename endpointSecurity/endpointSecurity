@@ -6178,6 +6178,274 @@ HTTP uses TCP port 80 and HTTPS uses TCP port 443.
 
 ## Module 9: System and Endpoint Protection
 
+### Defending Systems and Devices
+
+#### Operating System Security
+
+What does an organization need to do to harden an operating system and keep it secure?
+
+**good administrator**
+A good administrator will configure the operating system to protect against outside threats. That means removing any unnecessary programs and services, and making sure that security patches and updates are installed in a timely manner to correct faults and mitigate risks.
+
+**systematic approach**
+It’s important to have a systematic approach in place for addressing system updates. An organization should:
+
+- establish procedures for monitoring security-related information
+- evaluate updates for applicability
+- plan the installation of application updates and patches
+- install updates using a documented plan.
+
+**Baseline Establishment**
+Another critical way to secure an operating system is to identify potential vulnerabilities. To do this, establish a baseline to compare how a system is performing against baseline expectations.
+
+Antivirus protection monitors for viruses. When it detects a virus, the program warns the user and quarantines or deletes the virus.
+Adware protection looks for programs that display unwanted advertising in popup boxes and blocks suspicious adware.
+Phishing protection blocks the IP addresses of known phishing websites and warns the user about suspicious sites.
+Spyware protection scans for keyloggers (a program that records keystrokes to access passwords and other confidential information) and other spyware.
+Trusted/untrusted sources verification warns the user about unsafe programs or websites.
+
+#### Points of Interest
+
+##### Watch out for rogue antivirus products
+
+Be cautious of malicious rogue antivirus products that appear while browsing the Internet. Most of these display an ad or popup that looks like an actual Windows warning. They warn that malware is infecting the computer and prompt the user to clean it. But they do not come from legitimate sources, and clicking anywhere inside the window may download and install malware instead.
+
+##### Fileless attacks are difficult to detect and remove
+
+`Fileless malware uses legitimate programs to infect a computer`. Going `straight into memory`, this type of malware `doesn’t rely on files`, so it `leaves no footprint`. A `fileless attack ends when the system is rebooted`. Fileless viruses `use scripting languages e.g. Windows PowerShell` and are `hard to detect`.
+
+##### Scripts can also be malware
+
+`Scripting languages e.g. Python, Bash` (the command-line language for Apple’s macOS and most Linux distributions) or Visual Basic for Applications (or `VBA`, used in Microsoft macros) `can be used to create scripts that are malware`.
+
+##### Always remove unapproved software
+
+`Unapproved or non-compliant software` may be `unintentionally` installed on a computer. Users may also` intentionally` install unauthorized programs. Although unapproved software `may not be malicious, it can still violate the security policy` and interfere with the organization’s software or network services. `Non-compliant software should be removed immediately`.
+
+#### Patch Management
+
+Cybercriminals exploit weakness in computer systems. keep systems secure and up to date by regularly installing patches.
+
+**What are patches?** Patches are `code updates that prevent a new virus, worm, or other malware from making a successful attack`. Patches and upgrades are `often combined into a service pack`. Many malware attacks could have been avoided if users had installed the latest service pack.
+
+Operating systems such as Windows routinely check for updates that can protect a computer from the latest security threats. These include security updates, critical updates and service packs. Windows can be configured to automatically download and install any high-priority updates or to notify the user as these become available.
+
+**What do you need to do?**
+BP SOP is to test a patch before deploying it throughout the organization. A patch management tool can be used to manage patches locally instead of using the vendor’s online update service.
+
+Automated patch services provide administrators with more granular control settings:
+
+- Administrators can approve or decline updates.
+- Administrators can force the update of systems on a specific date.
+- Administrators can obtain reports on the update(s) needed by each system.
+- There is no need for each computer to connect to the vendor’s service to download patches; instead, it gets the verified update from a local server.
+- Users cannot disable or circumvent updates.
+
+**Be Proactive**
+As well as securing the operating system, it’s important to update third-party applications (e.g. Adobe Acrobat, Java, Chrome) to address exploitable vulnerabilities. A proactive approach to patch management provides network security while helping to prevent ransomware and other threats.
+
+#### Endpoint Security
+
+A `host-based solution is a software application that runs on a local device (or endpoint)` to protect it. The software `works with the operating system to help prevent attacks`.
+
+**Hostbased Firewall**
+A `host-based firewall` runs on a device to `restrict incoming and outgoing network activity for that device`. It `can allow or deny traffic between the device and the network`. The software firewall `inspects and filters data packets` to protect the device from becoming infected. `e.g. Windows Firewall`, installed by default during Windows installation, is a software firewall.
+
+You can `control the type of data sent to and from the device by opening or blocking ports`. `Firewalls block incoming and outgoing network connections, unless exceptions are defined` to open and close the ports. You can select `‘inbound rules’ to configure the types of traffic` that are` allowed` to pass through to the system — this will protect the system from unwanted traffic.
+
+**Host-based Intrusion Detection System (HIDS)**
+`HIDS software is installed on a device or server to monitor suspicious activity`. It `monitors system calls and file system access` to detect malicious requests. It can `also monitor configuration information about the device held in the system registry`.
+
+`HIDS stores all log data locally`. It is `resource-intensive` so it `can affect system performance`. A `host intrusion detection` system `cannot monitor network traffic that does not reach the host system`, but it `does monitor operating system and critical system processes specific to that host`.
+
+**Host-based Intrusion Prevention System (HIPS)**
+
+`HIPS is software that monitors a device for known attacks and anomalies.` e.g. `deviations` in `bandwidth, protocols` and `ports`, or `finds red flags by assessing` the `actual protocols in packets`. If it detects malicious activity, the `HIPS tool can send you an alarm, log the malicious activity, reset the connection and/or drop the packets`.
+
+**Endpoint Detection and Response (EDR)**
+`EDR` is an `integrated security solution` that `continuously monitors and collects data from an endpoint device`. It then `analyzes` the `data` and `responds to any detected threats`. An `antivirus can only block against threats`, while `EDR can do that PLUS find threats on the device`.
+
+**Data Loss Prevention (DLP)**
+
+`DLP tools` provide a `centralized way to ensure that sensitive data is not lost, misused or accessed by unauthorized users`.
+
+**Next Gen FireWall (NGFW)**
+`NGFW is a network security device that combines a traditional firewall with other network-device-filtering functions`. `e.g.` an `application firewall using in-line deep packet inspection` (`DPI`) on `intrusion protection system` (`IPS`).
+
+#### Host Encryption
+
+The `Windows Encrypting File System (EFS)` feature allows users to `encrypt files, folders or an entire hard drive`. `Full disk encryption (FDE)` encrypts the entire contents of a `drive (including temporary files and memory)`. `Microsoft Windows` uses `BitLocker` for `FDE`.
+
+`To use BitLocker, the user needs to enable Trusted Platform Module (TPM) in the BIOS`. The TPM is a `specialized chip on` the `motherboard that stores information about the host system` - `encryption keys`, `digital certificates` and `passwords`. When enabled, BitLocker can use the TPM chip.
+
+Similarly, `BitLocker To Go` is a tool that `encrypts removable drives`. It `does not use a TPM chip`, but still encrypts the data, requiring a password to decrypt it. Meanwhile, a `self-encrypting drive automatically encrypts all data` in the drive to prevent attackers from accessing the data through their operating system.
+
+#### Boot Integrity
+
+Attackers can strike at any moment, even in the short space of time it takes for a system to start up. It is critical to ensure that systems and devices remain secure when booting up.
+
+What is boot integrity?
+**DEF** `Boot integrity`: `ensures that the system can be trusted and has not been altered while the operating system loads`.
+
+**DEF** `Firmware`: `software instructions about basic computer functions stored on a small memory chip on the motherboard`. The basic input/output system (BIOS) is the first program that runs when you turn on the computer.
+
+**DEF** `Unified Extensible Firmware Interface (UEFI)`: a `newer version of BIOS`, defines a standard interface between the operating system, firmware and external devices. A system that uses UEFI is preferred over one that uses BIOS because a `UEFI system can run in 64-bit mode`.
+
+**How does Secure Boot work?**
+`Secure Boot` is a security `standard to ensure that a device boots using trusted software`. When a computer system boots, the firmware `checks the signature of each piece of boot software, including UEFI firmware drivers, UEFI applications and the operating system`. If the signatures are valid, the system boots, and the firmware gives control to the operating system.
+
+**What is Measured Boot?**
+`Measured Boot` provides `stronger validation than Secure Boot`. Measured Boot `measures each component starting with the firmware through to the boot start drivers`, and `stores the measurements in the TMP chip to create a log`. The `log can be tested remotely to verify` the `boot state of the client`. Measured Boot `can identify untrusted applications trying to load`, and it `also allows antimalware to load earlier`.
+
+#### Apple System Security Features
+
+As we know, Windows and Linux distributions include security features that are designed to protect endpoints. Apple provides system hardware and macOS security features that offer robust endpoint protection as well.
+
+##### Apple security features
+
+**Security-focused hardware:**
+The hardware platform has enhanced security features such as a special CPU, boot, and a dedicated AES encryption engine. These features are included in a special system on a chip called the Secure Enclave.
+
+**Encrypted storage:**
+Apple Data Protection and FileVault data storage encryption are supported by the hardware-based AES encryption engine. This enables encryption and decryption of files as they are written or read without exposing encryption keys to the main CPU, operating system, or running applications.
+
+**Secure boot:**
+Boot ROM protects low-level hardware and only allows genuine and unaltered Apple OS software to run.
+
+**Secure biometric data:**
+Biometric authentication data is processed in the security hardware system. This keeps it segregated from the OS and running application software, including malware.
+
+**Find My Mac:**
+find lost or stolen macOS devices through its location tracking function. It also enables remote device locking and storage erasing if critical data is at risk.
+
+**XProtect:**
+antimalware technology prevents the execution of malware through signature-based malware detection. It also alerts users to the existence of malware and provides the option to remove detected malware files.
+
+**Malware Removal Tool (MRT):**
+detects and removes existing malware infections when detection rules are automatically updated by Apple. It also monitors for malware infections at system restart and user login
+**Gatekeeper:**
+Gatekeeper ensures that only authentic, digitally-signed software that has been created by an Apple-notarized software developer is permitted to be installed.
+
+#### Managing Device Threats
+
+Report: @Apollo can implement a number of measures to manage threats to devices.
+
+- Establish policies for password protection and lockout thresholds on all devices.
+- Enable screen lockout during times of inactivity.
+- Disable administrative rights for users.
+- Define access control policies, standards, procedures and guidelines.
+- Update and patch all operating systems and software applications.
+- Implement automated antivirus solutions that scan the system and update the antivirus software to provide proper protection.
+- Deactivate all CD, DVD and USB ports.
+- Enable automatic antivirus scans for any CDs, DVDs or USB drives inserted.
+- Use content filtering to block access to inappropriate or offensive web content.
+- Mandate annual security awareness training or implement security awareness campaigns and programs.
+- Develop an approved application list to prevent installation of unauthorized software.
+
+#### Physical Protection of Devices
+
+Well done. You’ve protected @Apollo against software and hardware threats. But what about the potential physical threats to @Apollo’s offices and devices?
+
+**Computer equipment**
+Physically protect computer equipment:
+
+- Use cable locks to secure devices
+- Keep telecommunication rooms locked
+- Use security cages (Faraday cages) around equipment to block electromagnetic fields.
+
+**Door locks**
+A standard keyed entry lock is the most common type of door lock. They are often easy to force open. A deadbolt lock can be added for extra security. Any lock that requires a key is vulnerable if the keys are lost, stolen or duplicated.
+
+A cipher lock uses buttons that are pressed in a given sequence to open the door. It can be programmed so that a user’s code may only work during certain days or times. It can also keep a record of when the door opened, and the code used to open it.
+
+**Radio frequency identification (RFID) systems**
+RFID `uses radio waves to identify and track objects`. `RFID tags` can be attached to `any item that an organization wants to track`. The tags contain an `integrated circuit` that `connects to an antenna`. RFID tags are `small` and `require very little power`, so they `do not need a battery to exchange information with a reader`. RFID `can help automate asset tracking`, or `wirelessly lock, unlock` or `configure electronic devices`.
+
+### Antimalware Protection
+
+#### Endpoint Threats
+
+Malicious Spam Percentage
+The term “endpoint” is defined in various ways. For the purpose of this course, we can define endpoints as hosts on the network that can access or be accessed by other hosts on the network. This obviously includes computers and servers, however many other devices can also access the network. With the rapid growth of the Internet of Things (IoT), other types of devices are now endpoints on the network. This includes networked security cameras, controllers, and even light bulbs and appliances. Each endpoint is potentially a way for malicious software to gain access to a network. In addition, new technologies, such as cloud, expand the boundaries of enterprise networks to include locations on the internet for which enterprises are not responsible.
+
+Devices that remotely access networks through VPNs are also endpoints that need to be considered. These endpoints could inject malware into the VPN network from the public network.
+
+The following points summarize some of the reasons why malware remains a major challenge:
+
+- According to research from Cybersecurity Ventures, by 2021 a new organization will fall victim to a ransomware attack every 11 seconds.
+- Ransomware attacks will cost the global economy $6 trillion annually by 2021.
+- In 2018, 8 million attempts to steal system resources using cryptojacking malware were observed.
+- From 2016 to early 2017, global spam volume increased dramatically. 8 to 10 percent of this spam can be considered to be malicious, as shown in the figure.
+- In 2020, it is projected that the average number of cyber attacks per macOS device will rise from 4.8 in 2018 to 14.2 in 2020.
+  Several common types of malware have been found to significantly change features in less than 24 hours in order to evade detection.
+
+#### Endpoint Security
+
+News media commonly cover external network attacks on enterprise networks. These are some examples of such attacks:
+
+- DoS attacks on an organization’s network to degrade or even halt public access to it
+- Breach of an organization’s web server to deface their web presence
+- Breach of an organization’s data servers and hosts to steal confidential information
+
+Various network security devices are required to protect the network perimeter from outside access. As shown in the figure, these devices could include a hardened router that is providing VPN services, a next generation firewall (ASA, in the figure), an IPS appliance, and an authentication, authorization, and accounting (AAA) services server
+
+Many attacks originate from inside the network. Securing an internal LAN is nearly as important as securing the outside network perimeter. Without a secure LAN, users within an organization are still susceptible to network threats and outages that can directly affect an organization’s productivity and profit margin. After an internal host is infiltrated, it can become a starting point for an attacker to gain access to critical system devices, such as servers and sensitive information.
+
+Specifically, there are `two internal LAN elements to secure`:
+
+1. `Endpoints` - `Hosts` commonly consist of `laptops, desktops, printers, servers, and IP phones`, `all` of which are `susceptible to malware-related attacks`.
+2. `Network infrastructure` - `LAN infrastructure devices interconnect endpoints` and typically include `switches, wireless devices, and IP telephony devices`. `Most` of these devices are `susceptible to LAN-related attacks` including` MAC address table overflow attacks, spoofing attacks, DHCP related attacks, LAN storm attacks, STP manipulation attacks, and VLAN attacks`.
+
+#### Host-Based Malware Protection
+
+The network perimeter is always expanding. People access corporate network resources with mobile devices that use remote access technologies such as VPN. These same devices are also used on unsecured, or minimally secured, public and home networks. Host-based antimalware/antivirus software and host-based firewalls are used to protect these devices.
+
+- Antivirus/Antimalware Software
+  Software installed on a host to detect and mitigate viruses and malware. Examples are Windows Defender Virus & Threat Protection, Cisco AMP for Endpoints, Norton Security, McAfee, Trend Micro, and others. Antimalware programs may detect viruses using three different approaches:
+
+- Signature-based - This approach recognizes various characteristics of known malware files.
+- Heuristics-based - This approach recognizes general features shared by various types of malware.
+- Behavior-based - This approach employs analysis of suspicious behavior.
+
+Many antivirus programs are able to provide real-time protection by analyzing data as it is used by the endpoint. These programs also scan for existing malware that may have entered the system prior to it being recognizable in real time.
+
+Host-based antivirus protection is also known as agent-based. Agent-based antivirus runs on every protected machine. Agentless antivirus protection performs scans on hosts from a centralized system. Agentless systems have become popular for virtualized environments in which multiple OS instances are running on a host simultaneously. Agent-based antivirus running in each virtualized system can be a serious drain on system resources. Agentless antivirus for virtual hosts involves the use of a special security virtual appliance that performs optimized scanning tasks on the virtual hosts. An example of this is VMware’s vShield.
+
+##### Host-based Firewall
+
+This software is installed on a host. It restricts incoming and outgoing connections to connections initiated by that host only. Some firewall software can also prevent a host from becoming infected and stop infected hosts from spreading malware to other hosts. This function is included in some operating systems. For example, Windows includes Windows Defender Firewall with Advanced Security as shown in the figure.
+
+Other solutions are produced by other companies or organizations. The Linux iptables and TCP Wrappers tools are examples.
+
+##### Host-based Security Suites
+
+It is recommended to install a host-based suite of security products on home networks as well as business networks. These host-based security suites include antivirus, anti-phishing, safe browsing, Host-based intrusion prevention system, and firewall capabilities. These various security measures provide a layered defense that will protect against most common threats.
+
+In addition to the protection functionality provided by host-based security products is the telemetry function. Most host-based security software includes robust logging functionality that is essential to cybersecurity operations. Some host-based security programs will submit logs to a central location for analysis.
+
+There are many host-based security programs and suites available to users and enterprises. The independent testing laboratory AV-TEST provides high-quality reviews of host-based protections, as well as information about many other security products.
+
+`Search` the internet for the `AVTest organization to learn` more `about AV-TEST`.
+
+#### Network-Based Malware Protection
+
+New security architectures for the borderless network address security challenges by having endpoints use network scanning elements. These devices provide many more layers of scanning than a single endpoint possibly could. Network-based malware prevention devices are also capable of sharing information among themselves to make better informed decisions.
+
+Protecting endpoints in a borderless network can be accomplished using network-based, as well as host-based techniques. examples of devices and techniques that implement host protections at the network level include:
+
+- Advanced Malware Protection (AMP) - This provides endpoint protection from viruses and malware.
+- Email Security Appliance (ESA) - This provides filtering of SPAM and potentially malicious emails before they reach the endpoint. An example is the Cisco ESA.
+- Web Security Appliance (WSA) - This provides filtering of websites and blocklisting to prevent hosts from reaching dangerous locations on the web. The Cisco WSA provides control over how users access the internet and can enforce acceptable use policies, control access to specific sites and services, and scan for malware.
+- Network Admission Control (NAC) - This permits only authorized and compliant systems to connect to the network.
+
+These technologies work in concert with each other to give more protection than host-based suites can provide
+
+### Host-Based Intrusion Prevention
+
+### 9.4
+
+### 9.5
+
 ## Module 10: Cybersecurity Principles, Practices, Processes
 
 ## Checkpoint Exam: OS and Endpoint Security
