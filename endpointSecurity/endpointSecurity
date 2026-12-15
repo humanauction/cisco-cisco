@@ -46,12 +46,12 @@ The source of an external threat typically stems from amateur or skilled attacke
 
 A user domain includes anyone with access to an organization’s information system, including employees, customers and contract partners. Users are often considered to be the weakest link in information security systems, posing a significant threat to the confidentiality, integrity and availability of an organization’s data.
 
-No Security Awareness: Users who are unaware of security best practices may inadvertently expose sensitive information or fall victim to phishing attacks.
-Poor Security Policy Enforcement: If an organization does not enforce security policies, users may engage in risky behaviors that compromise security.
-Data theft: Users may intentionally or unintentionally steal sensitive data, either for personal gain or to harm the organization.
-Unauthorised Downloads, Media: Users may download unauthorized software or media that can introduce malware or other security risks to the organization’s systems.
-Unauthorised VPN Access: Users may attempt to access the organization’s network through unauthorized VPN connections, bypassing security controls.
-Destruction of systems, applications or data: The accidental or deliberate destruction or sabotage of systems, applications and data poses a serious risk to all organizations. Activists, disgruntled employees or industry competitors attempt to delete data and destroy or misconfigure devices, to make organizational data and information systems unavailable.
+- No Security Awareness: Users who are unaware of security best practices may inadvertently expose sensitive information or fall victim to phishing attacks.
+- Poor Security Policy Enforcement: If an organization does not enforce security policies, users may engage in risky behaviors that compromise security.
+- Data theft: Users may intentionally or unintentionally steal sensitive data, either for personal gain or to harm the organization.
+- Unauthorised Downloads, Media: Users may download unauthorized software or media that can introduce malware or other security risks to the organization’s systems.
+- Unauthorised VPN Access: Users may attempt to access the organization’s network through unauthorized VPN connections, bypassing security controls.
+  Destruction of systems, applications or data: The accidental or deliberate destruction or sabotage of systems, applications and data poses a serious risk to all organizations. Activists, disgruntled employees or industry competitors attempt to delete data and destroy or misconfigure devices, to make organizational data and information systems unavailable.
 
 N.B. There are `no technical solutions, controls or countermeasures` that will `make information systems any more secure than the behaviors` and processes `of the people` who use these systems.
 
@@ -61,18 +61,22 @@ Any devices left powered on and unattended pose the risk of someone gaining unau
 Downloading files, photos, music or videos from unreliable sources could lead to the execution of malicious code on devices.
 Cybercriminals often exploit security vulnerabilities within software installed on an organization’s devices to launch an attack.
 An organization’s information security teams must try to keep up to date with the daily discovery of new viruses, worms and other malware that pose a threat to their devices.
+
 Users who insert unauthorized USB drives, CDs or DVDs run the risk of introducing malware, or compromising data stored on their device.
 Policies are in place to protect an organization’s IT infrastructure. A user can face serious consequences for purposefully violating such policies.
 Using outdated hardware or software makes an organization’s systems and data more vulnerable to attack.
 
-A user domain includes anyone with access to an organization’s information system — all employees, customers and contract partners.
-A device domain refers to any computers and other devices connected to a computer network.
-The physical facilities domain includes all the premises used by an organization, as well as the physical security measures employed to safeguard an organization’s premises.
-A LAN domain is a collection of devices connected locally by cables or airwaves.
-A private cloud domain includes any private servers, resources and IT infrastructure available only to members of a single organization via the Internet, whereas the public cloud domain includes all computing services hosted by a cloud, service or Internet provider that are available to the public and shared across organizations. There are three different cloud service models:
-SaaS provides organizations with software that is centrally hosted and accessed by users via the Internet.
-PaaS provides a platform that allows an organization to develop, run and manage its application on the service’s hardware, using tools that the service provides, all accessible via the Internet.
-IaaS provides virtual computing resources such as hardware, software, servers, storage and other infrastructure components accessible over the Internet.
+- A user domain includes anyone with access to an organization’s information system — all employees, customers and contract partners.
+- A device domain refers to any computers and other devices connected to a computer network.
+  The physical facilities domain includes all the premises used by an organization, as well as the physical security measures employed to safeguard an organization’s premises.
+- A LAN domain is a collection of devices connected locally by cables or airwaves.
+- A private cloud domain includes any private servers, resources and IT infrastructure available only to members of a single organization via the Internet, whereas the public cloud domain includes all computing services hosted by a cloud, service or Internet provider that are available to the public and shared across organizations.
+
+There are three different cloud service models:
+
+1. SaaS provides organizations with software that is centrally hosted and accessed by users via the Internet.
+2. PaaS provides a platform that allows an organization to develop, run and manage its application on the service’s hardware, using tools that the service provides, all accessible via the Internet.
+3. IaaS provides virtual computing resources such as hardware, software, servers, storage and other infrastructure components accessible over the Internet.
 
 #### Threats to the Local Area Network
 
@@ -832,7 +836,13 @@ The advantage is that the cloud provider will maintain the equipment but this al
 
 #### Threat domains
 
-A threat domain is an area of control, authority, or protection that attackers can exploit to gain access to a system. Cyber threat categories include software attacks and errors, sabotage, human error, theft, hardware failures, utility interruption, and natural disasters. Internal threats are usually carried out by current or former employees and other contract partners. The source of an external threat typically stems from amateur or skilled attackers who can exploit vulnerabilities in networked devices, or use social engineering techniques. A user domain includes anyone with access to an organization’s information system. Common user threats include poorly enforced security policies, data theft, unauthorized downloads and media, unauthorized VPNs and websites, and destruction of systems, applications, or data. Individual devices, LANs and private and public clouds are also vulnerable to attack. There are complex threats such as an APT and an algorithm attack. Cybercriminals use backdoor programs to gain unauthorized access to a system by bypassing the normal authentication procedures. Backdoors grant cybercriminals continued access to a system, even if the organization has fixed the original vulnerability used to attack the system. Most rootkits exploit software vulnerabilities to gain access to resources and modify system files. Rootkits can also modify system forensics and monitoring tools, making them very hard to detect.
+A `threat domain` is an `area of control, authority, or protection that attackers can exploit to gain access to a system`. Cyber `threat categories` include `software attacks and errors, sabotage, human error, theft, hardware failures, utility interruption, and natural disasters`.
+
+Internal threats are usually carried out by current or former employees and other contract partners.
+
+The source of an external threat typically stems from amateur or skilled attackers who can exploit vulnerabilities in networked devices, or use social engineering techniques.
+
+A `user domain includes anyone with access to an organization’s information system`. Common user threats include poorly enforced security policies, data theft, unauthorized downloads and media, unauthorized VPNs and websites, and destruction of systems, applications, or data. Individual devices, LANs and private and public clouds are also vulnerable to attack. There are complex threats such as an APT and an algorithm attack. Cybercriminals use backdoor programs to gain unauthorized access to a system by bypassing the normal authentication procedures. Backdoors grant cybercriminals continued access to a system, even if the organization has fixed the original vulnerability used to attack the system. Most rootkits exploit software vulnerabilities to gain access to resources and modify system files. Rootkits can also modify system forensics and monitoring tools, making them very hard to detect.
 
 The dark web is encrypted web content that is not indexed by conventional search engines and requires specific software, authorization, or configurations to access. IOCs such as malware signatures or domain names provide evidence of security breaches. AIS enables the real-time exchange of cybersecurity threat indicators using standardized and structured languages called STIX and TAXII.
 
@@ -6442,7 +6452,128 @@ These technologies work in concert with each other to give more protection than 
 
 ### Host-Based Intrusion Prevention
 
-### 9.4
+#### Host-Based Firewalls
+
+Host-based personal firewalls are standalone software programs that control traffic entering or leaving a computer. Firewall apps are also available for Android phones and tablets.
+
+Host-based firewalls may use a set of predefined policies, or profiles, to control packets entering and leaving a computer. They also may have rules that can be directly modified or created to control access based on addresses, protocols, and ports. Host-based firewall applications can also be configured to issue alerts to users if suspicious behavior is detected. They can then offer the user the ability to allow an offending application to run or to be prevented from running in the future.
+
+Logging varies depending on the firewall application. It typically includes the date and time of the event, whether the connection was allowed or denied, information about the source or destination IP addresses of packets, and the source and destination ports of the encapsulated segments. In addition, common activities such as DNS lookups and other routine events can show up in host-based firewall logs, so filtering and other parsing techniques are useful for inspecting large amounts of log data.
+
+One approach to intrusion prevention is the use of distributed firewalls. Distributed firewalls combine features of host-based firewalls with centralized management. The management function pushes rules to the hosts and may also accept log files from the hosts.
+
+Whether installed completely on the host or distributed, host-based firewalls are an important layer of network security along with network-based firewalls. Here are some examples of host-based firewalls:
+
+**Windows Defender Firewall**
+First included with Windows XP, Windows Firewall (now Windows Defender Firewall) uses a profile-based approach to firewall functionality. Access to public networks is assigned the restrictive Public firewall profile. The Private profile is for computers that are isolated from the internet by other security devices, such as a home router with firewall functionality. The Domain profile is the third available profile. It is chosen for connections to a trusted network, such as a business network that is assumed to have an adequate security infrastructure. Windows Firewall has logging functionality and can be centrally managed with customized group security policies from a management server such as System Center 2012 Configuration Manager.
+
+**iptables**: `application that allows Linux system administrators to configure network access rules that are part of the Linux kernel Netfilter modules`.
+
+**nftables**: `successor to iptables` nftables is a `Linux firewall application` that `uses` a `simple virtual machine in the Linux kernel`. C`ode is executed within the virtual machine` that `inspects network packets` and `implements decision rules regarding packet acceptance and forwarding`.
+
+**TCP Wrappers**: `rule-based access control and logging system for Linux. Packet filtering is based on IP addresses and network services`.
+
+#### Host-Based Intrusion Detection
+
+##### Host-based Intrusion Detection Architecture
+
+The distinction between host-based intrusion detection and intrusion prevention is blurred. In fact, some sources refer to host-based intrusion detection and prevention systems (HIPDS). Because the industry seems to favor the use of the acronym HIDS, we will use it in our discussion here.
+
+A `host-based intrusion detection system (HIDS)` is `designed to protect hosts against known and unknown malware`. A `HIDS can perform detailed monitoring and reporting on` the `system configuration` and `application activity`. It `can provide log analysis, event correlation, integrity checking, policy enforcement, rootkit detection`, and `alerting`. A HIDS will `frequently include` a `management server endpoint`.
+
+A `HIDS` is a `comprehensive security application` that `combines` the `functionalities of antimalware applications with firewall functionality`. A `HIDS` not only `detects malware` but `also can prevent it from executing if it should reach a host`. Because the `HIDS software must run directly on the host`, it is `considered` an `agent-based system`.
+
+#### HIDS Operation
+
+It can be said that host-based security systems function as both detection and prevention systems because they prevent known attacks and detect unknown potential attacks. A `HIDS uses` both `proactive and reactive strategies`. A `HIDS can prevent intrusion because it uses signatures to detect known malware` and prevent it from infecting a system. However, this strategy is only good against known threats. `Signatures are not effective against new, or zero day, threats`. In addition, some malware families exhibit polymorphism. This means that variations of a type, or family, of malware may be created by attackers that will evade signature-based detections by changing aspects of the malware signature just enough so that it will not be detected. An additional set of strategies are used to detect the possibility of successful intrusions by malware that evades signature detection:
+
+**Anomaly-based**
+Host system behavior is compared to a learned baseline model of normal behavior. Significant deviations from the baseline are interpreted as the result of some sort of intrusion. If an intrusion is detected, the HIDS can log details of the intrusion, send alerts to security management systems, and take action to prevent the attack. The measured baseline is derived from both user and system behavior. Because many things other than malware can cause system behavior to change, anomaly detection can create many erroneous results which can increase the workload for security personnel and also lower the credibility of the system.
+
+**Policy-based**
+Normal system behavior is described by rules, or the violation of rules, that are predefined. Violation of these policies will result in action by the HIDS. The HIDS may attempt to shut down software processes that have violated the rules and can log these events and alert personnel to violations. Most HIDS software comes with a set of predefined rules. With some systems, administrators can create custom policies that can be distributed to hosts from a central policy management system.
+
+#### HIDS Products
+
+There are a number of HIDS products on the market today. `Most of them utilize software on the host and some sort of centralized security management functionality` that `allows integration with network security monitoring services and threat intelligence`. e.g. `Cisco AMP, AlienVault USM, Tripwire`, and `Open Source HIDS SECurity (OSSEC)`.
+
+`OSSEC uses a central manager server and agents that are installed on individual hosts`. Currently, agents are available for `Mac, Windows, Linux, and Solaris` platforms. The `OSSEC server, or Manager, can also receive and analyze alerts from a variety of network devices and firewalls over syslog`. `OSSEC monitors system logs on hosts` and also `conducts file integrity checking`. OSSEC `can detect rootkits` and other` malware`, and `can` also `be configured to run scripts` or `applications on hosts` in `response to event triggers`.
+
+Search the internet for OSSEC
+
+#### knowledge check
+
+iptables allows Linux system administrators to configure network access rules that are part of the Linux kernel Netfilter modules.
+
+Windows Firewall uses a profile-based approach to configuring firewall functionality.
+TCP Wrappers is a rule-based control and logging system for Linux.
+Anomaly-based strategy uses a learned baseline model of normal behavior.
+
+#### Lab
+
+| Issue                                    | Recommendation                                                                                                                                               |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Out of date OS versions                  | Update OSs to latest supported versions. If applications incompatible with new versions, isolate systems on their own network to prevent exploits.           |
+| Critical systems use USB media           | Activate malware scanning of USB media in endpoint protection software.                                                                                      |
+| personal computing device use on network | Use Network Access Control to verify that systems that are logging on to the network comply with security policies regarding security and OS configurations. |
+| Users able to browse the WWW             | Implement a web security appliance or other means of filtering web requests to known malicious websites.                                                     |
+| Antivirus issues                         | Standardize on one security platform or system that manages antivirus software and signature updates.                                                        |
+
+Chosen Product: Cisco AMP for Endpoints
+
+| Feature                                 | Value                                                                                           |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| advanced malware protection             | uses signature-based and behavior-based detection                                               |
+| free but upgradable to business edition | good for initial protection, budget-allowing, can be upgraded to full-featured business version |
+| scans email                             | scans incoming and outgoing emails for malware e.g. Microsoft Outlook or Mozilla Thunderbird    |
+| scans data received from the web        | can detect malicious scripts                                                                    |
+| software scan                           | looks for out-of-date applications that could be vulnerable                                     |
+| ransomware protection                   | prevents ransomware from modifying important data files                                         |
+| award-winning and well-reviewed         | very popular, well-reviewed by credible sources such as AV-TEST Institute                       |
+
+### Application Security
+
+#### Attack Surface
+
+a vulnerability is a weakness in a system or its design that could be exploited by a threat. An attack surface is the total sum of the vulnerabilities in a given system that is accessible to an attacker. The attack surface can consist of open ports on servers or hosts, software that runs on internet-facing servers, wireless network protocols, and even users.
+
+The attack surface is continuing to expand, as shown in the figure. More devices are connecting to networks through the Internet of Things (IoT) and Bring Your Own Device (BYOD). Much of network traffic now flows between devices and some location in the cloud. Mobile device use continues to increase. All of these trends contribute to a prediction that global IP traffic will increase threefold in the next five years.
+
+The SANS Institute describes three components of the attack surface:
+
+**Network Attack Surface**: `exploits vulnerabilities in networks`. This `can include conventional wired and wireless network protocols`, as well as `other wireless protocols used by smartphones or IoT devices`. Network attacks also `exploit vulnerabilities at` the `network` and `transport layers`.
+**Software Attack Surface**: `exploits vulnerabilities in software applications`. This can include `web applications, cloud applications`, and `host-based applications`.
+**Human Attack Surface**: exploits `weaknesses in user behavior`. Such attacks include `social engineering, malicious behavior by trusted insiders`, and `user error`.
+
+#### Application Block list and Allow list
+
+**blocklisting**: lists of prohibited applications to limit access to potential threats by shrinking the attack surface.
+
+`Application blocklists can dictate which user applications are not permitted to run on a computer`. Similarly, allow lists can specify which programs are allowed to run so that known vulnerable applications can be prevented from creating vulnerabilities on network hosts.
+
+`Allow lists are created in accordance with a security baseline that has been established by an organization`. The `baseline establishes an accepted amount of risk, and the environmental components that contribute to that level of risk`. Non-allowlisted software can violate the established security baseline by increasing risk.
+
+Websites can also be whitelisted and blacklisted. These `blacklists can be manually created, or they can be obtained from various security services`. Blacklists `can be continuously updated by security services and distributed to firewalls and other security systems` that use them. `Cisco’s Firepower security management system` is an `example of a system that can access the Cisco Talos security intelligence service to obtain blacklists`. These `blacklists can then be distributed to security devices within an enterprise network`.
+
+`Search` the internet for `The Spamhaus Project`, which is an example of a `free blacklist service`.
+
+#### System-Based Sandboxing
+
+**Sandboxing**: `technique that allows suspicious files to be executed and analyzed in a safe environment`. Automated malware analysis sandboxes offer tools that analyze malware behavior. These tools observe the effects of running unknown malware so that features of malware behavior can be determined and then used to create defenses against it.
+
+Polymorphic malware changes frequently and new malware appears regularly. Malware will enter the network despite the most robust perimeter and host-based security systems.
+
+H`IDS and other detection systems can create alerts on suspected malware that may have entered the network and executed on a host`.
+
+Systems such as `Cisco AMP can track the trajectory of a file through the network, and can “roll back” network events to obtain a copy of the downloaded file`. This file can then be `executed in a sandbox`, such as `Cisco Threat Grid Glovebox`, and the` activities of the file documented by the system`. This `information` can then be `used to create signatures` to prevent the file from entering the network again. The information can `also be used to create detection rules` and `automated plays` that will `identify other systems that have been infected`.
+
+`Cuckoo Sandbox` is a popular free `malware analysis system sandbox`. It can be `run locally and have malware samples submitted to it for analysis`. A number of `other `online public sandboxes exist. These services allow malware samples to be uploaded for analysis. Some of these `services` are `VirusTotal, Joe Sandbox,` and `CrowdStrike Falcon Sandbox`.
+
+An interesting online tool is `ANY.RUN`. It offers the ability to upload a malware sample for analysis like any online sandbox. However, it `offers a very rich interactive reporting functionality that is full of details regarding the malware sample`. ANY.RUN runs the malware and `captures a series of screen shots` of the malware `if it has interactive elements` that `display on the sandbox computer screen`. You can view public samples that have been submitted by ANY.RUN users to investigate information about newly discovered malware or malware that is currently circulating on the internet. `Reports include network and internet activity of the malware, including HTTP requests and DNS queries`. Files that are executed as part of the malware process are shown and rated for threat. Details are available for the files including multiple hash values, hexadecimal and ASCII views of the file contents, and the system changes made by the files. In addition, identifying indicators of compromise, such as the malware file hashes, DNS requests, and the IP connections that are made by the malware are also shown. Finally, the tactics taken by the malware are mapped to the MITRE ATT&CK Matrix with each tactic linked to details on the MITRE website.
+
+####
+
+####
 
 ### 9.5
 
