@@ -4420,7 +4420,7 @@ A9. Preventing the cyber attacker from stealing the key information can be achie
 
 ##### Lab Summary
 
-**Highly Vulnerable Ports**
+**Highly Vulnerable Ports:**
 
 Many ports must be open for a host to function in a normal computing and communication environment. However, these common ports should be monitored regularly to ensure they are not compromised and being used to attack a victim, provide unauthorized remote access, or being used to hijack a host to participate in a distributed attack on other victims.
 
@@ -4604,94 +4604,59 @@ The next command output shows the configuration file for the network time protoc
 
 ```log
 [analyst@secOps ~]$ cat /etc/ntp.conf
-
 # Please consider joining the pool:
-
 #
-
 #http://www.pool.ntp.org/join.html
-
 #
-
 # For additional information see:
-
 # - https://wiki.archlinux.org/index.php/Network_Time_Protocol_daemon
-
 # - http://support.ntp.org/bin/view/Support/GettingStarted
-
 # - the ntp.conf man page
-
 # Associate to Arch's NTP pool
-
 server 0.arch.pool.ntp.org
 server 1.arch.pool.ntp.org
 server 2.arch.pool.ntp.org
 server 3.arch.pool.ntp.org
-
 # By default, the server allows:
-
 # - all queries from the local host
-
 # - only time queries from remote hosts, protected by rate limiting and kod
-
 restrict default kod limited nomodify nopeer noquery notrap
 restrict 127.0.0.1
 restrict ::1
-
 # Location of drift file
-
 [analyst@secOps ~]$
+```
+
 The last command output shows the configuration file for Snort, a Linux-based intrusion detection system (IDS).
+
+```log
 [analyst@secOps ~]$ cat /etc/snort/snort.conf
 #--------------------------------------------------
-
 # VRT Rule Packages Snort.conf
-
 #
-
 # For more information visit us at:
-
 # http://www.snort.org Snort Website
-
 # http://vrt-blog.snort.org/ Sourcefire VRT Blog
-
 #
-
 # Mailing list Contact:snort-sigs@lists.sourceforge.net
-
 # False Positive reports: fp@sourcefire.com
-
 # Snort bugs: bugs@snort.org
-
 #
-
 # Compatible with Snort Versions:
-
 # VERSIONS :2.9.9.0
-
 #
-
 # Snort build options:
-
 # OPTIONS : --enable-gre --enable-mpls --enable-targetbased --enable-ppm --enable-perfprofiling --
-
 enable-zlib --enable-active-response --enable-normalizer --enable-reload --enable-react --enable-
 flexresp3
-
 ###################################################
-
 # Step #1: Set the network variables. For more information, see README.variables
-
 ###################################################
-
 # Setup the network addresses you are protecting
-
 ###ipvar HOME_NET any
 ###ipvar HOME_NET [192.168.0.0/24,192.168.1.0/24]
 ipvar HOME_NET [209.165.200.224/27]
-
 # Set up the external network addresses. Leave as "any" in most situations
-
 ipvar EXTERNAL_NET any
 ```
 
@@ -6994,6 +6959,28 @@ The `SANS Institute` describes `three components of the attack surface`: `Networ
 
 ## Module 10: Cybersecurity Principles, Practices, Processes
 
+--
+
+### Three dimensions
+
+--
+
+### State of Data
+
+--
+
+### Cybersecurity Countermeasures
+
+--
+
+### Principles, Practices, Processes Summary
+
+--
+
 ## Checkpoint Exam: OS and Endpoint Security
 
+--
+
 ## Final Exam: Endpoint Security (ESec)
+
+--
