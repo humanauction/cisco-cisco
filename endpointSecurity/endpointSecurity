@@ -4106,7 +4106,7 @@ A firewall selectively denies traffic to a computer or network segment. Firewall
 
 To allow program access through the Windows Defender Firewall, search for Control Panels. Under Systems and Security, locate Windows Defender Firewall. Click Allow an app or feature through Windows Defender Firewall.
 
-Using a different software firewall, requires disabling the Windows Firewall by clicking Turn Windows Firewall on|off.
+Using a different software firewall requires disabling the Windows Firewall by clicking Turn Windows Firewall on|off.
 
 Additional settings - see Advanced settings. create inbound or outbound traffic rules based on different criteria, import and export policies, monitor different aspects of the firewall.
 
@@ -6299,7 +6299,7 @@ antimalware technology prevents the execution of malware through signature-based
 **Malware Removal Tool (MRT):**
 detects and removes existing malware infections when detection rules are automatically updated by Apple. It also monitors for malware infections at system restart and user login
 **Gatekeeper:**
-Gatekeeper ensures that only authentic, digitally-signed software that has been created by an Apple-notarized software developer is permitted to be installed.
+`Gatekeeper` ensures that `only authentic, digitally-signed software` that has been `created by an Apple-notarized software developer is permitted` to be `install`ed.
 
 #### Managing Device Threats
 
@@ -6460,7 +6460,7 @@ Normal system behavior is described by rules, or the violation of rules, that ar
 
 #### HIDS Products
 
-There are a number of HIDS products on the market today. `Most of them utilize software on the host and some sort of centralized security management functionality` that `allows integration with network security monitoring services and threat intelligence`. e.g. `Cisco AMP, AlienVault USM, Tripwire`, and `Open Source HIDS SECurity (OSSEC)`.
+There are a number of HIDS products on the market today. `Most of them utilize software on the host and some sort of centralized security management functionality` that `allows integration with network security monitoring services and threat intelligence`. e.g. `Cisco AMP, AlienVault USM, Tripwire`, and `**Open Source** HIDS SECurity (OSSEC)`.
 
 `OSSEC uses a central manager server and agents that are installed on individual hosts`. Currently, agents are available for `Mac, Windows, Linux, and Solaris` platforms. The `OSSEC server, or Manager, can also receive and analyze alerts from a variety of network devices and firewalls over syslog`. `OSSEC monitors system logs on hosts` and also `conducts file integrity checking`. OSSEC `can detect rootkits` and other` malware`, and `can` also `be configured to run scripts` or `applications on hosts` in `response to event triggers`.
 
@@ -6956,6 +6956,16 @@ An `attack surface` is the `total sum of the vulnerabilities in a given system` 
 The `SANS Institute` describes `three components of the attack surface`: `Network` Attack Surface, `Software` Attack Surface, and `Human Attack Surface`. One way of decreasing the attack surface is to `limit access to potential threats by creating lists of prohibited applications`. Similarly, an organization can create lists of `allowed programs in accordance with a security baseline` that has been established by an organization. `Sandboxing` is a `technique that allows suspicious files to be executed and analyzed in a safe environment`. Automated malware analysis sandboxes offer tools that analyze malware behavior. These tools observe the effects of running unknown malware so that features of malware behavior can be determined and then used to create defenses against it. `Polymorphic malware changes frequently` and new malware appears regularly. Malware will enter the network despite the most robust perimeter and host-based security systems. HIDS and other detection systems can create alerts on suspected malware that may have entered the network and executed on a host.
 
 ### Module 9 Endpoint Protection Quiz
+
+![module 9 pass](img/9ModulePass.png)
+
+notes:
+Antimalware programs may detect viruses using three different approaches:
+signature-based - by recognizing various characteristics of known malware files
+heuristics-based - by recognizing general features shared by various types of malware
+behavior-based - through analysis of suspicious activities
+
+cipher lock uses buttons that are pressed in a given sequence to open the door. It can be programmed so that a user’s code may only work during certain days or times. It can also keep a record of when the door opened, and the code used to open it.
 
 ## Module 10: Cybersecurity Principles, Practices, Processes
 
