@@ -6906,43 +6906,91 @@ c. Finally, below the tags is a link to Tracker. As indicated the malware exploi
 
 What type of malware is Emotet and what are its major functions?
 
-Answer Area
+A. Emotet aka Heodo, Geodo: Trojan, targets mostly corporate victims but even private users get infected in mass spam email campaigns.
+worm designed to steal financial credentials, then evolved into a loader that can install other malware on infected computers. Emotet receives updates from the control server, performing this operation as if an operating system update is being installed.
+polymorphic design - changes its code to bypass signature-based detection
+modular design - possible to adapt this malware to various tasks and customize it for every particular campaign
 
-Show Answer
 Emotet displays polymorphism. What does that mean?
 
-Answer Area
+A. polymorphic design - changes its code to bypass signature-based detection
 
-Show Answer
 What is the attack vector that spread the malware to potential victims?
 
-Answer Area
+A. primary distribution is through malicious email spam campaigns. The first step in the chain of infection involves tricking the potential victim into opening an attached Microsoft Office file using social engineering. After the file has been opened and macros enabled, there is no need for additional user actions.
 
-Show Answer
 What should users know to avoid infecting their computers (and other hosts on the network) with Emotet?
 
-Answer Area
+A. for users: follow a set of standard best practices, e.g. downloading files from suspicious emails and keep updated antivirus on machines at all times.
 
-Show Answer
+For organizations: advised to restrict inbound SMB communication between client systems. to prevent Emotet from spreading from one machine to another within the local network - provide personnel security training and instruct employees re: the danger of mail spam plus take all possible precautions to filter out potentially malicious emails at the firewall.
 d. Return to the analysis page for the Emotet malware variant that we have been working with. Beneath the name of the malware file, you will see a series of tags. Click the Emotet tag. This will execute a search for other malware that has been identified as Emotet. Click into several of the Public Submission reports until you find several that appear to have successfully executed in the sandbox. You should see a number of HTTP requests that occurred during the infection process.
 What do you see that is different in these submissions from the report that we analyzed?
 
-Answer Area
+A. Ai.exe, different IOCs, different .exe, file types (word, pdf)
 
-Show Answer
+off: IOCs are different. The infected MS Word document has different file names or may be compressed. The malware creates, downloads, and executes different executable files from different locations.
+
 Reflection Questions
 
 1.  You have gained significant insight into the way that a sophisticated malware exploit works. What have you learned about such exploits in general (not necessarily Emotet specifically)?
 
-Answer Area
+A. Malware exploits are sophisticated and often use multiple stages to infect a system. They can leverage social engineering tactics to trick users into executing malicious files, often disguised as legitimate documents. Once executed, they may use scripting languages like PowerShell to download additional payloads, communicate with command-and-control servers, and evade detection through obfuscation, polymorphism, modular design making them difficult to detect and remove. These exploits can also create new processes, downloads, execute different executable files from different locations and modify system settings.
 
-Show Answer 2. Go online and investigate other sandbox applications, both online tools and locally run. Describe several other tools and what they do. Type your answers here.
+2. Go online and investigate other sandbox applications, both online tools and locally run. Describe several other tools and what they do. Type your answers here.
 
-Answer Area
+A.
 
-####
+| tool            | description                                                                                                                          |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Cuckoo Sandbox  | Open-source automated malware analysis system that allows users to run and analyze suspicious files in a controlled environment.     |
+| Joe Sandbox     | comprehensive malware analysis platform, detailed reports on the behavior of malware samples, inc. network activity, system changes. |
+| Any.Run         | Online sandbox service that allows users to analyze suspicious files without installing any software.                                |
+| Hybrid Analysis | Free malware analysis service that provides detailed reports on the behavior of submitted files, inc. netAct and sysChg.             |
+| MalwareBazaar   | Repository of malware samples that allows users to search for and download known malware for research and analysis.                  |
 
-### 9.5
+### Endpoint Protection Summary
+
+#### Defending Systems & Devices
+
+To `secure an operating system, administrators should remove any unnecessary programs and services`, and `ensure` that `security patches and updates are installed`. An `organization should establish procedures for monitoring security-related information, evaluate updates, and install updates using a documented plan`. Additionally, they should `identify potential vulnerabilities` by `establishing a baseline` to compare how a system is performing.
+
+`Malware` includes `viruses, worms, Trojan horses, keyloggers, spyware` and `adware`. They invade privacy, steal information, damage the system or delete and corrupt data. `Only use reputable antimalware software`. `Fileless virus`es `use scripting languages` such as Windows PowerShell and are `hard to detect`. Scripting languages such as `Python, Bash`, or `VBA` can be `used to create malware`. **Remove non-compliant software immediately**.
+
+`Patches` are `code updates that prevent a new virus, worm`, or other `malware` from making a successful attack. Patches and upgrades are `often combined into a service pack`. A `patch management tool` can be used to `manage patches locally`. It is also `important to update third-party applications` such as Adobe Acrobat, Java and Chrome to address vulnerabilities.
+
+A `host-based firewall runs on a device to restrict incoming and outgoing network activity` for that device. `HIDS software monitor system calls and file system access to detect malicious requests`. HIPS `monitors` a device` for known attacks and anomalies`.
+
+`EDR continuously monitors and collects data from an endpoint device`, and then `analyzes` the `data` and `responds` to any `threats`.
+`DLP tools` ensure that `sensitive data is not lost or accessed by unauthorized users`.
+`NGFW` combines a traditional `firewall with other network-device-filtering functions`.
+`Encryption` is a `tool used to protect data by using an algorithm` to transform data and make it unreadable.
+
+The `Windows Encrypting File System (EFS)` feature `allows users to encrypt files, folders, or an entire hard drive`. `Boot integrity` ensures that the `system can be trusted and has not been altered while the operating system loads`. `Secure Boot` is a s`ecurity standard to ensure that a device boots using trusted software`. `Measured Boot` can `identify untrusted applications trying to load, and` it also allows `antimalware to load earlier`.
+
+`Administrators should have policies and countermeasures in place for unpatched software, unauthorized user downloads, malware, unattended devices, acceptable use policy violations, and unauthorized media`. `Protect physical equipment` with `cable locks, ciphered door locks, Faraday cages` to block electromagnetic fields, and `RFID tags` to identify and track items. `Antimalware Protection`
+
+`Endpoints` are `hosts on the network that can access (or be accessed by) other hosts on the network`. With the `IoT`, other types of `devices` are now `endpoints`. Each endpoint is a potential opening for malware to access the network. `Not all endpoints are within the network`. Many `endpoints connect to networks remotely over VPN`. The network perimeter is always expanding. Various network security devices are required to protect the network perimeter from outside access. Many attacks originate from inside the network; therefore, securing an internal LAN is also important. After an internal host is infiltrated, it can become a starting point for an attacker to gain access to critical system devices. There are `two internal LAN elements to secure: endpoints` and `network infrastructure`.
+
+`Antivirus/Antimalware software` is installed on a host to `detect and mitigate viruses and malware`. It does this `using signature-based` (using various characteristics of known malware files), `heuristics-based` (using general features shared by various types of malware), and `behavior-based` (using an analysis of suspicious behavior).
+
+Many antivirus programs are able to provide real-time protection by analyzing data as it is used by the endpoint. A `host-based firewall restricts incoming and outgoing connections to connections initiated by that host only`. Some firewall software can also prevent a host from becoming infected and stop infected hosts from spreading malware to other hosts. Most host-based security software includes logging functionality that is essential to cybersecurity operations. To `protect endpoints in a borderless network use network-based, as well as host-based techniques`.
+
+#### Host-based Intrustion Prevention (HIPS)
+
+`Host-based firewalls` may `use a set of predefined policies, or profiles, to control packets entering and leaving a computer`. They may `also have rules that can be directly modified or created to control access based on addresses, protocols, and ports`. They `can` also `be configured to issue alerts if suspicious behavior is detected`. `Logging` varies depending on the firewall application. It `typically includes date and time of the event, whether the connection was allowed or denied, information about the source or destination IP addresses of packets, and the source and destination ports of the encapsulated segments`. (Distributed firewalls combine features of host-based firewalls with centralized management.)
+
+Some `examples of host-based firewalls` include `Windows Defender Firewall, iptables, nftables`, and `TCP Wrappers`. A `HIDS protects hosts against` known and unknown `malware`. It` can perform detailed monitoring and reporting on the system configuration and application activity, log analysis, event correlation, integrity checking, policy enforcement, rootkit detection, and alerting`. A `HIDS will frequently include a management server endpoint`. Because the H`IDS software must run directly on the host`, it is `considered an agent-based system`. A HIDS `uses` both `proactive and reactive strategies`. A HIDS can prevent intrusion because it `uses signatures to detect known malware` and prevent it from infecting a system.
+
+`Signatures are not effective against new, or zero day, threats`. some malware families exhibit polymorphism. `Additional strategies` to detect the possibility of successful attacks include `anomaly-`based detection and `policy-based detection`.
+
+#### Application Security
+
+An `attack surface` is the `total sum of the vulnerabilities in a given system` that is `accessible to an attacker`. It may consist of `open ports on servers or hosts`, `software` that is `running on internet-facing servers`, `wireless network protocols`, `remote devices`, and even `users`. The attack surface is continuing to expand. More devices are connecting to networks through the IoT and BYOD.
+
+The `SANS Institute` describes `three components of the attack surface`: `Network` Attack Surface, `Software` Attack Surface, and `Human Attack Surface`. One way of decreasing the attack surface is to `limit access to potential threats by creating lists of prohibited applications`. Similarly, an organization can create lists of `allowed programs in accordance with a security baseline` that has been established by an organization. `Sandboxing` is a `technique that allows suspicious files to be executed and analyzed in a safe environment`. Automated malware analysis sandboxes offer tools that analyze malware behavior. These tools observe the effects of running unknown malware so that features of malware behavior can be determined and then used to create defenses against it. `Polymorphic malware changes frequently` and new malware appears regularly. Malware will enter the network despite the most robust perimeter and host-based security systems. HIDS and other detection systems can create alerts on suspected malware that may have entered the network and executed on a host.
+
+### Module 9 Endpoint Protection Quiz
 
 ## Module 10: Cybersecurity Principles, Practices, Processes
 
