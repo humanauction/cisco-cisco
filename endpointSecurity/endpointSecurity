@@ -7214,15 +7214,20 @@ cisco@labvm:~$ echo -n 'file-contents' | md5sum
 g. Compare the hash value created here with the hash values you copied to the text document earlier.
 Are the two hash values for NEclients.txt the same?
 
-Answer Area
+```answer
+A. No. NEclients.txt | Hash| 4dff78485308281b339bfda9236eda45 vs 53a08cf9217fc1c69a90fd77c4d765db
+official: yes.
+```
 
-Show Answer
 h. Hash the contents of the remaining five files until one of the values does not match the computed hash.
 Which file has been tampered with and has an incorrect hash?
 
-Answer Area
+```answer
+A. none match
 
-Show Answer
+official: SEclients.txt
+```
+
 Step 2: Escalate the cyber attack to Mike's supervisor, Sally.
 
 a. Return to Packet Tracer and close the Text Editor.
@@ -7240,7 +7245,8 @@ c. Enter the username of `sally` and a password of `cisco321`.
 d. At the ftp> prompt, enter the dir command to view the current files stored on the remote HQ FTP Server.
 
 ```code
-
+ftp> dir
+ftp> get SEclients.txt
 ```
 
 e. Download the file that was found to have been tampered with in Part 3 Step 1.
@@ -7248,12 +7254,13 @@ e. Download the file that was found to have been tampered with in Part 3 Step 1.
 f. At the ftp> prompt, enter the command quit.
 
 ```code
-
+ftp> quit
 ```
 
 g. At the C:/> prompt, enter the command dir and verify the tampered client file is now on HQ-Laptop-1 for analysis by Sally in the future.
 
 ```code
+C:/> dir
 
 ```
 
@@ -7283,19 +7290,313 @@ cisco@labvm:~$ openssl dgst -sha256 -hmac cisco123 income.txt
 
 What is the computed HMAC for the contents of the file?
 
-Answer Area
+```text
+A. b138706cb55787d2a01934b224edad32203f87470ff6c7ffb9bd126786d1830d
+```
 
-Show Answer
 How is using HMAC more secure than general hashing?
 
-Answer Area
+```text
+A. HMAC uses a secret key with a hash function to verify a message’s integrity and authenticity; normal hashing uses no key and can only help detect changes when the expected hash is trusted.
+```
 
-Show Answer
 Does the HMAC hash for the income.txt file match the original hash you copied to the text file on the CSE-LABVM?
 
-Answer Area
+```text
+A. Yes. The HMAC hash for the income.txt file matches the original hash you copied to the text file on the CSE-LABVM.
+```
 
-Show Answer
+#### Packet Tracer - Explore File and Data Encryption
+
+Objectives
+
+Part 1: Discover the FTP Account Credentials for Mary
+
+Part 2: Upload Confidential Data using FTP
+
+Part 3: Discover the FTP Account Credentials for Bob
+
+Part 4: Download Confidential Data using FTP
+
+Part 5: Decrypt the Contents of a Sensitive File
+
+Background
+
+In this Packet Tracer activity, you will access the encrypted content of multiple files and transfer a file to an FTP server. Then, in the role of another user, you will download the file from the FTP server and decrypt the file contents. The IP addressing, network configuration, and service configurations are already complete. You will use the client devices to transfer a file with encrypted data to another device.
+
+To decrypt text and files in this activity, you will use OpenSSL. OpenSSL is an open-source project that provides a robust, commercial-grade, and full-featured toolkit for the Transport Layer Security (TLS) and Secure Sockets Layer (SSL) protocols. It is also a general-purpose cryptography library.
+
+Note: While OpenSSL is the de facto cryptography library today, the use presented in this activity is NOT recommended for robust protection. Below are two security problems with this activity:
+
+The method described in this activity uses a weak key derivation function. The ONLY security is introduced by a very strong password.
+The method described in this activity does not guarantee the integrity of the text file.
+This activity should be used as a learning tool only. The methods presented here should NOT be used to secure truly sensitive data.
+
+Resources
+
+The CSE-LABVM installed in VirtualBox
+
+Note: It is recommended that you use the CSE-LABVM for the decryption tasks in this activity. The CSE-LABVM was installed during the Lab - Install a Virtual Machine on a Personal Computer.
+
+Instructions
+
+##### Part 1: Discover the FTP Account Credentials for Mary
+
+Mary's laptop is named Laptop BR-1 in the Branch Office. Mary has a text document on her laptop that contains her FTP login information in encrypted form. The contents must be decrypted to enable access to the BR Server which is located in the Branch Wiring Closet.
+
+Step 1: Access the text document on Mary's Laptop.
+
+a. Click Laptop BR-1 > Desktop tab > Text Editor.
+
+b. In the Text Editor window, click File > Open.
+
+c. Click the document maryftplogin.txt and click OK.
+
+Step 2: Decrypt Mary’s FTP account information.
+
+a. Highlight all the text from the maryftplogin.txt file and copy it.
+
+b. Start the CSE-LABVM.
+
+c. Double click the Terminal icon on the desktop to open a terminal.
+
+d. Use the following command to decrypt the contents of the file and reveal the FTP login information for Mary.
+
+```
+cisco@labvm:~$ echo 'U2FsdGVkX1+sKwL7uceALGKqAQ78WWown3ok73zicO8GLYu2SpMvLEwCB7HsyRC3MeimUjiXRCLwOSSahAraUrnEtkClGK4tytP9hludc6k=' | openssl aes-256-cbc -pbkdf2 -a -d
+```
+
+This command sends the encrypted text to the OpenSSL application. The aes-256-cbc option tells OpenSSL to use the Advanced Encryption System with a 256 bit key length and Cipher Block Chaining. The pbkdf2 option enables Password-Based Key Derivation Function 2 which applies a hash-based message authentication code or HMAC to the password along with salt. The `-a` option tells OpenSSL to `encode` the encrypted message using a different encoding method of` Base64`. The `-d` option tells the application to `decrypt` the data.
+
+e. When you are asked for the decryption password use maryftp123.
+
+enter:
+
+```
+aes-256-cbc decryption password: maryftp123
+```
+
+What is the username and password for Mary’s FTP account?
+
+A.
+
+```output
+cisco@labvm:~$ echo 'U2FsdGVkX1+sKwL7uceALGKqAQ78WWown3ok73zicO8GLYu2SpMvLEwCB7HsyRC3MeimUjiXRCLwOSSahAraUrnEtkClGK4tytP9hludc6k=' | openssl aes-256-cbc -pbkdf2 -a -d
+enter AES-256-CBC decryption password:
+Account Information:Mary Username= mary Password= cisco321
+```
+
+Part 2: Upload Confidential Data using FTP
+
+Mary works for a credit card agency and needs to send the agency a file that contains the data of some customers. In Part 2, you will verify that the data is encrypted before uploading it to the BR Server.
+
+Step 1: View the confidential document on Laptop BR-1
+
+a. Return to Laptop BR-1. Open the Text Editor, if necessary, and click File > Open.
+
+b. Click the document clientinfo.enc and click OK.
+What form is the data in?
+
+A. HMAC
+
+```code
+U2FsdGVkX18uOvzW5lbgXcN7n3Z6qGIl+NcIpjbahVETpECh5F/Qi1mOSwSxF41V
+8zpmxPUXAINw9rPjst1K7AbghYhkVqsqIWVRHIqaBteBoFbk5+kZ2UWm8aMLjRt8
+qYIcwSSpCQbyEdOlKdVQrm9dTqHLf36Cg94Q7e+BZtH4HuGHp1MrkpG8MNVNcTjk
+r7D3d0sNaJzELETwlRCy2bIo8NS3ovm9+URQJ0K1HeUwhajjHbbPTlJx9kcfSLFY
+DR+R3HbWWHo8Kh2DC00+VBEUfi/w5hqkN5N0iZMsEGifba2vEGCvMSmx1yoXazWb
+kcrVnluEljsgcXyyDUnBAPVqdU3/9lWlrU9cD4T85oPchXg50blfSJ6rZiK8MQ9z
+NO9+ckZBXZs7JuvwOcfXL3KGZoPqlkwYsMi62CJivkusk49gyCcm4b35/VFnu/dZ
+4meP6IHK2pgzkXN3Eht0l5cL43TapkADT6+gZ2V/FMsx1MDVV85WWYie6pY7V3rS
+ST6rmDCvWwXTi3PIekj5y0yZhHopZ52B5FI0E7o/6Fw=
+```
+
+Step 2: Connect to the BR Server.
+
+a. Close the Text Editor window, and then click Command Prompt.
+
+b. At the prompt, enter the ftp 10.0.3.30 command to connect to the BR Server.
+
+```ftp
+C:\>ftp 10.0.3.30
+Trying to connect...10.0.3.30
+Connected to 10.0.3.30
+220- Welcome to PT Ftp server
+Username:mary
+331- Username ok, need password
+Password:********
+230- Logged in
+(passive mode On)
+```
+
+c. Use Mary's credentials that you decrypted early to authenticate.
+
+Step 3: Upload a file to the FTP server.
+
+a. At the ftp> prompt, enter the command dir to view the current files stored on the server.
+
+b. Use the put command to upload the clientinfo.enc file to the server.
+
+c. At the ftp> prompt, enter the command dir and verify the clientinfo.enc file is now on the server.
+
+d. Enter quit to end the FTP session.
+
+If threat actors were to capture the file transfer, what would be in clear text?
+
+```text
+A. The FTP login credentials would be in clear text, including the username and password for Mary's FTP account.
+```
+
+##### Part 3: Discover the FTP Account Credentials for Bob
+
+Bob needs to access the contents of the file Mary stored on the BR Server to verify some customer information. Like Mary, Bob needs to decrypt his FTP login information in order to access the BR Server and download the file.
+
+Step 1: Access the text document on Bob's Laptop.
+
+a. In Branch Office, click Laptop BR-2, and then open the Text Editor.
+
+b. In the Text Editor window, click File > Open.
+
+c. Click the document bobftplogin.txt and click OK.
+
+Step 2: Decrypt Bob’s FTP account information.
+
+a. Highlight all the text from the bobftplogin.txt file and copy it.
+
+b. Return to the terminal window in the CSE-LABVM.
+
+c. Use the following command to decrypt the contents of the file and reveal the FTP login information for Bob.
+
+cisco@labvm:~$ echo 'U2FsdGVkX1/+3jGTemCqs3e4dK8+b0xfXJiq4eoU0lQgRV9aZQPqJCBsYJWc9lDQwiB2svhiWSUVhCRS5qBrjgmDZF3q/dXqaCrZRR5prjE=' | openssl aes-256-cbc -pbkdf2 -a -d
+d. When you are asked for the decryption password use bobftp123.
+
+enter aes-256-cbc decryption password: bobftp123
+What is the username and password for Bob’s FTP account?
+
+A.
+
+```output
+cisco@labvm:~$ echo 'U2FsdGVkX1/+3jGTemCqs3e4dK8+b0xfXJiq4eoU0lQgRV9aZQPqJCBsYJWc9lDQwiB2svhiWSUVhCRS5qBrjgmDZF3q/dXqaCrZRR5prjE=' | openssl aes-256-cbc -pbkdf2 -a -d
+enter AES-256-CBC decryption password:
+Account Information: Username= bob Password= ninja123
+```
+
+##### Part 4: Download Confidential Data using FTP
+
+In this part, you will download and decrypt the confidential data stored on the BR Server.
+
+Step 1: Connect to the BR Server.
+
+a. In Branch Office on Laptop BR-2, close the Text Editor window, and then click Command Prompt.
+
+b. At the prompt, enter the ftp 10.0.3.30 command to connect to the BR Server.
+
+c. Use Bob's credentials that you decrypted early to authenticate.
+
+Step 2: Download the file to Bob’s PC.
+
+a. At the ftp> prompt, enter the command dir to view the current files stored on the BR Server.
+
+b. Use the get command to download the clientinfo.enc file from the server.
+
+c. Enter quit to end the FTP session.
+
+d. At the C:/> prompt, enter the command dir and verify the clientinfo.enc file is now on Laptop BR-2.
+If threat actors were to capture the file transfer crossing the internet, what would be in clear text?
+
+```text
+A. Bob's FTP login credentials would be in clear text, including the username and password for Bob's FTP account.
+```
+
+##### Part 5: Decrypt the Contents of a Sensitive File
+
+Decrypt the clientinfo.enc file.
+
+Step 1: Get the decryption key.
+
+Now that Bob has the file, he needs to decrypt it so that he can read it. Earlier, Mary sent Bob an email with the decryption key for the file. Use the email program to retrieve the encryption key for the clientinfo.enc file.
+
+a. Close the Command Prompt window, and then click Email.
+
+b. Click the Email with the subject Decryption Key and record the decryption key below.
+What is the decryption key to access the confidential information in the clientinfo.enc file?
+
+A.
+
+```email
+Decryption Key
+mary@branch.com
+Sent : Thu Mar 18 202110:47:28
+
+Hi Bob,
+
+The decryption key is cisco123.
+
+Mary
+```
+
+Step 2: Decrypt the contents of the clientinfo.enc file.
+
+a. Close the Email window, and the click Text Editor.
+
+b. In the Text Editor window, click File > Open, click the document clientinfo.enc, and then click OK.
+
+c. Highlight all the text in the clientinfo.enc file and copy it.
+
+d. In the CSE-LABVM, click the Menu button and click Text Editor Pluma.
+
+e. Click Edit > Paste, and then click File > Save.
+
+f. Save the file with the name clientinfo.enc.
+
+g. Close Pluma.
+
+h. In the terminal, enter the ls command to verify that clientinfo.enc is in the current directory. If not, navigate to the directory where clientinfo.enc is stored.
+
+i. Use the following command to decrypt the clientinfo.enc file.
+
+```code
+cisco@labvm:~$ openssl aes-256-cbc -pbkdf2 -a -d -in clientinfo.enc -out clientinfo.txt
+```
+
+j. When prompted for the decryption password, use the password you discovered in the email from Mary.
+
+```
+enter aes-256-cbc decryption password:
+cisco@labvm:~$
+```
+
+k. Enter the ls command to see that a new file, clientinfo.txt, has been added to the directory.
+
+l. Use any method you wish to open the clientinfo.txt file to see the decrypted contents.
+What is the first name listed in the clientinfo.txt file?
+
+A. Drew N. Stark|40008|532605 072104 7364
+
+```output
+cisco@labvm:~$ echo 'U2FsdGVkX1/+3jGTemCqs3e4dK8+b0xfXJiq4eoU0lQgRV9aZQPqJCBsYJWc9lDQwiB2svhiWSUVhCRS5qBrjgmDZF3q/dXqaCrZRR5prjE=' | openssl aes-256-cbc -pbkdf2 -a -d
+
+enter AES-256-CBC decryption password:
+Account Information: Username= bob Password= ninja123
+cisco@labvm:~$ ls
+clientinfo.enc  Desktop  Documents  Downloads  income.txt  text  text_64
+cisco@labvm:~$ openssl aes-256-cbc -pbkdf2 -a -d -in clientinfo.enc -out clientinfo.txt
+enter AES-256-CBC decryption password:
+cisco@labvm:~$ ls
+clientinfo.enc  clientinfo.txt  Desktop  Documents  Downloads  income.txt  text  text_64
+cisco@labvm:~$ cat clientinfo.txt
+Name|Address|Credit Card
+
+Drew N. Stark|40008|532605 072104 7364
+Laith Wilkerson|21800|516234 6483327961
+Drew A. Dennis|33024|4716904313886
+Genevieve Robertson|25498|491 65497 20952 457
+Paki Parsons|419043|492954 7171363013
+Teagan N. Avery|64416|4485 5676 5330 3713
+Joy B. Goodman|6048TB|419978 0389706805
+Orla L. Rowe|93081|520 88110 11661 765
+Wynter English|1396|534047 781153 0565
+```
 
 ### State of Data
 
