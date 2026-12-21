@@ -7598,9 +7598,97 @@ Orla L. Rowe|93081|520 88110 11661 765
 Wynter English|1396|534047 781153 0565
 ```
 
-### State of Data
+### States of Data
 
---
+Data at Rest
+‘Data at rest’ refers to data that is in storage. Simply put, it is the state data is in when no user or process is accessing, requesting or amending it. Data at rest can be stored on local devices such as a hard disk in a user’s computer, or centralized on a network, such as an organization’s server.
+
+Data that is not in transit or in-process is considered data at rest. If you have data that you need to store and will want to access later, a number of storage options exist.
+
+Direct-attached storage (DAS)
+This type of storage is connected to a computer. A hard drive or USB flash drive is an example of direct-attached storage. By default, systems are not set up to share direct-attached storage with other computers on their network.
+
+Redundant array of independent disks (RAID)
+These professional storage solutions use multiple hard drives in an array, which is a method of combining multiple disks so that the operating system sees them as a single disk. RAID provides improved performance and fault tolerance.
+
+Network attached storage (NAS) device
+This is a storage device connected to a network that allows storage and retrieval of data from a centralized location by authorized network users. NAS devices are flexible and scalable, meaning administrators can increase their capacity as needed.
+
+Storage area network (SAN)
+SAN architecture is a network-based storage system. SAN systems connect to the network using high-speed interfaces, which allows for improved performance and the ability to connect multiple servers to a centralized disk storage repository.
+
+Cloud storage
+This is a remote storage option that uses space on a data center provider and is accessible from any computer with Internet access, usually upon subscription. Google Drive, iCloud, and Dropbox are all examples of cloud storage providers.
+
+#### Challenges of Protecting Stored Data
+
+To improve data storage protection, organizations can automate and centralize data backups.
+
+**Direct-attached storage**
+can be one of the most difficult types of data storage to manage and control. Direct-attached storage is vulnerable to malicious attacks on the local host.
+
+**backup data**
+Data at rest also includes backup data (when it is not being written or in transit). Backups can be manual or automatic. To boost security and decrease data loss, organizations should limit the types of data stored on direct-attached storage devices.
+
+**Network storage systems**
+offer a more secure option. Network storage systems including RAID, SAN and NAS provide greater performance and redundancy. However, network storage systems are more complicated to configure and manage. They also handle more data, posing a greater risk to the organization if the device fails. The unique challenges of network storage systems include configuring, testing and monitoring the system.
+
+#### Methods of Transmitting Data
+
+Data in transit is the second state of data we are going to look at, referring simply to data which is being transmitted — it is not at rest nor in use.
+
+Data transmission involves sending information from one device to another, and protecting data in transit poses challenges. There are numerous ways to transmit data between devices.
+
+Sneaker net
+A sneaker net uses removable media to physically move data from one computer to another. Organizations will never be able to fully eliminate the use of a sneaker net as a way to transmit data between devices.
+
+Wired networks
+Wired networks include copper and fiber optic media and can serve a local area network (LAN) or span great distances in wide area networks (WAN).
+
+Wireless networks
+Wireless networks use radio waves to transmit data. Wireless networks are replacing wired networks as they become faster and able to handle more traffic. Wireless networks increase the number of guest users with mobile devices on small office home office (SOHO) and enterprise networks. This also increases the attack surface of the network.
+
+Both wired and wireless networks transmit packets. The term packet refers to a unit of data that travels between a source and a destination on the network. Standard protocols such as the Internet Protocol (IP) and Hypertext Transfer Protocol (HTTP) define the structure and format of data packets. These standards are open source and fully available to the public. Protecting the confidentiality, integrity, and availability of transmitted data is one of the most important responsibilities of a cybersecurity professional.
+
+#### Challenges of Data in Transit
+
+The protection of data in transit is one of the most challenging elements of cybersecurity. growth in mobile and wireless devices and the increasing amounts of data collected stored by organizations, leave cybersecurity professionals responsible for protecting massive amounts of data crossing their network daily.
+
+There are several challenges to deal with to protect data.
+
+Protecting the confidentiality of data in transit
+Cybercriminals can capture, save, or steal data in transit. Cybersecurity professionals must take steps to safeguard data in transit, such as implementing VPNs, using SSL and IPsec, and various other methods of encrypting data for transmission.
+
+Protecting the integrity of data in transit
+Cybercriminals can intercept and alter data in transit. Cybersecurity professionals deploy data integrity systems that test the integrity and authenticity of transmitted data to counter these actions. These systems include, for example, hashing and data redundancy.
+
+Protecting the availability of data in transit
+Cybercriminals can use rogue or unauthorized devices to interrupt data availability, capturing it in transit. A simple mobile device can pose as a local wireless access point and trick unsuspecting users into associating with it. The cybercriminal can then hijack an authorized connection to a protected service or device. As data is being transmitted to and from the victim’s device, the cybercriminal can intercept and even delete it, affecting its availability.
+
+Network security professionals can implement mutual authentication systems to counter these actions. Mutual authentication systems require the user to authenticate to the server and requests the server to authenticate to the user. This way, a user’s device can tell when it is being contacted or it is receiving data requests from unauthenticated, rogue systems, such as the attacker’s in the example above.
+
+#### Data in Process
+
+`Data in process` refers to `data during initial input, modification, computation` or `output`. It is the `state` that `data is in when` it is `neither in transit nor at rest` — in simple terms, it is `data that is being processed`.
+
+**Input**
+Protection of data integrity starts with the initial input of data. Organizations use several methods to collect data, each posing a potential threat to data integrity: data entry, scanning forms, file uploads and data collected from sensors.
+
+Corruption during the input process may include mislabeling and incorrect or mismatched data formats, data entry errors or disconnected and/or malfunctioning or inoperable system sensors.
+
+**Modification**
+Data modification is any change made to original data, such as users manually modifying data, and programs processing and changing data. These changes are intentional. Processes like encoding/decoding, compression/decompression and encryption/decryption are all examples of data modification too.
+
+But changes to data can be unintentional or malicious. When data is modified in a way that stops it from being readable or usable, this is often referred to as data corruption. For instance, equipment failing can result in data corruption. Malicious code can also cause data corruption.
+
+**Output**
+Data output refers to outputting data to output devices, such as printers, electronic displays and speakers.
+
+The accuracy of output data is critical because output provides information and influences decision-making. Examples of output data corruption include the incorrect use of data delimiters, incorrect communication configurations and improperly configured printers.
+
+#### Oh No! A Security Breach…
+
+Both encoding/decoding and encryption/decryption are forms of data modification, but if the files are corrupt then malicious code is the likely cause.
 
 ### Cybersecurity Countermeasures
 
