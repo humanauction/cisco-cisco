@@ -6961,19 +6961,341 @@ The `SANS Institute` describes `three components of the attack surface`: `Networ
 
 notes:
 Antimalware programs may detect viruses using three different approaches:
-signature-based - by recognizing various characteristics of known malware files
-heuristics-based - by recognizing general features shared by various types of malware
-behavior-based - through analysis of suspicious activities
+`signature-based` - by recognizing various `characteristics` of known malware files
+`heuristics-based` - by recognizing `general features` shared by various types of malware
+`behavior-based` - through `analysis of` suspicious `activities`
 
 cipher lock uses buttons that are pressed in a given sequence to open the door. It can be programmed so that a user’s code may only work during certain days or times. It can also keep a record of when the door opened, and the code used to open it.
 
 ## Module 10: Cybersecurity Principles, Practices, Processes
 
---
+| unit                          | learning objectives                              |
+| ----------------------------- | ------------------------------------------------ |
+| The three dimension           | use hashes to verify the integrity of data/files |
+| States of Data                | contrast the 3 states of data                    |
+| Cybersecurity Countermeasures | tyoes if security countermeasures                |
 
 ### Three dimensions
 
---
+#### The Cybersecurity Cube
+
+The cybersecurity cube provides a useful way to think about protecting data. The cube reminds us of what the task of protecting data entails, including the three dimensons of information security.
+
+##### 1. Security Principles
+
+The first dimension of the cybersecurity cube identifies the goals to protect cyberspace. The foundational principles of confidentiality, integrity and availability of data provide a focus which enables the cybersecurity expert to prioritize actions when protecting any networked system.
+
+- Data confidentiality prevents the disclosure of information to unauthorized people, resources, or processes.
+
+- Data integrity refers to the accuracy, consistency, and trustworthiness of data.
+
+- Data availability ensures that information is accessible by authorized users when needed.
+
+You can use the acronym CIA to remember these three principles.
+
+##### 2. Data States
+
+The cyberspace domain contains a considerable amount of critically important data. But in what state? The second dimension of the cybersecurity cube represents the three possible data states:
+
+- Data in transit.
+- Data at rest or in storage.
+- Data in process.
+
+Effective cybersecurity requires the safeguarding of data in all three states. We can’t focus only on protecting data that is being processed, nor just on data in storage.
+
+##### 3. Safeguards
+
+The third dimension of the cybersecurity cube defines the pillars on which we need to base our cybersecurity defenses in order to protect data and infrastructure in the digital realm.
+
+These are technology, policy and practices, and improving education, training and awareness in people.
+
+Cybersecurity professionals must use a range of different skills and disciplines available to them when protecting data and infrastructure in cyberspace.
+
+#### CIA Triad – The Principle of Confidentiality
+
+`To accomplish confidentiality without` using `encryption, tokenization is a substitution technique` that `can isolate data elements from exposure to other data systems`. A `random value with no mathematical relationship replaces original data`. Outside the system, a token has no value and is meaningless. `Tokenization can preserve the data format (i.e. type and data length)`, which makes it `useful for databases` and `card payment processing`.
+
+##### DRM / IRM
+
+`Rights management` covers `both digital rights management (DRM)` and `information rights management (IRM)`. Both `protect data` from unauthorized access by `using encryption`.
+
+`DRM protects copyrighted material` like `music, films, or books`. When `any such content` appears `in digital form` — for instance on `CD, mp3, or e-book` — it `is encrypted`, so the `media cannot be copied without the decryption key`. The decryption key is `available only to licensed parties`.
+
+`IRM` is used with `email and other files` that are `relevant to` the `activities and communications of an organization`. `When` this `information` is `shared` with others, `IRM allows `the`document owner,`the`organization, or one`of its` members to control and manage access to the document`.
+
+#### Protecting Data Privacy
+
+organizations collect a huge amount of data and while lots of it is publicly available, some data is sensitive information that should be kept confidential.
+
+As @Apollo grows, there will be more and more sensitive data that must be protected from unauthorized access.
+
+`Types` of `sensitive information` fall into `three categories`: `personal` information, `business` information and `classified` information.
+
+Can you identify the category that the examples below belong to?
+
+Q. An @Apollo employee’s bank details
+A. Personal information is anything that can be traced back to an individual, such as medical records, credit card numbers or social security numbers.
+
+Q. A brand new eLearning tool, which @Apollo is planning to launch into the market next year
+A. Business information contains anything that poses a risk to an organization if discovered by the public or by a competitor, such as acquisition plans, customer information or trade secrets.
+
+Q. Restricted access information from a government agency for a new training module that @Apollo is creating, based around high security policies
+A. Classified information may belong to a government body or similar and is considered secret, confidential or restricted access.
+
+#### Data Integrity
+
+`Integrity` is the `accuracy, consistency`, and `trustworthiness` of data `across` its `entire lifecycle`.
+
+Data undergoes `several operations`, e.g. `capture, storage, retrieval, update`, and `transfer`. Data `must remain unaltered by unauthorized entities` during all these operations.
+
+`Methods` used t`o ensure data integrity` include `hashing, data validation checks, data consistency checks`, and `access controls`. Data integrity systems `can include one or more` of these methods.
+
+Data integrity is a `fundamental component of information security`. Ensuring data integrity is a constant challenge for most organizations. Loss of data integrity can render entire data resources unreliable or unusable.
+
+The importance of data integrity varies based on how an organization uses its data. For example, a `bank or financial organization assigns a higher importance to data integrity than a social media channel`.
+
+| level of need | reason                                                                                                                                                                                |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Critical      | e.g. healthcare organization. data integrity might be a fatal issue. Prescription information must be accurate. all data is continuously validated, tested and verified.              |
+| High          | e.g. e-commerce, analytics organization. transactions, customer accounts must be accurate. All data validated, verified at frequent intervals.                                        |
+| Mid           | Online sales, search engines. collect data publicly posted data. Little verification performed, data is not completely trustworthy.                                                   |
+| Low           | Blogs, forums personal pages on social media. are powered by public opinion and open contribution. Data may not be verified at all, and there is a low level of trust in the content. |
+
+#### Availability
+
+Availability refers to the need to maintain availability of information whenever it is needed. Cyberattacks and system failures can prevent access to information, systems and services.
+
+#### Ensuring Availability
+
+There are many measures that organizations can implement to ensure the availability of their services and systems.
+
+think about which ones might be suitable for @Apollo.
+
+| measure                                            | description                                                                                                                                                                                                                                                                                                                       |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Equipment maintenance                              | Regular equipment maintenance can dramatically improve system uptime. includes component replacement, cleaning, alignment.                                                                                                                                                                                                        |
+| Operating systems and software updates and patches | Modern operating systems, applications and software are continuously updated to correct errors and eliminate vulnerabilities. In every organization, all systems, applications and software should be updated to a regular schedule. Cybersecurity professionals can subscribe to alerts that announce new update releases.       |
+| Backup testing                                     | Backup of organization data, configuration data and personal data helps ensures availability. Backup systems and backed up data should also be tested to ensure they work properly, and that data can be recovered in the event of data loss.                                                                                     |
+| Disaster planning                                  | Planning for disasters is a critical part of increasing system availability. Employees and customers should know how to respond to a disaster. The cybersecurity team should practice response protocols, test backup systems and be familiar with procedures for restoring critical systems.                                     |
+| New technology implementations                     | High availability requires continuous evaluation and testing of new technologies to counter new threats and attacks. Cybercriminals use the latest tools and tricks, so cyber professionals are also required to keep up, using new technologies, products and devices.                                                           |
+| Activity monitoring                                | Continuous system monitoring increases system availability. Monitoring event logs, system alerts and access logs provides the cybersecurity professional with real-time system information. Such monitoring can identify attacks within seconds and enable cybersecurity professionals to fend them off quickly, when they occur. |
+| Availability testing                               | All systems should be tested to find vulnerabilities. Testing can include port scans, vulnerability scans and penetration tests.                                                                                                                                                                                                  |
+
+#### Lab - The Cybersecurity Sorcery Cube Scatter Quizlet
+
+Objectives
+
+Identify the three dimensions of the Cybersecurity SorceryCube and the elements of each dimension.
+
+Required Resources
+
+PC or mobile device with internet access
+
+Background / Scenario
+
+The McCumber Cube was developed by John McCumber in 1992. Itis a framework that is used to establish and evaluate information andinformation systems security. The framework relies on the cybersecurityprofessional to identify information assets with a focus on the core principlesof cybersecurity: confidentiality, integrity, and availability.The model is based on three dimensions, each having three elements.
+
+##### Dimension 1: Cybersecurity Principles CIA
+
+- Confidentiality: assurance that sensitive information is not intentionally or accidentally disclosed to unauthorized individuals
+- Integrity: assurance that information is not intentionally or accidentally modified in such a way as to call into question its trustworthiness or reliability
+- Availability: ensuring that authorized individuals have both timely and reliable access to information and information systems
+
+##### Dimension 2: Information Data States
+
+- Storage: data at rest (stored in memory, on a drive, or USB flash drive)
+- Transmission: data in transit (moving across a network)
+- Processing: performing operations on data like modification, backup, corrections
+
+##### Dimension 3: Security Countermeasures and Safeguards
+
+- Policy and Practices: administrative controls, such as information security policies, procedures, guidelines, and management directives
+- Human Factors: ensuring that the users of information systems are aware of their roles and responsibilities. Requires awareness and education programs.
+- Technology: software- and hardware-based solutions designed to protect information systems, like antivirus, firewalls, and IDS/IPS systems.
+
+#### Packet Tracer - File and Data Integrity Checks
+
+Objectives
+
+Part 1: Recover Files after a Cyber Attack
+
+Part 2: Using Hashing to Verify File Integrity
+
+Part 3: Using HMAC to Verify File Integrity
+
+Background
+
+In this Packet Tracer (PT) activity, you will verify the integrity of multiple files using hashes to ensure files have not been tampered with. If any files are suspected of being tampered with, they are to be sent to Sally’s PC so that she can further analyze the contents. The IP addressing, network configuration, and service configurations are already complete. You will use the client devices to verify and transfer any suspect files.
+
+Resources
+
+The CSE-LABVM installed in VirtualBox
+
+Note: It is recommended that you use the CSE-LABVM to check file MD5 files hashes in this activity. The CSE-LABVM was installed during the Lab - Install a Virtual Machine on a Personal Computer.
+
+Instructions
+
+##### Part 1: Recover Files after a Cyber Attack
+
+Client data must be secured and remain unchanged by unauthorized personnel. By hashing data before and after it is archived, you can tell if it has changed even by one character or even one bit because the hashes will not match. In this Part, you will attempt to recover files from a backup after a cyber attack.
+
+Step 1: Access the BR Server from Mike’s PC.
+
+a. Click Branch Office and then click Laptop BR-1.
+
+b. Click the Desktop tab and then click Web Browser.
+
+c. Enter the URL `http://branch.corp` and click Go.
+
+Note: Packet Tracer may take up to a minute to converge. You can click Fast Forward Time (Alt+D) to speed up the process.
+
+d. Click the link to download the most current files.
+
+Step 2: Copy the hash values from the last time the files were archived.
+
+You need to restore the missing files from a backup server located in HQ. But first, you need the hashes for the stored files to ensure their integrity.
+
+a. Enter the URL `http://hq.corp` and click Go.
+
+b. Click the link to view the most recent files and their hashes.
+
+c. Select and copy all the content.
+
+d. Open the CSE-LABVM, and then click Menu > Text Editor Pluma.
+
+e. Paste the contents of your clipboard into the blank document. You will use these hashes to validate if a file is corrupted.
+
+Step 3: Download the backup files to Mike’s PC.
+
+a. Back in Packet Tracer, close the Web Browser one Mike's PC.
+
+b. Click Command Prompt. Connect to the HQ FTP Server by entering ftp hq.corp at the prompt.
+
+c. Enter the `username` of `mike` and a `password` of `cisco123`.
+
+d. At the ftp> prompt, enter the command dir to view the current files stored on FTP server.
+
+e. Download the six client files (NEclients.txt, NWclients.txt, Nclients.txt, SEclients.txt, SWclients.txt, and Sclients.txt) to Mike’s PC. Example for the first file is shown here:
+
+```output
+ftp> get NEclients.txt
+Reading file NEclients.txt from hq.corp:
+File transfer in progress...
+[Transfer complete - 584 bytes]
+584 bytes copied in 0.05 secs (11680 bytes/sec)
+```
+
+f. After downloading all the files, quit the FTP command line.
+
+g. Enter the command dir and verify the client files are now on Laptop BR-1.
+
+##### Part 2: Use Hashing to Verify File Integrity
+
+In this Part, use the CSE-LABVM to hash the contents of the files you downloaded. You will then compare the new hash to the old hash to see if the data has changed. Any files that have changed since they were archived will be sent to Sally so that she can investigate the changes at a later time.
+
+Step 1: Check the hashes on the client files on Mike’s PC.
+
+a. Close the Command Prompt, and then click Text Editor.
+
+b. Click File > Open, select first document NEclients.txt, and then click OK.
+
+c. Copy the entire text document content.
+
+d. Open the CSE-LABVM.
+
+e. Double click the Terminal icon to open a terminal window.
+
+f. Use the `echo -n 'file-contents' | md5sum` command to create a hash to validate the data in the NEclients.txt file. Paste your clipboard content between the single quotes.
+
+```output
+cisco@labvm:~$ echo -n 'file-contents' | md5sum
+```
+
+g. Compare the hash value created here with the hash values you copied to the text document earlier.
+Are the two hash values for NEclients.txt the same?
+
+Answer Area
+
+Show Answer
+h. Hash the contents of the remaining five files until one of the values does not match the computed hash.
+Which file has been tampered with and has an incorrect hash?
+
+Answer Area
+
+Show Answer
+Step 2: Escalate the cyber attack to Mike's supervisor, Sally.
+
+a. Return to Packet Tracer and close the Text Editor.
+
+b. Click Email, and then Compose. Write an email and send it to `sally@branch.corp` to tell her that the file server has been hacked.
+
+Step 3: Download the suspected file to Sally’s PC.
+
+a. Navigate to the HQ site, and then click HQ-Laptop-1.
+
+b. Click Desktop tab > Command Prompt, and then enter `ftp hq.corp` to connect to the HQ FTP Server.
+
+c. Enter the username of `sally` and a password of `cisco321`.
+
+d. At the ftp> prompt, enter the dir command to view the current files stored on the remote HQ FTP Server.
+
+```code
+
+```
+
+e. Download the file that was found to have been tampered with in Part 3 Step 1.
+
+f. At the ftp> prompt, enter the command quit.
+
+```code
+
+```
+
+g. At the C:/> prompt, enter the command dir and verify the tampered client file is now on HQ-Laptop-1 for analysis by Sally in the future.
+
+```code
+
+```
+
+##### Part 3: Use HMAC to Verify File Integrity
+
+Bob is the CFO for a small business and keeps track of all the finances. In this Part, you will compute and verify a hash-based message authentication code (HMAC) of a critical file to ensure that it is the same data since the last time the file was used. HMAC requires a secret key before file integrity can be validated.
+
+a. Click Bob's laptop, which is HQ-Laptop-2.
+
+b. Click the Desktop tab > Command Prompt, and then enter the dir command and verify the critical file named income.txt is on the laptop. Close the command prompt window when done.
+
+c. Click Text Editor, and then File > Open.
+
+d. Select the document income.txt and click OK.
+
+e. Select and copy all the document contents.
+
+f. In the CSE-LABVM, click the Menu button, and then click Text Editor Pluma. Click Edit and click Paste.
+
+g. Click File and click Save. Save the file with the name income.txt. Close the file.
+
+h. In a terminal window in the CSE-LABVM VM, use the following command to create an HMAC for the file income.txt. The `secret key` is `cisco123`.
+
+```output
+cisco@labvm:~$ openssl dgst -sha256 -hmac cisco123 income.txt
+```
+
+What is the computed HMAC for the contents of the file?
+
+Answer Area
+
+Show Answer
+How is using HMAC more secure than general hashing?
+
+Answer Area
+
+Show Answer
+Does the HMAC hash for the income.txt file match the original hash you copied to the text file on the CSE-LABVM?
+
+Answer Area
+
+Show Answer
 
 ### State of Data
 
