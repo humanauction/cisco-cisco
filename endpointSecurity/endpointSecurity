@@ -7872,6 +7872,86 @@ An active security awareness program depends on:
 - nature and demands of the data the organization holds.
 - People are the first line of defense in cybersecurity, and every organization is only as strong as its weakest link. Every member of an organization must be aware of its security policies and implement them in their day-to-day activities.
 
+#### Policies
+
+A security policy sets out the security objectives, rules of behavior and system requirements to be adhered to.
+
+A comprehensive security policy accomplishes several tasks:
+
+- demonstrates an organization’s commitment to security.
+- sets the rules for expected behavior.
+- ensures consistency in system operations and software and hardware acquisition, use, and maintenance.
+- defines the legal consequences of violations.
+- gives security staff the backing of management.
+
+Security policies inform users, staff and managers of the organization’s requirements, which protect technology and information assets. A security policy also specifies the mechanisms needed to meet security requirements.
+
+| Policy                          | Usage                                                                                                                                   |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Identification / Authentication | Specify authorized persons that can have access to network resources and outlines verification procedures for said users.               |
+| Password                        | Ensure passwords meet minimum requirements and are changed regularly.                                                                   |
+| Acceptable use                  | Identify network resources and usage that are acceptable to the organization. It may also identify ramifications for policy violations. |
+| Remote access                   | Identify how remote users can access a network and what is remotely accessible.                                                         |
+| Network maintenance             | Specify network device operating systems and end-user application update procedures.                                                    |
+| Incident handling               | Describe how security incidents are to be handled.                                                                                      |
+
+One of the most common security policy components is an acceptable use policy (AUP). This component defines what users can and cannot do on the various system components. The AUP should be as explicit as possible, to avoid misunderstandings. For example, an AUP lists specific websites, newsgroups or bandwidth-intensive applications that users cannot access using the organization’s computers or while on the organization’s network.
+
+#### Standards
+
+Standards help IT staff maintain consistency in operating the network.
+
+Security policies inform users, staff, and managers of the organization’s technology and information asset protection requirements. This helps IT staff improve efficiency and simplicity in design, maintenance and troubleshooting.
+
+One of the most important security principles is consistency. For this reason, it is necessary for organizations to establish standards. Each organization develops standards that support its unique operating environment.
+
+An `example of a standard would be an organization’s password policy`. For instance, the standard could stipulate that passwords require a minimum of eight uppercase and lowercase alphanumeric characters, including at least one special character. In addition, the password policy may specify that users must change their passwords every 30 days. A password history may be kept for the 12 most recent passwords to prevent anyone from reusing the same passwords during a twelve-month period.
+
+#### Apply Your Knowledge
+
+@Apollo would like some ideas on how to better embed a cybersecurity culture within its growing organization. Remember, the company now has multiple offices and homeworkers. What would you recommend?
+
+A. I would recommend implementing a comprehensive cybersecurity awareness program that includes regular training sessions, both in-person and online, to educate employees on best practices and potential threats. Additionally, I would suggest creating clear and concise security policies, including an acceptable use policy, and ensuring that all employees are aware of these policies. Regularly testing employees with phishing simulations and providing feedback can also help reinforce good security habits. Finally, fostering a culture of open communication where employees feel comfortable reporting security concerns or incidents is crucial for maintaining a strong cybersecurity posture.
+
+Official.
+These ideas are a good start:
+
+- Establishing policies and procedures, and having management circulate them to all employees.
+- Cybersecurity awareness days at all sites and online — attended by homeworkers as well as office-based staff.
+- Banners and signage to increase overall cybersecurity awareness. This could be a combination of physical and digital promotion, such as posters or notifications on @Apollo’s intranet.
+- Frequent cybersecurity workshops and seminars help to increase awareness.
+
+#### Guidelines
+
+Guidelines are a list of suggestions on how to do things more efficiently and securely. They are similar to standards but are more flexible and are not usually mandatory.
+
+Guidelines define how standards are developed and guarantee adherence to general security policies. Some of the most helpful guidelines make up an organization’s best practices.
+
+In addition to an organization’s defined best practices,` guidelines are also available from` the following:
+
+`National Institute of Standards and Technology (NIST) Computer Security Resource Center`.
+`National Security Agency (NSA) Security Configuration Guides`.
+`The Common Criteria standard`.
+
+Using the password policy example, a guideline can be a suggestion that the user takes a phrase that is memorable to them, like ‘I have a dream,’ and converts it to a strong password by replacing letters with characters, e.g. Ihv@dr3@m. The user can create other passwords from the same phrase by changing the number, moving the symbol or changing the punctuation mark.
+
+#### Procedures
+
+Procedure documents are longer and more detailed than standards and guidelines. They include implementation details that usually contain step-by-step instructions and graphics.
+
+Large organizations must use procedure documents to maintain the consistency of deployment that is necessary for a secure environment.
+
+Following @Apollo’s improved effort to embed a cybersecurity culture across the organization, you need to set up some guidelines that employees can follow to change their passwords.
+Organize these stages into the correct order, then Submit.
+
+| answer                                               | position |
+| ---------------------------------------------------- | -------- |
+| Press Ctrl-Alt-Del to bring up the log-in dialog box | correct  |
+| Click the ‘change password’ button                   | correct  |
+| Enter your current password in the top box           | correct  |
+| Enter your new password where indicated              | correct  |
+| Re-enter your new password for verification          | correct  |
+
 ### Principles, Practices, Processes Summary
 
 --
