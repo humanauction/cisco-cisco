@@ -7818,7 +7818,59 @@ A. Implement strict access controls and user authentication to ensure that only 
 
 ### Cybersecurity Countermeasures
 
---
+#### Hardware-Based and Software-Based Technologies
+
+In the world of cybersecurity, both software and hardware are utilized to protect the data and systems of organizations.
+
+Software safeguards include programs and services that protect operating systems, databases and other services operating on workstations, portable devices and servers.
+
+Administrators can install the following software-based countermeasures or safeguards on individual hosts or servers:
+
+- Software firewalls
+  Control remote access to a system. Operating systems typically include a firewall, or a user can purchase or download software from a third party.
+- Network and port scanners
+  discover and monitor open ports on a host or server.
+- Protocol analyzers
+  aka signature analyzers, these are devices that collect and examine network traffic. They identify performance problems, detect misconfigurations, identify misbehaving applications, establish baseline and normal traffic patterns and debug communication problems.
+- Vulnerability scanners
+  programs designed to assess weaknesses on computers or networks.
+- Host-based intrusion detection systems (IDS)
+  examine activity on host systems only. An IDS generates log files and alarm messages when it detects unusual activity. A system storing sensitive data or providing critical services is a candidate for host-based IDS.
+
+There are several hardware-based technologies used to safeguard an organization’s assets too. They include:
+
+- Firewalls
+  block unwanted traffic. Firewalls contain customizable rules that define the traffic allowed into and out of a network.
+
+- Proxy Servers
+  use a network addressing scheme to present one organization-wide IP address to the Internet. A proxy server thus functions on behalf of the client when requesting service, potentially masking the true origin of the request to the resource server.
+
+- Hardware-based AccessControl
+  devices that utilize biometric technology, such as fingerprint or iris scanners, to confirm the identity of anyone trying to access servers, data and systems.
+
+- Network switches
+  commonly used as a connection point, linking other devices together, for example in a local area network. Their features enable them to add to the security efficiency of the network.
+
+#### Establishing a Culture of Cybersecurity Awareness
+
+Investing a lot of money in technology will not make a difference if the people within the organization are not trained in cybersecurity.
+
+A security awareness program and solid, comprehensive security policies are extremely important for any organization. An employee might not be purposefully malicious but just unaware of what the proper procedures are and still cause great harm. There are several ways to implement training to prevent this and to ensure all employees feel knowledgeable and confident to make cybersecurity best practices part of their day-to-day activities.
+
+Education and Training
+
+- Make security awareness training a part of an organization’s onboarding process.
+- Tie security awareness to job requirements or performance evaluations.
+- Conduct in-person training sessions using gamification and activities (for example, capture the flag scenarios).
+- Complete online modules and courses e.g. eLearning @Apollo creates.
+
+Security awareness programs
+An active security awareness program depends on:
+
+- organization's environment and network.
+- level of threat.
+- nature and demands of the data the organization holds.
+- People are the first line of defense in cybersecurity, and every organization is only as strong as its weakest link. Every member of an organization must be aware of its security policies and implement them in their day-to-day activities.
 
 ### Principles, Practices, Processes Summary
 
