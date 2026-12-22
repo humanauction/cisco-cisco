@@ -7690,6 +7690,132 @@ The accuracy of output data is critical because output provides information and 
 
 Both encoding/decoding and encryption/decryption are forms of data modification, but if the files are corrupt then malicious code is the likely cause.
 
+#### Lab - Data Security Challenges
+
+Objectives
+
+Part 1: Secure Data at Rest
+
+Part 2: Secure Data in Transit
+
+Part 3: Secure Data in Process
+
+Background / Scenario
+
+You have just been hired as the IT administrator for XYZ, Inc. This is a new startup company that manufactures and distributes personal protection equipment (PPE) such as masks, gloves, gowns, and more to hospitals and first responders.
+
+The CEO of the company wants to know how you are going to secure the corporate data. Specifically, you must explain how to secure data at rest, data in transit, and data in process.
+
+In this lab, you will be provided with various scenarios related to XYZ, Inc. Each scenario will require that you answer questions regarding securing the data. You can use the course material and internet searches to help answer the questions.
+
+##### Part 1: Secure Data at Rest
+
+XYZ, Inc. can save all of their data using:
+
+Direct-attached storage
+Network attached storage systems
+Cloud storage
+You will investigate these methods for XYZ, Inc.
+
+Step 1: Securing Data Using Direct-Attached Storage Devices
+
+Direct-attached storage is storage (e.g., hard drive or USB flash drive) connected to a host.
+
+```text
+What could you do to secure the data on direct-attached storage devices?
+
+A. Encrypt the data on the storage devices and implement access controls to ensure only authorized personnel can access the data. Additionally, regularly back up the data to prevent loss in case of device failure or theft.
+```
+
+```text
+Would you recommend direct-attached storage devices for XYZ, Inc.? Explain your answer.
+
+A. No. Direct-attached storage devices are not recommended for XYZ, Inc. because they are vulnerable to physical theft or loss, and they do not provide centralized management or scalability. For a growing company like XYZ, Inc., network-attached storage or cloud storage solutions would be more secure and manageable options.
+```
+
+Step 2: Securing Data Using Network Attached Storage Systems
+
+Network attached storage (NAS) devices store data in a centralized location enabling authorized network users access to files and resources. NAS devices are flexible and scalable within a physical location, enabling administrators to increase network capacity as needed.
+
+```text
+What could you do to secure the data using network storage devices?
+
+A. Implement strong authentication and access controls to ensure only authorized users can access the NAS. Encrypt the data stored on the NAS and regularly update firmware to protect against vulnerabilities. Additionally, implement regular backups and monitor access logs for any suspicious activity.
+```
+
+```text
+Would you recommend NAS devices for XYZ Inc.? Explain your answer.
+
+A. Yes, limited NAS devices are recommended for XYZ, Inc. because they provide centralized storage, scalability, and easier management of data but come with hardware costs, maintenance requirements and dedicated resources, assigned staff. Because onsite, physical devices, it is important to ensure proper security measures are in place to protect sensitive data from unauthorized access. User protocols and access controls should be strictly enforced to maintain data integrity and confidentiality.
+```
+
+Step 3: Securing Data Using Cloud Storage
+
+Cloud providers use data centers to offer data storage solutions to their customers. Cloud storage allows data to be accessed from any authorized user with internet access.
+
+```text
+What could you do to secure the data using cloud storage?
+
+A. Implement strong authentication and access controls to ensure only authorized users can access the cloud storage. Encrypt the data both in transit and at rest. Regularly update the cloud storage provider's security measures and monitor access logs for any suspicious activity.
+```
+
+```text
+Would you recommend cloud storage for XYZ Inc.? Explain your answer.
+
+A. Yes, as primary storage for XYZ, Inc. because it provides scalability, remote access, and redundancy with mitigated exposure to physical damage, loss, hardware upgrades. It is crucial to choose a reputable cloud provider with strong security measures and compliance certifications. Additionally, implementing encryption and access controls will help protect sensitive data from unauthorized access.
+```
+
+##### Part 2: Secure Data in Transit
+
+XYZ, Inc. will implement:
+
+1. A wired and a wireless (Wi-Fi) network in the corporate location.
+2. Data transfer over the internet between a central site location and branch site location.
+
+Each of these methods involve data in transit. In this part, you will investigate how to secure data in transit.
+
+Step 1: Securing Data in Transit
+
+Data in transit involves sending information from one device to another. Protecting data in transit poses challenges. There are numerous ways to transmit information between devices. Wireless networks are often deployed to provide easy network access to corporate users. Those users then access corporate data.
+
+```text
+What could you do to secure the wireless data in transit?
+
+A. enable WPA3 encryption on the wireless network, use strong passwords, implement a secure VPN for remote access, and regularly update firmware on wireless access points to protect against vulnerabilities.
+```
+
+Step 2: Securing Data Over the Internet Between Two Corporate Sites
+
+Multi-site organizations often deploy site-to-site virtual private networks (VPNs) to secure traffic between sites.
+
+```text
+What could you do to protect the confidentiality of data in transit between two corporate sites?
+
+A. Implement end-to-end encryption for all data transmitted between the sites, use secure communication protocols such as TLS or SSL, and ensure that only authorized personnel have access to the data.
+```
+
+```text
+What could you do to protect the integrity of data in transit between two corporate sites?
+
+A. Use cryptographic hashing algorithms to generate checksums for the data before transmission, and verify the checksums upon receipt to ensure that the data has not been altered during transit. Additionally, implement digital signatures to authenticate the source of the data and prevent tampering.
+```
+
+```text
+What could you do to protect the availability of data in transit between two corporate sites?
+
+A. Implement redundant network paths and failover mechanisms to ensure continuous availability of data transmission. Use load balancing to distribute traffic evenly across multiple servers, and monitor network performance to quickly identify and resolve any issues that may affect data availability.
+```
+
+##### Part 3: Secure Data in Process
+
+XYZ, Inc. wants to avoid a data entry problem that one of its competitors encountered a few months earlier. The competitor had a disgruntled employee manually change their advertised prices of popular PPE devices to ridiculously lower prices. The error resulted in thousands of dollars in lost revenue.
+
+```text
+What could you do to avoid the data entry problem that occurred at the competitor?
+
+A. Implement strict access controls and user authentication to ensure that only authorized personnel can modify critical data. Use audit logs to track changes made to the data, and implement validation checks to prevent unauthorized or erroneous modifications, signoff, deployment. Provide training to employees on proper data entry procedures and the importance of data integrity.
+```
+
 ### Cybersecurity Countermeasures
 
 --
