@@ -7954,7 +7954,40 @@ Organize these stages into the correct order, then Submit.
 
 ### Principles, Practices, Processes Summary
 
---
+#### Three Dimensions of Cybersecurity
+
+The first dimension of the cybersecurity cube identifies the goals to protect cyberspace. Data Confidentiality prevents the disclosure of information to unauthorized people, resources, or processes.
+
+Data Integrity refers to the accuracy, consistency, and trustworthiness of data. Data Availability ensures that information is accessible by authorized users when needed. You can use the acronym CIA to remember these three principles. The second dimension of the cybersecurity cube represents the three possible data states: data in transit, data at rest, and data in process.
+The third dimension of the cybersecurity cube defines the pillars on which to base your cybersecurity defenses. These are: 1. technology, 2. policies and practices, and 3. improving education, training and awareness in people.
+
+To accomplish confidentiality without using encryption, tokenization is a substitution technique that can isolate data elements from exposure to other data systems. Rights management covers both digital rights management (DRM) and information rights management (IRM). Both protect data from unauthorized access by using encryption. Types of sensitive information fall into three categories: personal information, business information and classified information. Some organizations deploy privacy enhancement technologies including anonymization, data minimization and tokenization to help resolve data privacy concerns.
+
+Integrity is the accuracy, consistency and trustworthiness of data across its entire lifecycle. Methods used to ensure data integrity include hashing, data validation checks, data consistency checks and access controls. Availability ensures that information can be accessed whenever it is needed. Actions that help ensure availability include equipment maintenance, OS and software updates and patches, backup testing, disaster planning, new technology implementations, activity monitoring, and availability testing.
+
+#### States of Data
+
+Information security requires data to be protected in all three states: at rest, in transit and in process. Data is at rest when no user or process is accessing, requesting, or amending it. Data can be stored in DAS, RAID, NAS, SAN, or in the cloud. Direct-attached storage is vulnerable to malicious attacks on the local host. Data at rest also includes backup data (when it is not being written or in transit). Backups can be manual or automatic. Network storage systems including RAID, SAN and NAS provide greater performance and redundancy. They handle a lot of data, posing a greater risk to the organization if the device fails. The unique challenges of network storage systems include configuring, testing and monitoring the system.
+
+Data in transit is data which is being transmitted — it is not at rest nor in use. A sneaker net uses removable media to physically move data from one computer to another. Wired networks include copper and fiber optic media and can serve a local area network (LAN) or span great distances in wide area networks (WAN). Both wired and wireless networks use packets or data units. Standard protocols such as the Internet Protocol (IP) and Hypertext Transfer Protocol (HTTP) define the structure and formation of data packets. Cybercriminals can capture, save and steal data in transit. Cybersecurity professionals can implement VPNs, using SSLs, IPsec and various other methods of encryption. Cybercriminals can intercept and alter data in transit. Cybersecurity professionals deploy data integrity systems that test the integrity and authenticity of transmitted data to counter these actions. These systems include hashing and data redundancy. Cybercriminals can use rogue or unauthorized devices to interrupt data availability, capturing it in transit. Mutual authentication systems require the user to authenticate to the server and requests the server to authenticate to the user.
+
+Data in process refers to data during initial input, modification, computation, or output.
+
+Protection of data integrity starts with the initial input of data. Organizations use several methods to collect data, each posing a potential threat to data integrity: data entry, scanning forms, file uploads and data collected from sensors.
+
+Corruption during the input process may include mislabeling and incorrect or mismatched data formats, data entry errors or disconnected and/or malfunctioning or inoperable system sensors. When data is modified in a way that stops it from being readable or usable, this is often referred to as data corruption. Examples of output data corruption include the incorrect use of data delimiters, incorrect communication configurations and improperly configured printers. Invalid data modification during processing can have an adverse impact, and mitigating against such cases is important.
+
+#### Cybersecurity Countermeasures
+
+Administrators can install the following software-based countermeasures or safeguards on individual hosts or servers: software firewalls, network and port scanners, protocol analyzers, vulnerability scanners, and host-based IDS. A security awareness program and solid, comprehensive security policies are extremely important. Make security awareness training a part of an organization’s onboarding process. Tie security awareness to job requirements or performance evaluations. Conduct in-person training sessions using gamification and activities. Complete online modules and courses.
+
+An active security awareness program depends on the organization's environment and network, the level of threat, and the nature and demands of the data the organization holds. Developing security awareness should be an ongoing process because new threats and techniques are always emerging.
+
+A comprehensive security policy demonstrates an organization’s commitment to security. It sets the rules for expected behavior and ensures consistency in system operations and software and hardware acquisition, use, and maintenance. It defines the legal consequences of violations, and it gives security staff the backing of management. Types of security policies include identification and authentication, passwords, acceptable use, remote access, network maintenance, and incident handling.
+
+Standards documents provide the technologies that specific users or programs need. In addition, they specifiy program requirements or criteria that an organization must follow. This helps IT staff improve efficiency and simplicity in design, maintenance, and troubleshooting. In addition to an organization’s defined best practices, guidelines are also available from the following: the National Institute of Standards and Technology (NIST) Computer Security Resource Center, the National Security Agency (NSA) Security Configuration Guides, and the Common Criteria standard.
+
+Procedure documents are longer and more detailed than standards and guidelines. They include implementation details that usually contain step-by-step instructions and graphics.
 
 ## Checkpoint Exam: OS and Endpoint Security
 
