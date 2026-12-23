@@ -7956,10 +7956,17 @@ Organize these stages into the correct order, then Submit.
 
 #### Three Dimensions of Cybersecurity
 
-The first dimension of the cybersecurity cube identifies the goals to protect cyberspace. Data Confidentiality prevents the disclosure of information to unauthorized people, resources, or processes.
+The **first dimension** of the cybersecurity cube identifies the goals to protect cyberspace.
 
-Data Integrity refers to the accuracy, consistency, and trustworthiness of data. Data Availability ensures that information is accessible by authorized users when needed. You can use the acronym CIA to remember these three principles. The second dimension of the cybersecurity cube represents the three possible data states: data in transit, data at rest, and data in process.
-The third dimension of the cybersecurity cube defines the pillars on which to base your cybersecurity defenses. These are: 1. technology, 2. policies and practices, and 3. improving education, training and awareness in people.
+Data Confidentiality prevents the disclosure of information to unauthorized people, resources, or processes.
+
+Data Integrity refers to the accuracy, consistency, and trustworthiness of data. Data Availability ensures that information is accessible by authorized users when needed. You can use the acronym CIA to remember these three principles.
+
+The **second dimension** of the cybersecurity cube represents the three possible data states: data in transit, data at rest, and data in process.
+
+The **third dimension** of the cybersecurity cube defines the pillars on which to base your cybersecurity defenses.
+
+These are: 1. technology, 2. policies and practices, and 3. improving education, training and awareness in people.
 
 To accomplish confidentiality without using encryption, tokenization is a substitution technique that can isolate data elements from exposure to other data systems. Rights management covers both digital rights management (DRM) and information rights management (IRM). Both protect data from unauthorized access by using encryption. Types of sensitive information fall into three categories: personal information, business information and classified information. Some organizations deploy privacy enhancement technologies including anonymization, data minimization and tokenization to help resolve data privacy concerns.
 
@@ -7990,6 +7997,12 @@ Standards documents provide the technologies that specific users or programs nee
 Procedure documents are longer and more detailed than standards and guidelines. They include implementation details that usually contain step-by-step instructions and graphics.
 
 ## Checkpoint Exam: OS and Endpoint Security
+
+![Module 10 pass](img/10ModulePass.png)
+
+notes:
+`sneakernet` noun
+A method of transferring a computer program from one computer to another by copying it to a floppy disk or some other external storage, carrying the disk to the other computer and installing it there, in contrast with electronic methods used by networked computers to transfer data.
 
 --
 
