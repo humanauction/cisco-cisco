@@ -7996,13 +7996,34 @@ Standards documents provide the technologies that specific users or programs nee
 
 Procedure documents are longer and more detailed than standards and guidelines. They include implementation details that usually contain step-by-step instructions and graphics.
 
-## Checkpoint Exam: OS and Endpoint Security
-
 ![Module 10 pass](img/10ModulePass.png)
 
 notes:
 `sneakernet` noun
 A method of transferring a computer program from one computer to another by copying it to a floppy disk or some other external storage, carrying the disk to the other computer and installing it there, in contrast with electronic methods used by networked computers to transfer data.
+
+## Checkpoint Exam: OS and Endpoint Security
+
+![Final checkpoint test pass](img/3checkpointPass.png)
+
+notes:
+What would be a reason for a computer user to use the Task Manager Performance tab?
+check the CPU usage of the PC
+
+AAA authentication, authorization, and accountability
+
+statement describes the term iptables?
+`rule-based firewall application` in `Linux`.
+`Iptables` is an `application` that allows Linux system administrators to configure network access rules.
+
+file permissions are always displayed in the User, Group and Other order.
+
+used by `RedHat and CentOS` computers and tracks authentication-related events: `/var/log/secure`
+contains` generic computer activity logs`, and is used to store informational and noncritical system messages: `/var/log/messages`
+stores information related to `hardware devices` and their `drivers`: `/var/log/dmesg`
+used by `Debian and Ubuntu` computers and stores all authentication-related events: `/var/log/auth.log`
+
+Methods used to ensure high availability include system redundancy, system backups, increased system resiliency, equipment maintenance, operating system and software updates and patches, and proactive plans for swift recovery
 
 --
 
