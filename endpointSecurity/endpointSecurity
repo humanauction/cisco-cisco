@@ -864,9 +864,17 @@ To defend against these attacks use firewalls, stay current on upgrades and patc
 
 #### Wireless, Mobile Device attacks
 
-Grayware is an unwanted application that behaves in an annoying or undesirable manner. SMiShing is fake text messages which prompt you to visit a malicious website or call a fraudulent phone number, which may result in malware being downloaded onto your device. A rogue access point is a wireless access point installed on a secure network without authorization. An evil twin attack is where the attacker’s access point is set up to look like a better connection option. Radio frequency jamming is deliberately jamming the transmission of a radio or satellite station to prevent a wireless signal from reaching the receiving station.
+`Grayware` is an `unwanted application` that behaves in an `annoying or undesirable` manner. `SMiShing is fake text messages which prompt you to visit a malicious website or call a fraudulent phone number, which may result in malware being downloaded onto your device`.
 
-Bluejacking sends unauthorized messages or shocking images to another Bluetooth device. Bluesnarfing is when an attacker copies information from a target’s device using Bluetooth. WEP and WPA are security protocols that were designed to secure wireless networks. WPA2 is an improved security protocol. Unlike WEP, an attacker cannot recover WPA2’s encryption key by observing network traffic.
+A `rogue access point` is a `wireless access point installed on a secure network without authorization`.
+
+An `evil twin` attack is where the `attacker’s access point is set up to look like a better connection option`.
+
+`Radio frequency jamming` is `deliberately jamming the transmission of a radio or satellite station to prevent a wireless signal from reaching the receiving station`.
+
+`Bluejacking` sends `unauthorized messages or shocking images to another Bluetooth device`.
+
+`Bluesnarfing` is when an `attacker copies information from a target’s device using Bluetooth`. WEP and WPA are security protocols that were designed to secure wireless networks. WPA2 is an improved security protocol. Unlike WEP, an attacker cannot recover WPA2’s encryption key by observing network traffic.
 
 To defend against wireless and mobile device attacks: change default configurations. Restrict access point placement by placing these devices outside the firewall or in a DMZ. Use WLAN tools to detect rogue access points or unauthorized workstations. Have a policy for guest access to a Wi-Fi network. Employees should use a remote access VPN for WLAN access.
 
@@ -4136,13 +4144,153 @@ You can use the CLI or the Windows PowerShell to execute commands. PowerShell ca
 Windows security
 Malware can open communication ports to communicate and spread. The Windows `netstat` command can be combined with switches to focus on specific output. Task Manager provides a lot of information about what is running, and the general performance of the computer. The Resource Monitor provides more detailed information about resource usage. The Network and Sharing Center is used to configure Windows networking properties and test networking settings. The Server Message Block (SMB) protocol is used to share network resources such as files on remote hosts. The Universal Naming Convention (UNC) format is used to connect to resources. Windows Server is an edition of Windows that is mainly used in data centers. It provides network, file, web, and management services to a Windows network or domain.
 
-net accounts – sets password and logon requirements for users
-net session – lists or disconnects sessions between a computer and other computers on the network
-net share – creates, removes, or manages shared resources
-net start – starts a network service or lists running network services
-net stop – stops a network service
-net use – connects, disconnects, and displays information about shared network resources
-net view – shows a list of computers and network devices on the network
+`net accounts` – sets password and logon requirements for users
+`net session` – lists or disconnects sessions between a computer and other computers on the network
+`net share` – creates, removes, or manages shared resources
+`net start` – starts a network service or lists running network services
+`net stop` – stops a network service
+`net use` – connects, disconnects, and displays information about shared network resources
+`net view` – shows a list of computers and network devices on the network
+
+#### Lab - Windows Task Manager
+
+Objectives
+
+Explore Task Manager and manage processes from within Task Manager.
+
+Part 1: Working in the Processes tab
+
+Part 2: Working in the Services tab
+
+Part 3: Working in the Performance tab
+
+Background / Scenario
+
+Task Manager is a system monitor program that provides information about the processes and programs running on a computer. It also allows the termination of processes and programs and modification of process priority.
+
+Instructions
+
+Part 1: Working in the Processes tab
+
+a. Open a command prompt and a web browser.
+
+Microsoft Edge is used in this lab; however, any web browser will work. Just substitute your browser name whenever you see Microsoft Edge.
+
+b. Right-click the Task bar to open Task Manager. Another way to open the Task Manager is to press Ctrl-Alt-Delete to access the Windows Security screen and select Task Manager.
+
+c. Click More details to see all the processes that are listed inthe Processes tab.
+
+d. Expand the Windows Command Processor heading.
+What is listed under this heading?
+
+Answer: Command Prompt
+
+e. There are three categories of processes listed in the Processes tab: Apps, Background processes, and Windows processes.
+
+o The Appsare the applications that you have opened, such as Microsoft Edge, Task Manager, and Windows Command Processor, as shown in the figure above. Other applications that are opened by the users, such as web browsers and email clients, will also be listed here.
+
+o The Background processes are executed in the background by applications that are currently open.
+
+o The Windows processes are not shown in the figure. Scroll down to view them on your Windows PC. Windows processes are Microsoft Windows services that run in the background.
+
+Some of the background processes or Windows processes may be associated with foreground processes. For example, if you open a command prompt window, the Console Window Host process will be started in the Windows process section, as shown below.
+Screenshot of Task Manager showing Windows processes.
+f. Right-click Console Window Host and select Properties.
+
+Question:
+What is the location of this filename and location of this process?
+
+Answer: C:\Windows\System32\conhost.exe located in the C:\Windows\System32.
+
+g. Close the command prompt window.
+
+Question:
+What happens to Windows Command Processor and Console Window Host when the command prompt window is closed?
+
+Answer: associated processes have ended, no longer listed in Task Manager.
+
+h. Click the Memory heading. Click the Memory heading a second time.
+
+Question:
+What effect does this have on the columns?
+
+Answer: processes are sorted by the amount of memory each process is using. click the Memory heading to reverses the order
+
+i. Right-click on the Memory heading, and then select Resource values > Memory > Percents.
+Screenshot of Task Manager showing results of right click on Memory
+Question:
+What affect does this have on the Memory column?
+
+Answer: column now displays memory usage as percentage values.
+
+How could this be useful?
+
+Answer: to assist an administrator by showing relative consumption vs capacity, determining what services may becausing memory issues by showing how much available memory is being used by each service.
+
+j. In the Task Manager, click the Name heading.
+Screenshot of task Manager with Microsoft Edge under Name selected.
+k. Double-click the Microsoft Edge.
+What happens?
+
+Answer: new web browser window. Task Manager minimized.
+
+l. Return to the Task Manager and right-click Microsoft Edge. Select End task.
+What happens to the web browser windows?
+
+Answer: All Microsoft Edge windows closed.
+
+Part 2: Working in the Services tab
+
+In the Task Manager window, click the Services tab. Use the scroll bar on the right side of the Services window to view all the services listed.
+What statuses are listed?
+
+Answer: Stopped | Running.
+
+Part 3: Working in the Performance tab
+
+a. In the Task Manager window, click the Performance tab.
+Screenshot of Task Manager Performance tab.
+Question:
+How many threads are running?
+
+Answer: example displays 1271.
+
+How many processes are running?
+
+Answer: example displays 104.
+
+b. Click the Memory in the left panel of the Performance tab.
+Screenshot showing the Memory option in the Performance tab selected.
+Question:
+What is the total physical memory (MB)?
+
+Answer: 8GB = 8192MB
+
+What is the available physical memory (MB)?
+
+Answer: example displays 4GB = 4096MB.
+
+How much physical memory (MB) is being used by the computer?
+
+Answer: example displays 4GB = 4096MB.
+
+c. Click the Ethernet Chart in the left panel of the Performance tab.
+Screenshot of the Task Manager showing the results of selecting the Ethernet chart.
+Question:
+What is the link speed?
+
+Answer: Ethernet Connection.
+
+What is the IPv4 address of the PC?
+
+Answer: e.g. 192.168.1.15.
+
+d. Click Open Resource Monitor to open the Resource Monitor utility from the Performance tab in Task Manager.
+Screenshot showing the Resource Monitor opened from the performance tab.
+Reflection Question
+Why is it important for an administrator to understand how to work within the Task Manager?
+
+Answer: troubleshooting problems with a Windows PC. Provides information about CPU, memory, disk, and network usage. Provides insta-kill capability to end tasks or cancel processes.
 
 ### Module 7 Windows Operating System Quiz
 
@@ -5801,14 +5949,11 @@ d. On your Windows host computer, open a command prompt and enter ipconfig to de
 Record the IP address for both CSE-LABVM and Windows PC.
 CSE-LABVM:
 
-Answer Area
+Answer: same network as the Windows PC.
 
-Your IP address will vary, but the IP address should be in the same network as the Windows PC.
-
-Hide Answer
 Windows PC:
 
-Answer Area
+Answer:
 
 Show Answer
 e. From the respective command prompts, ping a website of your choice to verify that the Windows host and CSE-LABVM can reach the internet.
@@ -5824,18 +5969,16 @@ a. In the Windows Start Menu, search for check for updates.
 b. In the Windows Update window, you can review optional updates and the update history. Explore all the available options related to Windows Update and answer the following questions.
 When was the last time the system checked for updates?
 
-Answer Area
+Answer:
 
 Answer will vary. It is probably within the last 7 days.
 
-Hide Answer
 What are your current active hours? What will Windows do outside the active hours?
 
-Answer Area
+Answer:
 
 Answer will vary. It is probably between 8AM to 5PM. Windows can automatically restart the system outside the active hours.
 
-Hide Answer
 Step 3: Linux update and upgrade
 
 a. In the CSE-LABVM, enter the command apt-get to see list of available commands. The apt-get update command should always be done before an upgrade.
@@ -5888,11 +6031,8 @@ b. Click Administrative Tools > Search for Local Security Policy.
 c. Open Local Security Policy.
 List a few of security policy settings:
 
-Answer Area
+Answer: Account Policies, Local Policies, Windows Defender Firewall with Advanced Security, Network List Manager Policies, Public Key Policies, Public Key Policies, Software Restriction Policies, Application Control Policies.
 
-Account Policies, Local Policies, Windows Defender Firewall with Advanced Security, Network List Manager Policies, Public Key Policies, Public Key Policies, Software Restriction Policies, and Application Control Policies.
-
-Hide Answer
 d. Expand Account Policies and click Password Policy. Six policies are displayed in the right panel with their associated default security settings.
 
 e. The first policy, Enforce password history, is used to set the number of unique passwords the user must enter before being allowed to reuse a password. Double-click Enforce password history to open the Enforce password history Properties window. Set the value to 2.
@@ -5900,23 +6040,12 @@ e. The first policy, Enforce password history, is used to set the number of uniq
 f. Fill in the values you should set in Local Security Policy for the remaining Password Policy security settings.
 Policy Security Setting
 Enforce password history
-Answer Area
-
-Maximum password age
-Answer Area
-
-Minimum password age
-Answer Area
-
-Minimum password length
-Answer Area
-
-Password must meet complexity requirements
-Answer Area
-
-Store passwords using reversible encryption
-Answer Area
-
+Answer: Max password age
+Answer: Min password age
+Answer: Min password length
+Answer: Password must meet complexity requirements
+Answer: Store passwords using reversible encryption
+Answer:
 Policy Security Setting
 Enforce password history
 2
@@ -5930,7 +6059,7 @@ Password must meet complexity requirements
 Enabled
 Store passwords using reversible encryption
 Disabled
-Hide Answer
+
 Note: The Store passwords using reversible encryption security setting should always be disabled. Storing passwords using reversible encryption is essentially the same as storing plaintext versions of the passwords. For this reason, this policy should never be enabled unless application requirements outweigh the need to protect password information.
 
 g. Double-click each of the policies and set the values according to your entries in the table above.
@@ -5962,18 +6091,12 @@ o A user must wait 10 minutes for the lookout counter to reset.
 o Users are locked out of the computer after 5 attempts to enter the correct password.
 How long should the user have to wait before attempting to log back in?
 
-Answer Area
+Answer: 10 minutes
 
-10 minutes
-
-Hide Answer
 How many times is a user allowed to attempt to login before the account is locked?
 
-Answer Area
+Answer: 5 attempts
 
-5 attempts
-
-Hide Answer
 Step 4: Configure the Audit Policy security settings.
 
 a. Expand the Local Policies menu, and then click Audit Policy.
@@ -5997,11 +6120,8 @@ a. From the Start Menu, Search for and open Windows Defender Firewall. The defau
 Note: If you are using a Windows PC that is administered by an organization, you may see the message, For you security, some settings are managed by your system administrator.
 What are the benefits of Windows Firewall?
 
-Answer Area
+Answer: Windows Firewall can help prevent hackers or malicious software from gaining access to your computer via internet or network.
 
-Windows Firewall can help prevent hackers or malicious software from gaining access to your computer through the internet or through your network.
-
-Hide Answer
 b. In the left panel of the window, click Allow an app or feature through Windows Defender Firewall. In the Allowed apps and features window, programs and services that Windows Firewall is not blocking will be listed with a check mark.
 
 Note: You can add applications to this list. This may be necessary if you have an application that requires outside communications but for some reason the Windows Firewall cannot perform the configuration automatically.
@@ -6009,11 +6129,8 @@ Note: You can add applications to this list. This may be necessary if you have a
 Creating too many exceptions in your Programs and Services file can have negative consequences.
 Describe a negative consequence of having too many exceptions.
 
-Answer Area
+Answer: Attackers use software that scans the internet looking for computers with many exceptions and open ports.
 
-Answers will vary. Exceptions for a program to communicate through the Windows Firewall are like opening a hole in the firewall. Attackers use software that scans the internet looking for computers with many exceptions and open ports. Hide Answer
-
-Hide Answer
 c. Click Cancel to exit the Allow apps window.
 
 Step 2: Configure the Advanced Security features in Windows Firewall to allow echo requests.
@@ -6104,11 +6221,10 @@ Setting up lynis (3.0.6-100) ...
 Processing triggers for man-db (2.9.1-1) ...
 From the output, what is the installed Lynis version?
 
-Answer Area
+Answer:
 
 At the time of writing, it is version 3.0.6.
 
-Hide Answer
 e. To verify the installed version, enter the command lynis show version at the terminal.
 
 cisco@labvm:~$ lynis show version 3.0.6
@@ -8029,4 +8145,37 @@ Methods used to ensure high availability include system redundancy, system backu
 
 ## Final Exam: Endpoint Security (ESec)
 
---
+![Endpoint Security (ESec) Final Exam Pass](img/ESec.png)
+
+wrong answer:
+
+`Windows systems` that are `not part of an Active Directory Domain` can `use` the `Windows Local Security Policy to enforce security settings on each stand-alone system`
+
+![ESec Final Exam wrong answer](img/ESecWrong.png)
+
+notes:
+
+`SSID` is the `name of` the `wireless network`.
+Changing the default SSID forces device users to manually enter the SSID in order to gain access to the network.
+`Broadcasting the SSID does not allow other devices to access the configuration, or` to `discover the device MAC address.`
+`SSID broadcasts do not affect radio frequency bandwidth`.
+
+obvs: attacks used on DNS open resolvers is
+amplification and reflection
+resource exhaustion
+
+bit that matters:
+`fast flux` is a technique used by attackers to `hide the location of` their `malicious servers by rapidly changing the IP addresses` associated with a domain name.
+`cushioning` is a technique used by attackers to `hide the location of` their `malicious servers by using multiple layers of proxy servers`.
+`ARP poisoning` is a technique used by attackers to `redirect traffic on a local network` by sending `false ARP messages` to the network.
+
+`hard link` is another `file` that `points to the same location as` the `original file`.
+`Hard links` are `limited` to the file system in which they are created and they `cannot link to a directory`;
+
+`soft link` (also called a symbolic link or a `symlink`) is a link `to another file system name`. `soft links` are `not limited` to the same file system and they `can link to a directory`. `ls –l` to see the `original file location of` a `symbolic link`.
+
+1. compromise
+2. http 302 cushioning
+3. domain shadow
+4. exploit kit landing page
+5. malware payload
